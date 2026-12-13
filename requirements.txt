@@ -1,0 +1,6 @@
+requests==2.34.2
+beautifulsoup4==4.15.0
+lxml==6.2.1
+PyYAML==6.0.4
+playwright==1.66.0
+pytest==9.2.0

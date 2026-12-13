@@ -1,0 +1,80 @@
+name: Daily USD/MYR
+
+on:
+  schedule:
+    # 01:05 UTC = 09:05 по Малайзии. GitHub запускает cron с опозданием 5–30 мин,
+    # а в начале часа очереди длиннее, поэтому не :00.
+    - cron: "5 1 * * *"
+  workflow_dispatch:
+    inputs:
+      telegram:
+        description: "Отправить пост в Telegram"
+        type: boolean
+        default: true
+
+concurrency:
+  group: daily-rates
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write   # закоммитить data/*.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Tests (парсеры на сохранённых страницах)
+        run: python -m pytest -q
+
+      - name: Collect rates and post
+        id: run
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NO_TG: ${{ github.event_name == 'workflow_dispatch' && !inputs.telegram && '--no-telegram' || '' }}
+        # код 2 = пост ушёл, но часть источников сломана: данные всё равно коммитим,
+        # а прогон помечаем красным в конце, чтобы пришло письмо
+        run: |
+          set +e
+          python -m bot $NO_TG
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" = 0 ] || [ "$code" = 2 ]
+
+      - name: Commit data
+        if: always() && steps.run.outcome != 'skipped'
+        run: |
+          git config user.name "rates-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet && exit 0
+          git commit -m "data: USD/MYR $(TZ=Asia/Kuala_Lumpur date +%F)"
+          git pull --rebase --autostash
+          git push
+
+      - name: Fail if some sources are broken
+        if: steps.run.outputs.code == '2'
+        run: |
+          echo "::error::Часть обменников не распарсилась — см. таблицу в Summary прогона"
+          exit 1
+
+  pages:
+    needs: collect
+    if: always() && needs.collect.result != 'cancelled'
+    uses: ./.github/workflows/pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

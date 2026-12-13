@@ -1,0 +1,8 @@
+# содержит токен Telegram-бота — не публиковать
+prompts.txt
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.tmp
+_site/

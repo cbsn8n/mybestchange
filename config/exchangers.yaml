@@ -1,0 +1,171 @@
+# Источники котировок USD/MYR (Куала-Лумпур, только сетевые обменники, не больше 20).
+#
+# Нужный курс — BUY: по нему обменник ПОКУПАЕТ у клиента наличные USD
+# (клиент сдаёт доллары и получает ринггиты). Больше = выгоднее клиенту.
+# SELL — по нему обменник продаёт USD; используется для графиков и для
+# оценки BUY, если сайт публикует только один курс.
+#
+# Поля:
+#   id        — стабильный ключ (по нему копится история, не переименовывать)
+#   name      — как показывать в посте и на сайте
+#   website   — главная страница обменника
+#   maps_url  — ссылка на Google Maps (клик по названию в посте)
+#   fetch     — откуда брать данные:
+#                 type: http     — обычный GET (или POST, см. method/warmup)
+#                 type: browser  — страница рендерится в headless Chromium,
+#                                  парсер получает видимый текст (innerText);
+#                                  wait_for — regex, который должен появиться в тексте
+#   parser    — имя функции в bot/parsers.py
+#   enabled   — false: источник не опрашивается (причина в disabled_reason)
+#   branches  — точки на карте для сайта: [{name, address, lat, lng}] (заполнить позже)
+
+settings:
+  # котировка старше стольких дней считается устаревшей и не попадает в пост
+  max_age_days: 7
+  # BUY дальше этого от рыночного mid-курса (доля) — считаем ошибкой парсинга
+  max_deviation_from_market: 0.04
+  # спред по умолчанию, если не по кому посчитать медиану (доля от SELL)
+  default_spread: 0.012
+
+exchangers:
+  - id: mymoneymaster
+    name: MyMoneyMaster
+    website: https://www.mymoneymaster.com.my/
+    maps_url: https://maps.app.goo.gl/N3HwvhWTHDJeqRJY7
+    fetch: {type: http, url: "https://www.mymoneymaster.com.my/fullrate"}
+    parser: mymoneymaster
+    enabled: true
+    branches: []
+
+  - id: tajmuhabath
+    name: Tajmuhabath
+    website: https://www.tajmuhabath.com.my/web/
+    maps_url: https://maps.app.goo.gl/q3eoC54U9Udrh3BN9
+    # курсы грузятся JS-ом после загрузки страницы; по умолчанию филиал The Exchange TRX
+    fetch: {type: browser, url: "https://www.tajmuhabath.com.my/web/rates.html", wait_for: "US DOLLAR\\s+\\d"}
+    parser: tajmuhabath
+    enabled: true
+    branches: []
+
+  - id: shedah
+    name: Shedahsdnbhd
+    website: https://shedahsdnbhd.com/
+    maps_url: https://maps.app.goo.gl/AGhecjdg3YRPTzj3A
+    fetch: {type: http, url: "https://shedahsdnbhd.com/"}
+    parser: shedah
+    enabled: true
+    branches: []
+
+  - id: klremit
+    name: KLremitexchange
+    website: http://www.klremitexchange.com/
+    maps_url: https://maps.app.goo.gl/giHZn3fbmGb2xJkV9
+    fetch: {type: http, url: "http://www.klremitexchange.com/rates.php"}
+    parser: klremit
+    enabled: true
+    branches: []
+
+  - id: eglobex
+    name: EGlobex
+    website: https://www.e-globex.com.my/
+    maps_url: https://maps.app.goo.gl/ciwUYTisqrYSU9uS6
+    fetch: {type: http, url: "https://www.e-globex.com.my/"}
+    parser: eglobex
+    enabled: true
+    branches: []
+
+  - id: jalinanduta
+    name: Jalinanduta
+    website: https://www.jalinanduta.com/
+    maps_url: https://maps.app.goo.gl/bJGJRTQhmhQXyhEv7
+    fetch: {type: http, url: "https://www.jalinanduta.com/"}
+    parser: jalinanduta
+    enabled: true
+    branches: []
+
+  - id: rozmoney
+    name: RozMoney
+    website: https://rozmoneychanger.com/
+    maps_url: https://maps.app.goo.gl/dLFFnSUVY21GbLQS7
+    fetch: {type: http, url: "https://rozmoneychanger.com/"}
+    parser: rozmoney
+    enabled: true
+    branches: []
+
+  - id: antaraduit
+    name: AntaraDuit
+    website: https://www.antaraduit.com.my/
+    maps_url: https://maps.app.goo.gl/7kasvtA5GeEe6LsG6
+    fetch: {type: http, url: "https://www.antaraduit.com.my/exchange-rates.php"}
+    parser: antaraduit
+    enabled: true
+    branches: []
+
+  - id: wawasanilham
+    name: Wawasanilham
+    website: https://www.wawasanilham.com/
+    maps_url: https://maps.app.goo.gl/CS325xkyVGFTb1y96
+    # таблица приходит AJAX-ом самой страницы; 1 = филиал NSK Trade City, Kuchai Lama
+    fetch:
+      type: http
+      method: POST
+      warmup: "https://www.wawasanilham.com/home"
+      url: "https://www.wawasanilham.com/site/getRateHistory/1"
+    parser: wawasanilham
+    enabled: true
+    branches: []
+
+  - id: jagsmoney
+    name: JagsMoney
+    website: https://jags.ai/
+    maps_url: https://www.google.com/maps/search/Jags+Money/@3.1390,101.6869,12z
+    # по умолчанию показан филиал Mid Valley
+    fetch: {type: browser, url: "https://jags.ai/exchange-rates", wait_for: "US DOLLAR\\s+\\d"}
+    parser: jagsmoney
+    enabled: true
+    branches: []
+
+  - id: malikmaju
+    name: MalikMaju
+    website: https://malikmaju.com.my/
+    maps_url: https://www.google.com/maps/search/Malik+Maju+Money+Changer/@3.1390,101.6869,12z
+    # на 14.12.2026 курсы на сайте не обновлялись с 12.11.2026 — отсеиваются по max_age_days
+    fetch: {type: browser, url: "https://malikmaju.com.my/rates/", wait_for: "USD\\s*/\\s*1\\s*BUY\\s*\\d"}
+    parser: malikmaju
+    enabled: true
+    branches: []
+
+  # ---- выключены: сейчас курс автоматически не получить ----
+
+  - id: maxmoney
+    name: MaxMoney
+    website: https://www.maxmoney.com/my/
+    maps_url: https://maps.app.goo.gl/rpTRoHjuEP3ZMNZWA
+    fetch: {type: browser, url: "https://www.maxmoney.com/my/", wait_for: "USD\\s*1\\s*=\\s*MYR\\s*\\d"}
+    parser: maxmoney
+    enabled: false
+    disabled_reason: >-
+      На сайте публикуется только курс ПРОДАЖИ USD (калькулятор «You Pay MYR / You Get USD»),
+      и на 14.12.2026 он не отрисовывается даже в обычном браузере. Парсер готов: берёт SELL,
+      BUY оценивается по медианному спреду. Включить, когда виджет снова заработает.
+    branches: []
+
+  - id: merchantrade
+    name: MerchanTrade
+    website: https://mtradeasia.com/
+    maps_url: https://maps.app.goo.gl/4SQzDzjrEwao5FDe6
+    fetch: {type: http, url: "https://mtradeasia.com/exchange"}
+    parser: null  # парсер не написан: разметку не получить
+    enabled: false
+    disabled_reason: Сайт закрыт Cloudflare-проверкой «Just a moment» (403) для автоматических запросов.
+    branches: []
+
+  - id: suriamuhabat
+    name: SuriaMuhabat
+    website: https://suriamuhabat.com.my/
+    maps_url: https://www.google.com/maps/search/Suria+Muhabat/@3.1390,101.6869,12z
+    fetch: {type: http, url: "https://suriamuhabat.com.my/money-exchange/"}
+    parser: null  # парсер не написан: разметку не получить
+    enabled: false
+    disabled_reason: Сайт закрыт Cloudflare-проверкой «Just a moment» (403) для автоматических запросов.
+    branches: []

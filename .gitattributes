@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# сохранённые страницы сайтов храним байт-в-байт
+tests/fixtures/** -text

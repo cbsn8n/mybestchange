@@ -1,0 +1,138 @@
+"""Сбор котировок: загрузка → парсинг → проверки → оценка недостающего курса → снимок."""
+from __future__ import annotations
+
+import logging
+import statistics
+import time
+from pathlib import Path
+from typing import Any
+
+import requests
+import yaml
+
+from . import fetch
+from .parsers import PARSERS, RawQuote
+from .util import now_myt
+
+log = logging.getLogger("bot")
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = ROOT / "config" / "exchangers.yaml"
+
+
+def load_config(path: Path = CONFIG) -> dict:
+    with open(path, encoding="utf-8") as f:
+        cfg = yaml.safe_load(f)
+    ids = [e["id"] for e in cfg["exchangers"]]
+    if len(ids) != len(set(ids)):
+        raise ValueError("в config/exchangers.yaml повторяются id")
+    return cfg
+
+
+def market_mid() -> dict | None:
+    """Рыночный (межбанковский) курс USD/MYR — ориентир для проверки и для графиков сайта."""
+    sources = [
+        ("frankfurter.dev (ECB)", "https://api.frankfurter.dev/v1/latest?base=USD&symbols=MYR",
+         lambda d: (d["rates"]["MYR"], d.get("date"))),
+        ("open.er-api.com", "https://open.er-api.com/v6/latest/USD",
+         lambda d: (d["rates"]["MYR"], (d.get("time_last_update_utc") or "")[:16])),
+    ]
+    for name, url, pick in sources:
+        try:
+            r = requests.get(url, timeout=20, headers={"User-Agent": "usd-myr-rates-bot"})
+            r.raise_for_status()
+            mid, day = pick(r.json())
+            return {"mid": round(float(mid), 4), "source": name, "date": day}
+        except Exception as e:  # noqa: BLE001
+            log.warning("рыночный курс: %s недоступен: %s", name, e)
+    return None
+
+
+def _fetch(spec: dict, browser: fetch.Browser) -> str:
+    kind = spec.get("type", "http")
+    if kind == "http":
+        return fetch.http(spec)
+    if kind == "browser":
+        return browser.text(spec)
+    raise ValueError(f"неизвестный fetch.type: {kind}")
+
+
+def collect(cfg: dict, only: set[str] | None = None) -> dict[str, Any]:
+    settings = cfg.get("settings", {})
+    today = now_myt().date()
+    browser = fetch.Browser()
+    rows: list[dict] = []
+    try:
+        for ex in cfg["exchangers"]:
+            if only and ex["id"] not in only:
+                continue
+            row = {k: ex.get(k) for k in ("id", "name", "website", "maps_url")}
+            row.update(branches=ex.get("branches") or [], buy=None, sell=None,
+                       buy_estimated=False, sell_estimated=False, updated=None, error=None)
+            if not ex.get("enabled", True):
+                row.update(status="disabled", error=ex.get("disabled_reason"))
+                rows.append(row)
+                continue
+            t0 = time.monotonic()
+            try:
+                parse = PARSERS.get(ex.get("parser") or "")
+                if parse is None:
+                    raise ValueError(f"нет парсера {ex.get('parser')!r}")
+                q: RawQuote = parse(_fetch(ex["fetch"], browser))
+                row.update(buy=q.buy, sell=q.sell, status="ok",
+                           updated=q.updated.isoformat() if q.updated else None)
+                if q.updated and (today - q.updated).days > settings.get("max_age_days", 7):
+                    row.update(status="stale", error=f"курс не обновлялся с {q.updated:%d.%m.%Y}")
+            except Exception as e:  # noqa: BLE001 — один сломанный сайт не должен ронять прогон
+                row.update(status="error", error=f"{type(e).__name__}: {e}")
+            log.info("%-14s %-8s buy=%s sell=%s %.1fs %s", ex["id"], row["status"], row["buy"],
+                     row["sell"], time.monotonic() - t0, row["error"] or "")
+            rows.append(row)
+    finally:
+        browser.close()
+
+    market = market_mid()
+    _validate(rows, market, settings)
+    spread = _estimate(rows, settings)
+    ok = sorted((r for r in rows if r["status"] == "ok"), key=lambda r: -r["buy"])
+    rest = [r for r in rows if r["status"] != "ok"]
+    return {
+        "pair": "USD/MYR",
+        "rate_meaning": "buy = exchanger buys USD cash from customer (customer gets MYR); sell = exchanger sells USD",
+        "date": today.isoformat(),
+        "generated_at": now_myt().isoformat(timespec="seconds"),
+        "market": market,
+        "spread_median": spread,
+        "exchangers": ok + rest,
+    }
+
+
+def _validate(rows: list[dict], market: dict | None, settings: dict) -> None:
+    """Отбраковка явно неверных значений: перепутанные колонки, чужая валюта, сдвиг запятой."""
+    max_dev = settings.get("max_deviation_from_market", 0.04)
+    ok = [r for r in rows if r["status"] == "ok"]
+    if market:
+        ref = market["mid"]
+    else:
+        vals = [r["buy"] or r["sell"] for r in ok]
+        ref = statistics.median(vals) if vals else None
+    for r in ok:
+        if r["buy"] is not None and r["sell"] is not None and r["buy"] > r["sell"]:
+            r.update(status="rejected", error=f"buy {r['buy']} > sell {r['sell']}: колонки перепутаны?")
+            continue
+        val = r["buy"] if r["buy"] is not None else r["sell"]
+        if ref and abs(val / ref - 1) > max_dev:
+            r.update(status="rejected", error=f"{val} слишком далеко от ориентира {ref}")
+
+
+def _estimate(rows: list[dict], settings: dict) -> float:
+    """Если сайт публикует только один курс, второй оцениваем по медианному спреду остальных."""
+    ok = [r for r in rows if r["status"] == "ok"]
+    spreads = [(r["sell"] - r["buy"]) / r["sell"] for r in ok if r["buy"] and r["sell"]]
+    spread = round(statistics.median(spreads), 5) if spreads else settings.get("default_spread", 0.012)
+    for r in ok:
+        if r["buy"] is None:
+            r.update(buy=round(r["sell"] * (1 - spread), 4), buy_estimated=True)
+        elif r["sell"] is None:
+            r.update(sell=round(r["buy"] / (1 - spread), 4), sell_estimated=True)
+    return spread

@@ -1,0 +1,46 @@
+name: Deploy site
+
+# Сайт = статика из site/ + свежие data/*.json, публикуется в GitHub Pages.
+# Вызывается после ежедневного сбора (workflow_call) и при правках сайта.
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+  workflow_call:
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # после ежедневного прогона нужен свежий коммит с данными, а не исходный SHA
+          ref: ${{ github.ref }}
+
+      # Если сайт станет собираться (npm run build и т.п.) — шаг сборки добавить сюда,
+      # результат сложить в _site/.
+      - name: Assemble
+        run: |
+          mkdir -p _site
+          cp -r site/. _site/
+          cp -r data _site/data
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

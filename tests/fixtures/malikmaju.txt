@@ -1,0 +1,748 @@
+Skip to content
+MALIK MAJU
+MONEY CHANGER
+Rates
+Branches
+Travel
+About
+Book a pickup
+Confirm rates
+Cash exchange · MYR
+AED / 100
+BUY 109.8500
+SELL 111.8500
+AUD / 1
+BUY 2.8000
+SELL 2.8320
+BDT / 100
+BUY 2.9000
+SELL 3.5500
+BHD / 1
+BUY 10.2000
+SELL 11.5000
+BND / 1
+BUY 3.1630
+SELL 3.1830
+CAD / 1
+BUY 2.8450
+SELL 2.8780
+CHF / 1
+BUY 4.8850
+SELL 4.9620
+CNY / 100
+BUY 61.4000
+SELL 61.7200
+CZK / 100
+BUY 18.2000
+SELL 21.8000
+DKK / 100
+BUY 56.5000
+SELL 63.0000
+EGP / 100
+BUY 8.0000
+SELL 8.8700
+EUR / 1
+BUY 4.5250
+SELL 4.5433
+GBP / 1
+BUY 5.4150
+SELL 5.4395
+HKD / 100
+BUY 52.0500
+SELL 52.4000
+IDR / 1,000,000
+BUY 224.2500
+SELL 225.7700
+INR / 100
+BUY 4.1200
+SELL 4.1700
+JOD / 1
+BUY 5.5000
+SELL 6.5000
+JPY / 1,000
+BUY 25.5500
+SELL 25.8500
+KHR / 1
+BUY 0.0008
+SELL 0.0013
+KRW / 1,000
+BUY 3.0420
+SELL 3.0670
+KWD / 1
+BUY 12.0000
+SELL 13.5000
+LKR / 100
+BUY 1.2500
+SELL 1.3200
+MOP / 100
+BUY 50.4000
+SELL 52.0000
+NOK / 100
+BUY 35.5000
+SELL 43.0000
+NPR / 100
+BUY 2.7800
+SELL 2.8850
+NZD / 1
+BUY 2.2850
+SELL 2.3100
+OMR / 1
+BUY 9.6000
+SELL 10.7000
+PHP / 100
+BUY 6.3500
+SELL 6.6200
+PKR / 100
+BUY 1.5500
+SELL 1.7500
+QAR / 100
+BUY 107.0000
+SELL 113.5000
+RUB / 100
+BUY 4.5500
+SELL 4.9000
+SAR / 100
+BUY 108.2000
+SELL 109.3500
+SEK / 100
+BUY 36.5000
+SELL 43.2000
+SGD / 1
+BUY 3.1720
+SELL 3.1830
+THB / 100
+BUY 12.1000
+SELL 12.2100
+TRY / 1
+BUY 0.0830
+SELL 0.0848
+TWD / 100
+BUY 12.6000
+SELL 12.8200
+USD / 1
+BUY 4.0630
+SELL 4.0786
+VND / 1,000,000
+BUY 157.5000
+SELL 158.9000
+ZAR / 100
+BUY 23.0000
+SELL 26.3000
+AED / 100
+BUY 109.8500
+SELL 111.8500
+AUD / 1
+BUY 2.8000
+SELL 2.8320
+BDT / 100
+BUY 2.9000
+SELL 3.5500
+BHD / 1
+BUY 10.2000
+SELL 11.5000
+BND / 1
+BUY 3.1630
+SELL 3.1830
+CAD / 1
+BUY 2.8450
+SELL 2.8780
+CHF / 1
+BUY 4.8850
+SELL 4.9620
+CNY / 100
+BUY 61.4000
+SELL 61.7200
+CZK / 100
+BUY 18.2000
+SELL 21.8000
+DKK / 100
+BUY 56.5000
+SELL 63.0000
+EGP / 100
+BUY 8.0000
+SELL 8.8700
+EUR / 1
+BUY 4.5250
+SELL 4.5433
+GBP / 1
+BUY 5.4150
+SELL 5.4395
+HKD / 100
+BUY 52.0500
+SELL 52.4000
+IDR / 1,000,000
+BUY 224.2500
+SELL 225.7700
+INR / 100
+BUY 4.1200
+SELL 4.1700
+JOD / 1
+BUY 5.5000
+SELL 6.5000
+JPY / 1,000
+BUY 25.5500
+SELL 25.8500
+KHR / 1
+BUY 0.0008
+SELL 0.0013
+KRW / 1,000
+BUY 3.0420
+SELL 3.0670
+KWD / 1
+BUY 12.0000
+SELL 13.5000
+LKR / 100
+BUY 1.2500
+SELL 1.3200
+MOP / 100
+BUY 50.4000
+SELL 52.0000
+NOK / 100
+BUY 35.5000
+SELL 43.0000
+NPR / 100
+BUY 2.7800
+SELL 2.8850
+NZD / 1
+BUY 2.2850
+SELL 2.3100
+OMR / 1
+BUY 9.6000
+SELL 10.7000
+PHP / 100
+BUY 6.3500
+SELL 6.6200
+PKR / 100
+BUY 1.5500
+SELL 1.7500
+QAR / 100
+BUY 107.0000
+SELL 113.5000
+RUB / 100
+BUY 4.5500
+SELL 4.9000
+SAR / 100
+BUY 108.2000
+SELL 109.3500
+SEK / 100
+BUY 36.5000
+SELL 43.2000
+SGD / 1
+BUY 3.1720
+SELL 3.1830
+THB / 100
+BUY 12.1000
+SELL 12.2100
+TRY / 1
+BUY 0.0830
+SELL 0.0848
+TWD / 100
+BUY 12.6000
+SELL 12.8200
+USD / 1
+BUY 4.0630
+SELL 4.0786
+VND / 1,000,000
+BUY 157.5000
+SELL 158.9000
+ZAR / 100
+BUY 23.0000
+SELL 26.3000
+Pause motion
+Home
+/
+Exchange rates
+Cash exchange rates
+
+Compare our published rates and estimate your cash exchange in Malaysian ringgit.
+
+YOUR EXCHANGE STARTS HERE
+MYR
+FX
+
+Choose a currency. See your estimate.
+
+Published rates and exchange estimate
+
+Shared rates
+
+Rates need confirmation
+Oldest publication 12 Nov 2026, 15:35 MYT (UTC+8)
+Print rate sheet
+Search currencies
+
+Currency name or code
+
+Show
+All published
+Popular
+Sort by
+Currency A–Z
+Code A–Z
+Latest publication
+Buy: MYR per 1 unit
+Sell: MYR per 1 unit
+
+40 currencies
+
+CURRENCY EXCHANGE
+MYR / FOREIGN CASH
+Shared rates; cash availability varies by branch. Cash exchange rates in MYR per stated foreign unit. We buy is the rate when you give us foreign cash. We sell is the rate when you receive foreign cash.
+Currency	Unit	We buy
+(MYR)
+	We sell
+(MYR)
+
+
+AUD
+
+AUD Australian Dollar
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate AUD
+	1	2.8000	2.8320
+
+BHD
+
+BHD Bahraini Dinar
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate BHD
+	1	10.2000	11.5000
+
+BDT
+
+BDT Bangladeshi Taka
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate BDT
+	100	2.9000	3.5500
+
+BND
+
+BND Brunei Dollar
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate BND
+	1	3.1630	3.1830
+
+KHR
+
+KHR Cambodian Riel
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate KHR
+	1	0.0008	0.0013
+
+CAD
+
+CAD Canadian Dollar
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate CAD
+	1	2.8450	2.8780
+
+CNY
+
+CNY Chinese Renminbi
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate CNY
+	100	61.4000	61.7200
+
+CZK
+
+CZK Czech Koruna
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate CZK
+	100	18.2000	21.8000
+
+DKK
+
+DKK Danish Krone
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate DKK
+	100	56.5000	63.0000
+
+EGP
+
+EGP Egyptian Pound
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate EGP
+	100	8.0000	8.8700
+
+EUR
+
+EUR Euro
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate EUR
+	1	4.5250	4.5433
+
+HKD
+
+HKD Hong Kong Dollar
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate HKD
+	100	52.0500	52.4000
+
+INR
+
+INR Indian Rupee
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate INR
+	100	4.1200	4.1700
+
+IDR
+
+IDR Indonesian Rupiah
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate IDR
+	1,000,000	224.2500	225.7700
+
+JPY
+
+JPY Japanese Yen
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate JPY
+	1,000	25.5500	25.8500
+
+JOD
+
+JOD Jordanian Dinar
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate JOD
+	1	5.5000	6.5000
+
+KWD
+
+KWD Kuwaiti Dinar
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate KWD
+	1	12.0000	13.5000
+
+MOP
+
+MOP Macau Pataca
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate MOP
+	100	50.4000	52.0000
+
+NPR
+
+NPR Nepalese Rupee
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate NPR
+	100	2.7800	2.8850
+
+TWD
+
+TWD New Taiwan Dollar
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate TWD
+	100	12.6000	12.8200
+
+NZD
+
+NZD New Zealand Dollar
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate NZD
+	1	2.2850	2.3100
+
+NOK
+
+NOK Norwegian Krone
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate NOK
+	100	35.5000	43.0000
+
+OMR
+
+OMR Omani Rial
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate OMR
+	1	9.6000	10.7000
+
+PKR
+
+PKR Pakistani Rupee
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate PKR
+	100	1.5500	1.7500
+
+PHP
+
+PHP Philippine Peso
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate PHP
+	100	6.3500	6.6200
+
+GBP
+
+GBP Pound Sterling
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate GBP
+	1	5.4150	5.4395
+
+QAR
+
+QAR Qatari Riyal
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate QAR
+	100	107.0000	113.5000
+
+RUB
+
+RUB Russian Ruble
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate RUB
+	100	4.5500	4.9000
+
+SAR
+
+SAR Saudi Riyal
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate SAR
+	100	108.2000	109.3500
+
+SGD
+
+SGD Singapore Dollar
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate SGD
+	1	3.1720	3.1830
+
+ZAR
+
+ZAR South African Rand
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate ZAR
+	100	23.0000	26.3000
+
+KRW
+
+KRW South Korean Won
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate KRW
+	1,000	3.0420	3.0670
+
+LKR
+
+LKR Sri Lankan Rupee
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate LKR
+	100	1.2500	1.3200
+
+SEK
+
+SEK Swedish Krona
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate SEK
+	100	36.5000	43.2000
+
+CHF
+
+CHF Swiss Franc
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate CHF
+	1	4.8850	4.9620
+
+THB
+
+THB Thai Baht
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate THB
+	100	12.1000	12.2100
+
+TRY
+
+TRY Turkish Lira
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate TRY
+	1	0.0830	0.0848
+
+AED
+
+AED UAE Dirham
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate AED
+Selected
+	100	109.8500	111.8500
+
+USD
+
+USD US Dollar
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate USD
+	1	4.0630	4.0786
+
+VND
+
+VND Vietnamese Dong
+
+Published 12 Nov 2026, 15:35 MYT (UTC+8)
+
+Estimate VND
+	1,000,000	157.5000	158.9000
+
+Cash rates per unit shown. Updated quotes flash on the board.
+
+Estimate your exchange
+What do you need?
+I need foreign cash
+I have foreign cash
+Currency
+AED UAE Dirham
+AUD Australian Dollar
+BDT Bangladeshi Taka
+BHD Bahraini Dinar
+BND Brunei Dollar
+CAD Canadian Dollar
+CHF Swiss Franc
+CNY Chinese Renminbi
+CZK Czech Koruna
+DKK Danish Krone
+EGP Egyptian Pound
+EUR Euro
+GBP Pound Sterling
+HKD Hong Kong Dollar
+IDR Indonesian Rupiah
+INR Indian Rupee
+JOD Jordanian Dinar
+JPY Japanese Yen
+KHR Cambodian Riel
+KRW South Korean Won
+KWD Kuwaiti Dinar
+LKR Sri Lankan Rupee
+MOP Macau Pataca
+NOK Norwegian Krone
+NPR Nepalese Rupee
+NZD New Zealand Dollar
+OMR Omani Rial
+PHP Philippine Peso
+PKR Pakistani Rupee
+QAR Qatari Riyal
+RUB Russian Ruble
+SAR Saudi Riyal
+SEK Swedish Krona
+SGD Singapore Dollar
+THB Thai Baht
+TRY Turkish Lira
+TWD New Taiwan Dollar
+USD US Dollar
+VND Vietnamese Dong
+ZAR South African Rand
+Amount in
+Foreign currency
+MYR
+Amount
+AED
+
+Enter an amount to see your estimate.
+
+Online enquiries are currently unavailable.
+
+Contact Malik Maju
+
+Rates are indicative and may change. Cash availability, available notes and the final exchange amount are confirmed by the branch. A request receipt does not hold a rate.
+
+Book a pickup
+
+Reserve a time to collect your cash at a branch.
+
+Need help choosing notes? Read the FAQ or contact Malik Maju.
+
+Big plans?
+Start with your currency.
+Explore exchange rates
+MALIK MAJU
+MONEY CHANGER
+
+Cash exchange for your next stop.
+Start with a rate. Plan with confidence.
+
+Plan your exchange
+Rates
+Branches
+Travel
+Here to help
+Contact
+FAQ
+About
+
+© 2026 Malik Maju
+
+For business information, contact Malik Maju.
+
+Book a pickup
+Pick up in minutes

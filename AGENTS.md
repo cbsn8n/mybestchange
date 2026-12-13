@@ -1,0 +1,67 @@
+# USD/MYR rates bot + site
+
+Ежедневно в ≈09:05 MYT собирает с сайтов сетевых обменников Куала-Лумпура курс USD/MYR,
+публикует пост в Telegram-канал и обновляет статический сайт. Всё бесплатно и в одном
+месте: **GitHub Actions** (cron, Python, Playwright) + **GitHub Pages** (сайт + JSON-данные),
+история курсов хранится в репозитории (`data/`).
+
+## Ключевое правило предметной области
+
+В посте и рейтинге — курс **BUY**: обменник *покупает* у клиента наличные USD (клиент сдаёт
+доллары, получает MYR). Больше = выгоднее. Заголовок поста «USD/MYR (BUY)». SELL хранится для
+графиков и для оценки BUY, если сайт публикует только один курс (тогда BUY = SELL × (1 − медианный
+спред остальных), в посте помечается «≈»). Берём крупные купюры (USD big, 50/100).
+Ошибка старого бота (Pipedream, до 12.2026): у части сайтов брал SELL вместо BUY.
+
+## Устройство
+
+- `config/exchangers.yaml` — источники (≤20, только сетевые обменники): ссылка Google Maps,
+  как загружать (`http` / `browser`), имя парсера, `enabled`, филиалы для карты.
+- `bot/fetch.py` — HTTP (requests, браузерный UA, ретраи) и `Browser` (Playwright Chromium,
+  ждёт regex `wait_for` в видимом тексте, отдаёт innerText).
+- `bot/parsers.py` — по функции на сайт; колонки берутся **по заголовкам** We Buy/We Sell
+  (`table_row`), не по позиции.
+- `bot/pipeline.py` — сбор, проверки (buy>sell → rejected; отклонение >4% от рыночного mid →
+  rejected; дата курса старше `max_age_days` → stale), оценка недостающего курса.
+- `bot/storage.py` — `data/latest.json` (снимок) и `data/history.json` (день = строка).
+- `bot/telegram.py` — пост (HTML, название = ссылка на Google Maps).
+- `.github/workflows/daily.yml` — cron `5 1 * * *` UTC → тесты → `python -m bot` → коммит `data/`
+  → вызов `pages.yml`. `pages.yml` — сборка `site/` + `data/` в Pages.
+- `site/` — сейчас заглушка; полноценный сайт по `docs/SITE_BRIEF.md`.
+- Секреты в GitHub: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. В репозиторий не коммитить
+  (`prompts.txt` с токеном в `.gitignore`).
+
+## Команды
+
+```powershell
+.venv\Scripts\python -m pytest -q                        # парсеры на сохранённых страницах
+.venv\Scripts\python -m bot --no-telegram --no-save      # живой прогон, только печать
+.venv\Scripts\python -m bot --no-telegram --only jagsmoney,tajmuhabath
+```
+Коды выхода: 0 ок; 1 нет котировок / Telegram отказал; 2 пост ушёл, но часть источников сломана
+(в Actions прогон красный → письмо владельцу, таблица причин в Summary).
+
+## Как чинить отвалившийся источник
+
+1. `python -m bot --no-telegram --no-save --only <id>` — смотреть ошибку.
+2. Сохранить свежую страницу в `tests/fixtures/<id>.html` (для browser — innerText в `.txt`),
+   поправить парсер и ожидания в `tests/test_parsers.py`, `pytest`.
+3. Если сайт ушёл на JS — `fetch.type: browser` + `wait_for`.
+
+## Грабли (проверено 14.12.2026)
+
+- Не обходить защиту от ботов. MerchanTrade и Suria Muhabat закрыты Cloudflare «Just a moment» —
+  выключены. Не использовать ключи/пароли, зашитые во фронтенд сайтов (MaxMoney api-key,
+  Taj Muhabath rateboard) — вместо этого рендерить страницу в браузере как посетитель.
+- MaxMoney публикует только SELL, и виджет сейчас не рендерится даже в обычном браузере — выключен,
+  парсер (SELL → оценка BUY) готов.
+- Malik Maju: курсы на сайте от 12.11.2026 — автоматически отсеивается как stale.
+- LuLu Money показывает только курс для переводов (MYR→USD, buy=sell) — не добавлен.
+  Golden KL Union — только переводы. AsiaPac/EZ Money — нет курсов на сайте.
+- Jalinan Duta: порядок колонок «We Sell | We Buy». AntaraDuit: `<thead>` без `<tr>`.
+  E-Globex: строки таблицы без `<tr>` (регэксп). Wawasan: ModSecurity режет простой UA, курс —
+  AJAX `getRateHistory/1` после захода на /home.
+- Jags Money переехал на jags.ai (Next.js, нужен browser).
+- Многие обменники обновляют курс около 10:00–10:40 MYT; в 09:00 часть показывает вчерашний.
+- Cron GitHub опаздывает на 5–30 мин; плановые workflow отключаются через 60 дней без активности
+  в репо — ежедневный коммит `data/` это предотвращает.

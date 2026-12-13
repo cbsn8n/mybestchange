@@ -1,0 +1,641 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<!---->
+
+<!-- For tooltip (mouseover info) -->
+<script src="scripts/tooltip/jquery.js" type="text/javascript"></script>
+<script src="scripts/tooltip/main.js" type="text/javascript"></script>
+<!---------------------------------->
+
+</head>
+
+<!--<body bgcolor="#322e2c">-->
+<body bgcolor="#FFFFFF">
+
+<!-- START FOR Startup OVERLAY 1 -->
+<style>
+#overlay {
+  position: fixed;
+  display: none;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 2;
+  cursor: pointer;
+}
+
+#text12{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 16px;
+  color: white;
+  transform: translate(-50%,-50%);
+  -ms-transform: translate(-50%,-50%);
+}
+
+
+/* ============= CSS For Marquee ============= */
+.colour {
+    background: #FF0000;
+}
+.infomarq {
+	box-shadow: inset 0 -10px 30px rgba(0,0,0,0.4), 0 5px 10px rgba(0,0,0,0.5);
+    width: 950px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 4px;
+    padding: 1px;
+    -webkit-user-select: none;
+}
+
+.infomarq span {
+    float: left;
+    color: #fff;
+    padding: 5px;
+    position: relative;
+    top: 1%;
+    box-shadow: inset 0 -15px 30px rgba(0,0,0,0.4);
+    font: 16px 'Raleway', Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-user-select: none;
+    cursor: pointer;
+}
+
+.marqtext{
+color: #347fd0;
+ box-shadow:none !important;
+    width: 750px;
+}
+
+.blink_me_slow {
+    -webkit-animation-name: blinker;
+    -webkit-animation-duration: 1.5s;
+    -webkit-animation-timing-function: linear;
+    -webkit-animation-iteration-count: infinite;
+    
+    -moz-animation-name: blinker;
+    -moz-animation-duration: 1.5s;
+    -moz-animation-timing-function: linear;
+    -moz-animation-iteration-count: infinite;
+    
+    animation-name: blinker;
+    animation-duration: 1.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+	
+	
+.text-fancy
+{
+    display: none;
+    line-height: 1;
+    height: auto;
+    color: #000;
+    padding: 5px 15px;
+    margin: 0px 0.51em;
+    border-radius: 5px;
+    font-size: 0.9em;
+    animation-duration: 4.5s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: infinite;
+    animation-name: placeHolderShimmer;
+    animation-timing-function: ease-in-out;
+    background: #f6f7f8;
+        background-image: none;
+        background-size: auto;
+    background-image: linear-gradient(to right, #75d5f5 44%, #cae4fb 48%,#75d5f5 51%);
+    background-image: linear-gradient(to right, #03d486 44%, #d6fbca 48%,#03d486 51%);
+    background-size: 1000px 640px;
+    position: relative;
+    box-shadow: inset 2px 1px 5px 0px rgb(55, 131, 185);
+}
+}
+
+/* ======================================== */
+
+</style>
+
+
+<!-- END FOR Startup OVERLAY 1-->
+
+
+
+<!-- <body onload="on()" bgcolor="#FFFFFF"> <!-- Remove the Onload function to disable overlay-->
+
+<body bgcolor="#FFFFFF"> 
+	
+<link href="scripts/styleSheet.css" rel="stylesheet" type="text/css">
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td bgcolor="#EF3E36">
+    
+	
+    <!-- LOGO & menu table -->
+    
+    <table width="950" border="0" cellspacing="0" cellpadding="0" align="center">
+      <tr>
+        <td width="202"><img src="images/Logo.jpg" width="201" height="74"></td>
+        <td width="748" align="right">
+        <div id="Menu">
+            <ul>
+                <a href="index.php"><li>Home</li></a>
+                
+                <li>About Us
+                	<ul>
+                    	<a href="aboutUs.php"><li>About Us</li></a>
+                		<a href="sharedValues.php"><li>Our Shared Values</li></a>
+                        <a href="managementTeam_new.php"><li>The Management Team</li></a>
+                    </ul>
+                </li>
+                
+                <a href="ourServices.php"><li>Services</li></a>
+                <a href="rates.php"><li>Rates</li></a>
+                <a href="faq.php"><li>Faq</li></a>
+                
+                <li>Contact Us
+                	<ul>
+                    	<a href="enquiry.php"><li>Enquiry</li></a>
+                        <a href="complain.php"><li>Complain</li></a>
+                    </ul>
+                </li>
+                
+                <a href="locateUs.php"><li>Locate Us</li></a>
+            </ul>
+        </div>
+        </td>
+      </tr>
+    </table>
+
+    </td>
+  
+</table>
+<tr>
+  <div class="infomarq colour">
+	<span>Important Notice</span>
+	<!--<span class="marqtext blink_me_slow" ><b><marquee direction="left" scrollamount="8">We are glad to introduce bKash wallet remittance service. Promotional Service charge for bKash is only RM.3.00 until 31 DEC 2020
+	</marquee></b></span>-->
+	</div>
+	</tr>
+</tr>
+
+
+</body>
+
+
+	
+	
+	
+	
+		
+<table width="950" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="10"></td>
+  </tr>
+  <tr>
+    <td></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td><table width="950" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td width="200" height="70" align="right" valign="top" class="museoTitleWhite"><span class="museoWelcomeRed">Rates</span><br />Currency & Remittance</td>
+        <td align="right"><img src="images/TitleImage-Services.png" width="500" height="70" /></td>
+        </tr>
+    </table></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="museoMainTitleRed">REMITTANCE RATES</td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td colspan="4" bgcolor="#000000" height="1"></td>
+      </tr>
+      <tr>
+        <td class="ratesInfoBox"><img src="images/countries/animated/INDIA.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBox">INDIA</td>
+        <td class="ratesInfoBox" align="center"><div id="rateText">MYR1.00</div></td>
+        <td class="ratesInfoBox" align="center"><div id="rateText">17.95 INR</div></td>
+      </tr>
+	  <tr>
+        <td class="ratesInfoBoxOdd"><img src="images/countries/animated/INDONESIA.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBoxOdd">INDONESIA</td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText">MYR1.00</div></td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText">3623 IDR</div></td>
+      </tr>
+	  <tr>
+        <td class="ratesInfoBox"><img src="images/countries/animated/Bangla.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBox">BANGLADESH</td>
+        <td class="ratesInfoBox" align="center"><div id="rateText">MYR1.00</div></td>
+        <td class="ratesInfoBox" align="center"><div id="rateText">24.25 BDT</div></td>
+      </tr>
+    </table></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="museoMainTitleRed">SERVICE CHARGES</td>
+  </tr>
+  <tr>
+    <td height="10"></td>
+  </tr>
+  <tr>
+    <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td class="ratesTitleBox">Country</td>
+        <td class="ratesTitleBox">Modes Of Payment</td>
+        <td class="ratesTitleBox">Payable Amount (RM)</td>
+        <td class="ratesTitleBox">Service Charge (RM)</td>
+      </tr>
+      <tr>
+        <td bgcolor="#ffcecc" class="ratesInfoBox">INDIA</td>
+        <td bgcolor="#ffcecc" class="ratesInfoBox">Bank Account Deposits Only</td>
+        <td bgcolor="#ffcecc" class="ratesInfoBox">1 to 50,000</td>
+        <td bgcolor="#ffcecc" class="ratesInfoBox"><div id="rateText"><span >10.00</span></div></td>
+      </tr>
+      <tr>
+        <td colspan="4" bgcolor="#EF3E35" height="1"></td>
+      </tr>
+      <tr>
+        <td bgcolor="#fec0bd" class="ratesInfoBoxOdd">INDONESIA</td>
+        <td bgcolor="#fec0bd" class="ratesInfoBoxOdd">Bank Account Deposits</td>
+        <td bgcolor="#fec0bd" class="ratesInfoBoxOdd">1 to 50,000</td>
+        <td bgcolor="#fec0bd" class="ratesInfoBoxOdd"><div id="rateText"><span >10.00</span></div></td>
+      </tr>
+	  <tr>
+        <td bgcolor="#fec0bd" class="ratesInfoBoxOdd">INDONESIA</td>
+        <td bgcolor="#fec0bd" class="ratesInfoBoxOdd">Cash Pickups</td>
+        <td bgcolor="#fec0bd" class="ratesInfoBoxOdd">1 to 50,000</td>
+        <td bgcolor="#fec0bd" class="ratesInfoBoxOdd"><div id="rateText"><span >15.00</span></div></td>
+      </tr>
+	  <tr>
+        <td colspan="4"  bgcolor="#EF3E35" height="1"></td>
+      </tr>
+      <tr>
+        <td bgcolor="#FEF2F1" class="ratesInfoBoxOdd">BANGLADESH</td>
+        <td bgcolor="#FEF2F1" class="ratesInfoBoxOdd">Bank Account Deposits</td>
+        <td bgcolor="#FEF2F1" class="ratesInfoBoxOdd">1 to 50,000</td>
+        <td bgcolor="#FEF2F1" class="ratesInfoBoxOdd"><div id="rateText"><span >10.00</span></div></td>
+      </tr>
+	  <tr>
+		<td bgcolor="#FEF2F1" class="ratesInfoBoxOdd">BANGLADESH</td>
+        <td bgcolor="#FEF2F1" class="ratesInfoBoxOdd">Cash Pickups</td>
+        <td bgcolor="#FEF2F1" class="ratesInfoBoxOdd">1 to 50,000</td>
+        <td bgcolor="#FEF2F1" class="ratesInfoBoxOdd"><div id="rateText"><span >10.00</span></div></td>
+      </tr>
+	  <tr class="blink_me" style="color:red">
+		
+		<td bgcolor="#FEF2F1" class="ratesInfoBoxOdd">BANGLADESH</td>
+		
+        <td bgcolor="#FEF2F1" class="ratesInfoBoxOdd">bKash</td>
+        <td bgcolor="#FEF2F1" class="ratesInfoBoxOdd">1 to 50,000</td>
+        <td bgcolor="#FEF2F1" class="ratesInfoBoxOdd" ><div id="rateText">3.00</div></td>
+      </tr>
+	   <tr>
+        <td colspan="4" bgcolor="#EF3E35" height="1"></td>
+      </tr>
+    </table></td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="ratesTitleBox" align="center"  style="font-size:100%; color:white; font:verdana " height="20" >  <span class="blink_me"> <b>The below EXCHANGE rates are available only at our Bukit Bintang (Lot 10) branch. </b> </span>  </td>
+<tr/>
+	<tr>
+	<td class="ratesTitleBox" align="center"  style="font-size:100%; color:white; font:verdana " height="20" >  <span class="blink_me"> The Exchange Rates may vary between other branches </span>  </td>
+	</tr>
+	<tr><td>&nbsp;</td></tr>
+	<tr>
+    <td class="museoMainTitleRed" height="50" >CURRENCY EXCHANGE RATES</td>
+  </tr>
+  <tr>
+  &nbsp;
+  </tr>
+  <tr>
+    <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td width="9%">&nbsp;</td>
+        <td width="6%">&nbsp;</td>
+        <td width="7%">&nbsp;</td>
+        <td width="21%">&nbsp;</td>
+        <td width="14%" rowspan="2" align="center" class="ratesTitleBox">We Buy</td>
+        <td width="14%" rowspan="2" align="center" class="ratesTitleBox">We Sell</td>
+        <td width="18%">&nbsp;</td>
+        <td width="11%">&nbsp;</td>
+      </tr>
+     <tr>
+        <td class="ratesTitleBox" align="center">Country</td>
+        <td class="ratesTitleBox" align="center">Unit</td>
+        <td class="ratesTitleBox" align="center">Code</td>
+        <td class="ratesTitleBox">Currency</td>
+        <td class="ratesTitleBox">Last Updated</td>
+        
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBox" align="center"><img src="images/countries/animated/USA.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBox" align="center">1</td>
+        <td class="ratesInfoBox" align="center">USD</td>
+        <td class="ratesInfoBox">US Dollar</td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="US Dollar">4.130</a></div></td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="US Dollar">4.180</a></div></td>
+        <td class="ratesInfoBox">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBox" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBoxOdd" align="center"><img src="images/countries/animated/ENGLAND.gif" /></td>
+        <td class="ratesInfoBoxOdd" align="center">1</td>
+        <td class="ratesInfoBoxOdd" align="center">GBP</td>
+        <td class="ratesInfoBoxOdd">Sterling Pound</td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Sterling Pound">5.340</a></div></td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Sterling Pound">5.440</a></div></td>
+        <td class="ratesInfoBoxOdd">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBoxOdd" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBox" align="center"><img src="images/countries/animated/EURO.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBox" align="center">1</td>
+        <td class="ratesInfoBox" align="center">EUR</td>
+        <td class="ratesInfoBox">EURO </td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="EURO ">4.440</a></div></td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="EURO ">4.550</a></div></td>
+        <td class="ratesInfoBox">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBox" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBoxOdd" align="center"><img src="images/countries/animated/AUS.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBoxOdd" align="center">1</td>
+        <td class="ratesInfoBoxOdd" align="center">AUD</td>
+        <td class="ratesInfoBoxOdd">Australian Dollar</td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Australian Dollar">2.680</a></div></td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Australian Dollar">2.760</a></div></td>
+        <td class="ratesInfoBoxOdd">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBoxOdd" align="center"></td>
+      </tr>	
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBox" align="center"><img src="images/countries/animated/sgd.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBox" align="center">1</td>
+        <td class="ratesInfoBox" align="center">SGD</td>
+        <td class="ratesInfoBox">Singapore Dollar</td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Singapore Dollar">3.170</a></div></td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Singapore Dollar">3.240</a></div></td>
+        <td class="ratesInfoBox">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBox" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBoxOdd" align="center"><img src="images/countries/animated/NEWZEALAND.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBoxOdd" align="center">1</td>
+        <td class="ratesInfoBoxOdd" align="center">NZD</td>
+        <td class="ratesInfoBoxOdd">New Zealand Dollar</td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="New Zealand Dollar">2.210<a></div></td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="New Zealand Dollar">2.320</a></div></td>
+        <td class="ratesInfoBoxOdd">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBoxOdd" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBox" align="center"><img src="images/countries/animated/CANADA.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBox" align="center">1</td>
+        <td class="ratesInfoBox" align="center">CAD</td>
+        <td class="ratesInfoBox">Canadian Dollar</td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Canadian Dollar">2.830</a></div></td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Canadian Dollar">2.930</a></div></td>
+        <td class="ratesInfoBox">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBox" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBoxOdd" align="center"><img src="images/countries/animated/FRANCE.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBoxOdd" align="center">1</td>
+        <td class="ratesInfoBoxOdd" align="center">CHF</td>
+        <td class="ratesInfoBoxOdd">Swiss Franc</td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Swiss Franc">4.770</a></div></td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Swiss Franc">4.935</a></div></td>
+        <td class="ratesInfoBoxOdd">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBoxOdd" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBox" align="center"><img src="images/countries/animated/try.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBox" align="center">1</td>
+        <td class="ratesInfoBox" align="center">TRY</td>
+        <td class="ratesInfoBox">Turkey Lira</td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Turkey Lira">8.000</a></div></td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Turkey Lira">9.000</a></div></td>
+        <td class="ratesInfoBox">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBox" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBoxOdd" align="center"><img src="images/countries/animated/bahrain.gif" width="57" height="37" /></td>
+        <td class="ratesInfoBoxOdd" align="center">1</td>
+        <td class="ratesInfoBoxOdd" align="center">BHD</td>
+        <td class="ratesInfoBoxOdd">Bahrain Dinar</td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Bahrain Dinar">0.000</a></div></td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Bahrain Dinar">0.000</a></div></td>
+        <td class="ratesInfoBoxOdd">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBoxOdd" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBox" align="center"><img src="images/countries/animated/HONGKONG.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBox" align="center">100</td>
+        <td class="ratesInfoBox" align="center">HKD</td>
+        <td class="ratesInfoBox">Hong Kong Dollar</td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Hong Kong Dollar">52.40</a></div></td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Hong Kong Dollar">53.90</a></div></td>
+        <td class="ratesInfoBox">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBox" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBoxOdd" align="center"><img src="images/countries/animated/THAILAND.gif" width="58" height="38" /></td>
+        <td class="ratesInfoBoxOdd" align="center">100</td>
+        <td class="ratesInfoBoxOdd" align="center">THB</td>
+        <td class="ratesInfoBoxOdd">Thai Bhat</td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Thai Baht">11.90</a></div></td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Thai Baht">12.70</a></div></td>
+        <td class="ratesInfoBoxOdd">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBoxOdd" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBox" align="center"><img src="images/countries/animated/SAUDI.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBox" align="center">100</td>
+        <td class="ratesInfoBox" align="center">SAR</td>
+        <td class="ratesInfoBox">Saudi Riyal</td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Saudi Riyals">105.0</a></div></td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Saudi Riyals">114.0</a></div></td>
+        <td class="ratesInfoBox">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBox" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBoxOdd" align="center"><img src="images/countries/animated/UAE.gif" width="58" height="37" /></td>
+        <td class="ratesInfoBoxOdd" align="center">100</td>
+        <td class="ratesInfoBoxOdd" align="center">UAE</td>
+        <td class="ratesInfoBoxOdd">UAE Dirham</td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="UAE Dirhams">108.0</a></div></td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="UAE Dirhams">116.0</a></div></td>
+        <td class="ratesInfoBoxOdd">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBoxOdd" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBox" align="center"><img src="images/countries/animated/CHINA.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBox" align="center">100</td>
+        <td class="ratesInfoBox" align="center">CNY</td>
+        <td class="ratesInfoBox">Chinese Renminbi</td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Chinese Renminbi">62.20</a></div></td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Chinese Renminbi">63.50</a></div></td>
+        <td class="ratesInfoBox">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBox" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBoxOdd" align="center"><img src="images/countries/animated/qatar.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBoxOdd" align="center">100</td>
+        <td class="ratesInfoBoxOdd" align="center">QAR</td>
+        <td class="ratesInfoBoxOdd">Qatar Riyal</td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Qatar Riyal">107.0</a></div></td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Qatar Riyal">114.5</a></div></td>
+        <td class="ratesInfoBoxOdd">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBoxOdd" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBox" align="center"><img src="images/countries/animated/TAIWAN.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBox" align="center">100</td>
+        <td class="ratesInfoBox" align="center">TWD</td>
+        <td class="ratesInfoBox">New Taiwan Dollar</td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="New Taiwan Dollar">12.20</a></div></td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="New Taiwan Dollar">12.90</a></div></td>
+        <td class="ratesInfoBox">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBox" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBoxOdd" align="center"><img src="images/countries/animated/south.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBoxOdd" align="center">100</td>
+        <td class="ratesInfoBoxOdd" align="center">ZAR</td>
+        <td class="ratesInfoBoxOdd">S.African Rand</td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="S.African Rand">0.00</a></div></td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="S.African Rand">0.00</a></div></td>
+        <td class="ratesInfoBoxOdd">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBoxOdd" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBox" align="center"><img src="images/countries/animated/PHILLIPPINES.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBox" align="center">100</td>
+        <td class="ratesInfoBox" align="center">PHP</td>
+        <td class="ratesInfoBox">Philippine Peso</td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Philippine Peso">6.100</a></div></td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Philippine Peso">6.800</a></div></td>
+        <td class="ratesInfoBox">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBox" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBoxOdd" align="center"><img src="images/countries/animated/INDIA.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBoxOdd" align="center">100</td>
+        <td class="ratesInfoBoxOdd" align="center">INR</td>
+        <td class="ratesInfoBoxOdd">Indian Rupee</td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Indian Rupee">4.150</a></div></td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Indian Rupee">4.590</a></div></td>
+        <td class="ratesInfoBoxOdd">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBoxOdd" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBox" align="center"><img src="images/countries/animated/KOREA.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBox" align="center">1000</td>
+        <td class="ratesInfoBox" align="center">KRW</td>
+        <td class="ratesInfoBox">Korean Won</td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Korean Won">3.070</a></div></td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Korean Won">3.19</a></div></td>
+        <td class="ratesInfoBox">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBox" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBoxOdd" align="center"><img src="images/countries/animated/JAPAN.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBoxOdd" align="center">1000</td>
+        <td class="ratesInfoBoxOdd" align="center">JPY</td>
+        <td class="ratesInfoBoxOdd">Japanese Yen</td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Japanese Yen">25.30</a></div></td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Japanese Yen">26.70</a></div></td>
+        <td class="ratesInfoBoxOdd">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBoxOdd" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBox" align="center"><img src="images/countries/animated/VIETNAM.gif" width="58" height="37" /></td>
+        <td class="ratesInfoBox" align="center">1M</td>
+        <td class="ratesInfoBox" align="center">VND</td>
+        <td class="ratesInfoBox">Vietnam Dong</td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Vietnam Dong">154.0</a></div></td>
+        <td class="ratesInfoBox" align="center"><div id="rateText"><a href="#" class="tooltip" title="Vietnam Dong">165.0</a></div></td>
+        <td class="ratesInfoBox">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBox" align="center"></td>
+      </tr>
+      <tr class="trHighlightBlue">
+        <td class="ratesInfoBoxOdd" align="center"><img src="images/countries/animated/INDONESIA.gif" width="57" height="38" /></td>
+        <td class="ratesInfoBoxOdd" align="center">1M</td>
+        <td class="ratesInfoBoxOdd" align="center">IDR</td>
+        <td class="ratesInfoBoxOdd">Indonesian Rupiah</td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Indonesian Rupiah">221.0</a></div></td>
+        <td class="ratesInfoBoxOdd" align="center"><div id="rateText"><a href="#" class="tooltip" title="Indonesian Rupiah">231.00</a></div></td>
+        <td class="ratesInfoBoxOdd">13-12-2026 10:41:21 AM</td>
+        <td class="ratesInfoBoxOdd" align="center"></td>
+      </tr>
+      <tr>
+        <td colspan="8" align="right" class="gothicParagraphWhite" height="50" valign="bottom">*Rates are subject to change.<br />*1M = 1 000 000 (1 Million).</td>
+</tr>
+
+    </table></td>
+  </tr>	
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+     <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+  
+  <tr>
+    <td align="center" style="font-size:80%; color:red; font:verdana" height="10" >
+	<br>
+	</td>
+  </tr>
+  <tr>
+    <td align="center"><div id="footerLine"></div></td>
+  </tr>
+  <tr>
+    <td height="5"></td>
+  </tr>
+  <tr>
+    <td align="center" class="museoFooterWhite">
+		Copyright @ KL REMIT EXCHANGE. All Rights Reserved<br>
+    </td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+  </tr>
+</table>
+</td>
+  </tr>
+</table>
+</body>
+</html>
