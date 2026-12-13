@@ -3,7 +3,7 @@
 Если сайт поменял вёрстку: сохраните свежую копию в tests/fixtures/<id>.<ext>
 (для browser-источников — видимый текст страницы), поправьте парсер и ожидания ниже.
 """
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -41,7 +41,7 @@ def test_parser(pid):
 
 def test_every_enabled_source_has_parser_and_fixture():
     for ex in load_config()["exchangers"]:
-        if ex.get("enabled", True):
+        if ex.get("enabled", True) and ex["fetch"]["type"] != "manual":
             assert ex["parser"] in PARSERS, ex["id"]
             assert ex["parser"] in CASES, f"нет теста для {ex['id']}"
 
@@ -90,3 +90,25 @@ def test_format_post():
     assert '<a href="https://maps.example/A&amp;B">A&amp;B</a>: ≈4.1000' in post
     assert "x" not in post.split("\n")[3:-2]
     assert format_post({"date": "2026-12-14", "exchangers": []}) is None
+
+
+def test_manual_source(monkeypatch):
+    import bot.pipeline as pl
+    from bot.util import now_myt
+    today = now_myt().date()
+    cfg = {"settings": {}, "exchangers": [
+        {"id": "m1", "name": "M1", "fetch": {"type": "manual"}, "parser": "manual"},
+        {"id": "m2", "name": "M2", "fetch": {"type": "manual"}, "parser": "manual"},
+        {"id": "m3", "name": "M3", "fetch": {"type": "manual"}, "parser": "manual"},
+    ]}
+    monkeypatch.setattr(pl, "load_manual", lambda: {
+        "m1": {"date": today, "buy": 4.12, "sell": 4.17},
+        "m2": {"date": today - timedelta(days=1), "buy": 4.12, "sell": 4.17},  # вчерашний — не берём
+        "m3": {"date": today, "buy": None, "sell": 4.18},                       # только sell — оценка
+    })
+    monkeypatch.setattr(pl, "market_mid", lambda: {"mid": 4.15, "source": "test", "date": None})
+    snap = pl.collect(cfg)
+    by = {r["id"]: r for r in snap["exchangers"]}
+    assert (by["m1"]["status"], by["m1"]["buy"]) == ("ok", 4.12)
+    assert by["m2"]["status"] == "skipped"
+    assert by["m3"]["status"] == "ok" and by["m3"]["buy_estimated"]

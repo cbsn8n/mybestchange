@@ -1,6 +1,6 @@
 # USD/MYR rates bot + site
 
-Ежедневно в ≈09:05 MYT собирает с сайтов сетевых обменников Куала-Лумпура курс USD/MYR,
+Ежедневно в ≈11:05 MYT собирает с сайтов сетевых обменников Куала-Лумпура курс USD/MYR,
 публикует пост в Telegram-канал и обновляет статический сайт. Всё бесплатно и в одном
 месте: **GitHub Actions** (cron, Python, Playwright) + **GitHub Pages** (сайт + JSON-данные),
 история курсов хранится в репозитории (`data/`).
@@ -25,7 +25,7 @@
   rejected; дата курса старше `max_age_days` → stale), оценка недостающего курса.
 - `bot/storage.py` — `data/latest.json` (снимок) и `data/history.json` (день = строка).
 - `bot/telegram.py` — пост (HTML, название = ссылка на Google Maps).
-- `.github/workflows/daily.yml` — cron `5 1 * * *` UTC → тесты → `python -m bot` → коммит `data/`
+- `.github/workflows/daily.yml` — cron `5 3 * * *` UTC (11:05 MYT) → тесты → `python -m bot` → коммит `data/`
   → вызов `pages.yml`. `pages.yml` — сборка `site/` + `data/` в Pages.
 - `site/` — сейчас заглушка; полноценный сайт по `docs/SITE_BRIEF.md`.
 - Секреты в GitHub: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. В репозиторий не коммитить
@@ -51,7 +51,8 @@
 ## Грабли (проверено 14.12.2026)
 
 - Не обходить защиту от ботов. MerchanTrade и Suria Muhabat закрыты Cloudflare «Just a moment» —
-  выключены. Не использовать ключи/пароли, зашитые во фронтенд сайтов (MaxMoney api-key,
+  подключены как `fetch.type: manual`: курс вписывается в `config/manual_rates.yaml` и берётся
+  только в день, указанный в `date` (иначе status=skipped, это не ошибка). Не использовать ключи/пароли, зашитые во фронтенд сайтов (MaxMoney api-key,
   Taj Muhabath rateboard) — вместо этого рендерить страницу в браузере как посетитель.
 - MaxMoney публикует только SELL, и виджет сейчас не рендерится даже в обычном браузере — выключен,
   парсер (SELL → оценка BUY) готов.
@@ -62,6 +63,6 @@
   E-Globex: строки таблицы без `<tr>` (регэксп). Wawasan: ModSecurity режет простой UA, курс —
   AJAX `getRateHistory/1` после захода на /home.
 - Jags Money переехал на jags.ai (Next.js, нужен browser).
-- Многие обменники обновляют курс около 10:00–10:40 MYT; в 09:00 часть показывает вчерашний.
+- Обменники обновляют курс около 10:25–10:45 MYT; в 09:00 часть показывала вчерашний — поэтому запуск в 11:05.
 - Cron GitHub опаздывает на 5–30 мин; плановые workflow отключаются через 60 дней без активности
   в репо — ежедневный коммит `data/` это предотвращает.

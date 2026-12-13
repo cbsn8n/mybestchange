@@ -12,6 +12,7 @@
 #   maps_url  — ссылка на Google Maps (клик по названию в посте)
 #   fetch     — откуда брать данные:
 #                 type: http     — обычный GET (или POST, см. method/warmup)
+#                 type: manual   — курс из config/manual_rates.yaml (только на указанную дату)
 #                 type: browser  — страница рендерится в headless Chromium,
 #                                  парсер получает видимый текст (innerText);
 #                                  wait_for — regex, который должен появиться в тексте
@@ -150,22 +151,24 @@ exchangers:
       BUY оценивается по медианному спреду. Включить, когда виджет снова заработает.
     branches: []
 
+  # ---- ручной ввод: сайты закрыты Cloudflare-проверкой «Just a moment» (403) для любых
+  # автоматических запросов; обходить защиту не делаем. Курс вписывается вручную в
+  # config/manual_rates.yaml и учитывается ТОЛЬКО в указанный там день.
+
   - id: merchantrade
     name: MerchanTrade
-    website: https://mtradeasia.com/
+    website: https://mtradeasia.com/exchange
     maps_url: https://maps.app.goo.gl/4SQzDzjrEwao5FDe6
-    fetch: {type: http, url: "https://mtradeasia.com/exchange"}
-    parser: null  # парсер не написан: разметку не получить
-    enabled: false
-    disabled_reason: Сайт закрыт Cloudflare-проверкой «Just a moment» (403) для автоматических запросов.
+    fetch: {type: manual}
+    parser: manual
+    enabled: true
     branches: []
 
   - id: suriamuhabat
     name: SuriaMuhabat
-    website: https://suriamuhabat.com.my/
+    website: https://suriamuhabat.com.my/?page_id=19
     maps_url: https://www.google.com/maps/search/Suria+Muhabat/@3.1390,101.6869,12z
-    fetch: {type: http, url: "https://suriamuhabat.com.my/money-exchange/"}
-    parser: null  # парсер не написан: разметку не получить
-    enabled: false
-    disabled_reason: Сайт закрыт Cloudflare-проверкой «Just a moment» (403) для автоматических запросов.
+    fetch: {type: manual}
+    parser: manual
+    enabled: true
     branches: []

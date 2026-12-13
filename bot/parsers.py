@@ -193,3 +193,12 @@ def maxmoney(text: str) -> RawQuote:
     if not m:
         raise ParseError("'USD 1 = MYR ..' не найдено")
     return _quote(None, m[1])
+
+
+# ---------- ручной ввод (config/manual_rates.yaml) ----------
+
+@parser("manual")
+def manual(body: str) -> RawQuote:
+    d = json.loads(body)
+    num = lambda v: None if v is None else str(v)  # noqa: E731
+    return _quote(num(d.get("buy")), num(d.get("sell")), str(d.get("date")))

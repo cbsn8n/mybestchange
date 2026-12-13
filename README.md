@@ -14,8 +14,11 @@
 3. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 4. Actions → «Daily USD/MYR» → Run workflow (галку Telegram можно снять для пробы).
 
-Дальше всё само: каждый день в 01:05 UTC (09:05 по Малайзии, GitHub может опоздать
+Дальше всё само: каждый день в 03:05 UTC (11:05 по Малайзии, GitHub может опоздать
 на 5–30 мин).
+
+MerchanTrade и Suria Muhabat закрыты от ботов — их курс можно вписать руками в
+[config/manual_rates.yaml](config/manual_rates.yaml) (учитывается только на указанную дату).
 
 ## Локально
 
