@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import statistics
 import time
 from pathlib import Path
@@ -74,17 +75,20 @@ def collect(cfg: dict, only: set[str] | None = None) -> dict[str, Any]:
                 rows.append(row)
                 continue
             t0 = time.monotonic()
+            body: str | None = None
             try:
                 parse = PARSERS.get(ex.get("parser") or "")
                 if parse is None:
                     raise ValueError(f"нет парсера {ex.get('parser')!r}")
-                q: RawQuote = parse(_fetch(ex["fetch"], browser))
+                body = _fetch(ex["fetch"], browser)
+                q: RawQuote = parse(body)
                 row.update(buy=q.buy, sell=q.sell, status="ok",
                            updated=q.updated.isoformat() if q.updated else None)
                 if q.updated and (today - q.updated).days > settings.get("max_age_days", 7):
                     row.update(status="stale", error=f"курс не обновлялся с {q.updated:%d.%m.%Y}")
             except Exception as e:  # noqa: BLE001 — один сломанный сайт не должен ронять прогон
                 row.update(status="error", error=f"{type(e).__name__}: {e}")
+                _dump(ex["id"], body if body is not None else getattr(e, "body", None))
             log.info("%-14s %-8s buy=%s sell=%s %.1fs %s", ex["id"], row["status"], row["buy"],
                      row["sell"], time.monotonic() - t0, row["error"] or "")
             rows.append(row)
@@ -105,6 +109,14 @@ def collect(cfg: dict, only: set[str] | None = None) -> dict[str, Any]:
         "spread_median": spread,
         "exchangers": ok + rest,
     }
+
+
+def _dump(source_id: str, body: str | None) -> None:
+    """При ошибке сохраняет, что отдал сайт, в $DEBUG_DIR (в Actions уходит в артефакт debug-pages)."""
+    d = os.environ.get("DEBUG_DIR")
+    if d and body:
+        Path(d).mkdir(parents=True, exist_ok=True)
+        (Path(d) / f"{source_id}.txt").write_text(body, encoding="utf-8")
 
 
 def _validate(rows: list[dict], market: dict | None, settings: dict) -> None:

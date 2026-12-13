@@ -9,9 +9,11 @@ on:
   workflow_dispatch:
   workflow_call:
 
+# Не отменять идущий деплой: иначе push и ежедневный прогон отменяют друг друга
+# («Deployment cancelled»). Новый просто дождётся очереди.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
