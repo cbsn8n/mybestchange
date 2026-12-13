@@ -58,40 +58,50 @@ def _fetch(spec: dict, browser: fetch.Browser) -> str:
     raise ValueError(f"неизвестный fetch.type: {kind}")
 
 
+RETRY_DELAY = int(os.environ.get("RETRY_DELAY", "60"))  # пауза перед повтором упавших, сек
+
+
+def _collect_one(ex: dict, browser: fetch.Browser, today, settings: dict, attempt: int) -> dict:
+    row = {k: ex.get(k) for k in ("id", "name", "website", "maps_url")}
+    row.update(branches=ex.get("branches") or [], buy=None, sell=None,
+               buy_estimated=False, sell_estimated=False, updated=None, error=None)
+    if not ex.get("enabled", True):
+        row.update(status="disabled", error=ex.get("disabled_reason"))
+        return row
+    t0 = time.monotonic()
+    body: str | None = None
+    try:
+        parse = PARSERS.get(ex.get("parser") or "")
+        if parse is None:
+            raise ValueError(f"нет парсера {ex.get('parser')!r}")
+        body = _fetch(ex["fetch"], browser)
+        q: RawQuote = parse(body)
+        row.update(buy=q.buy, sell=q.sell, status="ok",
+                   updated=q.updated.isoformat() if q.updated else None)
+        if q.updated and (today - q.updated).days > settings.get("max_age_days", 7):
+            row.update(status="stale", error=f"курс не обновлялся с {q.updated:%d.%m.%Y}")
+    except Exception as e:  # noqa: BLE001 — один сломанный сайт не должен ронять прогон
+        row.update(status="error", error=f"{type(e).__name__}: {e}")
+        _dump(f"{ex['id']}.try{attempt}", body if body is not None else getattr(e, "body", None))
+    log.info("%-14s %-8s buy=%s sell=%s %.1fs %s", ex["id"], row["status"], row["buy"],
+             row["sell"], time.monotonic() - t0, row["error"] or "")
+    return row
+
+
 def collect(cfg: dict, only: set[str] | None = None) -> dict[str, Any]:
     settings = cfg.get("settings", {})
     today = now_myt().date()
     browser = fetch.Browser()
-    rows: list[dict] = []
+    sources = [ex for ex in cfg["exchangers"] if not only or ex["id"] in only]
     try:
-        for ex in cfg["exchangers"]:
-            if only and ex["id"] not in only:
-                continue
-            row = {k: ex.get(k) for k in ("id", "name", "website", "maps_url")}
-            row.update(branches=ex.get("branches") or [], buy=None, sell=None,
-                       buy_estimated=False, sell_estimated=False, updated=None, error=None)
-            if not ex.get("enabled", True):
-                row.update(status="disabled", error=ex.get("disabled_reason"))
-                rows.append(row)
-                continue
-            t0 = time.monotonic()
-            body: str | None = None
-            try:
-                parse = PARSERS.get(ex.get("parser") or "")
-                if parse is None:
-                    raise ValueError(f"нет парсера {ex.get('parser')!r}")
-                body = _fetch(ex["fetch"], browser)
-                q: RawQuote = parse(body)
-                row.update(buy=q.buy, sell=q.sell, status="ok",
-                           updated=q.updated.isoformat() if q.updated else None)
-                if q.updated and (today - q.updated).days > settings.get("max_age_days", 7):
-                    row.update(status="stale", error=f"курс не обновлялся с {q.updated:%d.%m.%Y}")
-            except Exception as e:  # noqa: BLE001 — один сломанный сайт не должен ронять прогон
-                row.update(status="error", error=f"{type(e).__name__}: {e}")
-                _dump(ex["id"], body if body is not None else getattr(e, "body", None))
-            log.info("%-14s %-8s buy=%s sell=%s %.1fs %s", ex["id"], row["status"], row["buy"],
-                     row["sell"], time.monotonic() - t0, row["error"] or "")
-            rows.append(row)
+        rows = [_collect_one(ex, browser, today, settings, 1) for ex in sources]
+        # Сайты иногда разово отдают ошибку или пустую страницу — упавшие пробуем ещё раз.
+        failed = [i for i, r in enumerate(rows) if r["status"] == "error"]
+        if failed:
+            log.info("повтор через %d с для: %s", RETRY_DELAY, ", ".join(rows[i]["id"] for i in failed))
+            time.sleep(RETRY_DELAY)
+            for i in failed:
+                rows[i] = _collect_one(sources[i], browser, today, settings, 2)
     finally:
         browser.close()
 
