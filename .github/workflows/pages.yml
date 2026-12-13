@@ -25,7 +25,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,4 +45,11 @@ jobs:
         with:
           path: _site
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      # Pages отказывает, пока предыдущий деплой ещё «в процессе» — ждём и пробуем ещё раз
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 90
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
