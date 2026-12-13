@@ -2,7 +2,7 @@
  "pair": "USD/MYR",
  "rate_meaning": "buy = exchanger buys USD cash from customer (customer gets MYR); sell = exchanger sells USD",
  "date": "2026-12-14",
- "generated_at": "2026-12-14T03:02:05+08:00",
+ "generated_at": "2026-12-14T03:15:26+08:00",
  "market": {
   "mid": 4.173,
   "source": "frankfurter.dev (ECB)",
@@ -176,34 +176,6 @@
    "sell_estimated": false,
    "updated": null,
    "error": "На сайте публикуется только курс ПРОДАЖИ USD (калькулятор «You Pay MYR / You Get USD»), и на 14.12.2026 он не отрисовывается даже в обычном браузере. Парсер готов: берёт SELL, BUY оценивается по медианному спреду. Включить, когда виджет снова заработает.",
-   "status": "disabled"
-  },
-  {
-   "id": "merchantrade",
-   "name": "MerchanTrade",
-   "website": "https://mtradeasia.com/",
-   "maps_url": "https://maps.app.goo.gl/4SQzDzjrEwao5FDe6",
-   "branches": [],
-   "buy": null,
-   "sell": null,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
-   "error": "Сайт закрыт Cloudflare-проверкой «Just a moment» (403) для автоматических запросов.",
-   "status": "disabled"
-  },
-  {
-   "id": "suriamuhabat",
-   "name": "SuriaMuhabat",
-   "website": "https://suriamuhabat.com.my/",
-   "maps_url": "https://www.google.com/maps/search/Suria+Muhabat/@3.1390,101.6869,12z",
-   "branches": [],
-   "buy": null,
-   "sell": null,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
-   "error": "Сайт закрыт Cloudflare-проверкой «Just a moment» (403) для автоматических запросов.",
    "status": "disabled"
   }
  ]

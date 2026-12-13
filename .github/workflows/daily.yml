@@ -37,6 +37,9 @@ jobs:
           python -m playwright install --with-deps chromium
 
       - name: Tests (парсеры на сохранённых страницах)
+        # упавший тест не должен отменять пост: прогон и так станет красным в конце
+        id: tests
+        continue-on-error: true
         run: python -m pytest -q
 
       - name: Collect rates and post
@@ -65,10 +68,10 @@ jobs:
           git pull --rebase --autostash
           git push
 
-      - name: Fail if some sources are broken
-        if: steps.run.outputs.code == '2'
+      - name: Fail if some sources or tests are broken
+        if: steps.run.outputs.code == '2' || steps.tests.outcome == 'failure'
         run: |
-          echo "::error::Часть обменников не распарсилась — см. таблицу в Summary прогона"
+          echo "::error::Часть обменников не распарсилась или упали тесты — см. Summary прогона"
           exit 1
 
   pages:

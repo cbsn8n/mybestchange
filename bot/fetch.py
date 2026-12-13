@@ -30,6 +30,8 @@ def http(spec: dict) -> str:
                 r = s.request(method, spec["url"], timeout=TIMEOUT)
             if r.status_code == 403 and "Just a moment" in r.text:
                 raise FetchError("сайт закрыт проверкой Cloudflare (403)")
+            if 400 <= r.status_code < 500:
+                raise FetchError(f"HTTP {r.status_code} — страница недоступна (адрес сменился?)")
             r.raise_for_status()
             if not r.encoding or r.encoding.lower() == "iso-8859-1":
                 r.encoding = r.apparent_encoding

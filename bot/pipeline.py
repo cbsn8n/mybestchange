@@ -1,7 +1,6 @@
 """Сбор котировок: загрузка → парсинг → проверки → оценка недостающего курса → снимок."""
 from __future__ import annotations
 
-import json
 import logging
 import statistics
 import time
@@ -19,7 +18,6 @@ log = logging.getLogger("bot")
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "exchangers.yaml"
-MANUAL = ROOT / "config" / "manual_rates.yaml"
 
 
 def load_config(path: Path = CONFIG) -> dict:
@@ -50,17 +48,8 @@ def market_mid() -> dict | None:
     return None
 
 
-def load_manual(path: Path = MANUAL) -> dict:
-    if not path.exists():
-        return {}
-    with open(path, encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
-
-
 def _fetch(spec: dict, browser: fetch.Browser) -> str:
     kind = spec.get("type", "http")
-    if kind == "manual":
-        return json.dumps(spec["entry"], default=str)
     if kind == "http":
         return fetch.http(spec)
     if kind == "browser":
@@ -72,7 +61,6 @@ def collect(cfg: dict, only: set[str] | None = None) -> dict[str, Any]:
     settings = cfg.get("settings", {})
     today = now_myt().date()
     browser = fetch.Browser()
-    manual = load_manual()
     rows: list[dict] = []
     try:
         for ex in cfg["exchangers"]:
@@ -85,20 +73,12 @@ def collect(cfg: dict, only: set[str] | None = None) -> dict[str, Any]:
                 row.update(status="disabled", error=ex.get("disabled_reason"))
                 rows.append(row)
                 continue
-            spec = ex["fetch"]
-            if spec.get("type") == "manual":
-                entry = manual.get(ex["id"]) or {}
-                if str(entry.get("date")) != today.isoformat() or (entry.get("buy") is None and entry.get("sell") is None):
-                    row.update(status="skipped", error="нет ручного курса на сегодня (config/manual_rates.yaml)")
-                    rows.append(row)
-                    continue
-                spec = {**spec, "entry": entry}
             t0 = time.monotonic()
             try:
                 parse = PARSERS.get(ex.get("parser") or "")
                 if parse is None:
                     raise ValueError(f"нет парсера {ex.get('parser')!r}")
-                q: RawQuote = parse(_fetch(spec, browser))
+                q: RawQuote = parse(_fetch(ex["fetch"], browser))
                 row.update(buy=q.buy, sell=q.sell, status="ok",
                            updated=q.updated.isoformat() if q.updated else None)
                 if q.updated and (today - q.updated).days > settings.get("max_age_days", 7):
@@ -134,7 +114,7 @@ def _validate(rows: list[dict], market: dict | None, settings: dict) -> None:
     if market:
         ref = market["mid"]
     else:
-        vals = [r["buy"] or r["sell"] for r in ok]
+        vals = [r["buy"] for r in ok if r["buy"] is not None] or [r["sell"] for r in ok]
         ref = statistics.median(vals) if vals else None
     for r in ok:
         if r["buy"] is not None and r["sell"] is not None and r["buy"] > r["sell"]:

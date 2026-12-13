@@ -30,8 +30,9 @@ fetch("data/latest.json", { cache: "no-store" })
     const tb = document.getElementById("rows");
     for (const r of s.exchangers.filter(r => r.status === "ok")) {
       const tr = tb.insertRow();
-      const a = document.createElement("a");
-      a.href = r.maps_url; a.textContent = r.name; a.target = "_blank"; a.rel = "noopener";
+      const a = document.createElement(r.maps_url ? "a" : "span");
+      a.textContent = r.name;
+      if (r.maps_url) Object.assign(a, { href: r.maps_url, target: "_blank", rel: "noopener" });
       tr.insertCell().append(a);
       Object.assign(tr.insertCell(), { className: "n", textContent: (r.buy_estimated ? "≈" : "") + r.buy.toFixed(4) });
       Object.assign(tr.insertCell(), { className: "n", textContent: r.sell.toFixed(4) });

@@ -65,7 +65,7 @@
       "id": "jagsmoney", "name": "JagsMoney",
       "website": "https://jags.ai/", "maps_url": "https://…",
       "branches": [{"name": "Mid Valley", "address": "…", "lat": 3.118, "lng": 101.677}],
-      "status": "ok",            // ok | stale (курс на сайте старый) | error | rejected | disabled | skipped (нет ручного курса)
+      "status": "ok",            // ok | stale (курс на сайте старый) | error | rejected | disabled
       "buy": 4.163, "sell": 4.183,
       "buy_estimated": false, "sell_estimated": false,
       "updated": "2026-12-13",   // дата курса на сайте обменника, если она там есть, иначе null
