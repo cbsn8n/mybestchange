@@ -2,13 +2,13 @@
  "pair": "USD/MYR",
  "rate_meaning": "buy = exchanger buys USD cash from customer (customer gets MYR); sell = exchanger sells USD",
  "date": "2026-12-14",
- "generated_at": "2026-12-14T03:31:40+08:00",
+ "generated_at": "2026-12-14T03:35:17+08:00",
  "market": {
   "mid": 4.173,
   "source": "frankfurter.dev (ECB)",
   "date": "2026-12-11"
  },
- "spread_median": 0.00838,
+ "spread_median": 0.01196,
  "exchangers": [
   {
    "id": "jagsmoney",
@@ -39,6 +39,20 @@
    "status": "ok"
   },
   {
+   "id": "tajmuhabath",
+   "name": "Tajmuhabath",
+   "website": "https://www.tajmuhabath.com.my/web/",
+   "maps_url": "https://maps.app.goo.gl/q3eoC54U9Udrh3BN9",
+   "branches": [],
+   "buy": 4.155,
+   "sell": 4.175,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": "2026-12-13",
+   "error": null,
+   "status": "ok"
+  },
+  {
    "id": "eglobex",
    "name": "EGlobex",
    "website": "https://www.e-globex.com.my/",
@@ -46,6 +60,20 @@
    "branches": [],
    "buy": 4.14,
    "sell": 4.175,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": null,
+   "error": null,
+   "status": "ok"
+  },
+  {
+   "id": "shedah",
+   "name": "Shedahsdnbhd",
+   "website": "https://shedahsdnbhd.com/",
+   "maps_url": "https://maps.app.goo.gl/AGhecjdg3YRPTzj3A",
+   "branches": [],
+   "buy": 4.135,
+   "sell": 4.19,
    "buy_estimated": false,
    "sell_estimated": false,
    "updated": null,
@@ -67,6 +95,20 @@
    "status": "ok"
   },
   {
+   "id": "jalinanduta",
+   "name": "Jalinanduta",
+   "website": "https://www.jalinanduta.com/",
+   "maps_url": "https://maps.app.goo.gl/bJGJRTQhmhQXyhEv7",
+   "branches": [],
+   "buy": 4.13,
+   "sell": 4.18,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": null,
+   "error": null,
+   "status": "ok"
+  },
+  {
    "id": "wawasanilham",
    "name": "Wawasanilham",
    "website": "https://www.wawasanilham.com/",
@@ -81,60 +123,18 @@
    "status": "ok"
   },
   {
-   "id": "tajmuhabath",
-   "name": "Tajmuhabath",
-   "website": "https://www.tajmuhabath.com.my/web/",
-   "maps_url": "https://maps.app.goo.gl/q3eoC54U9Udrh3BN9",
-   "branches": [],
-   "buy": null,
-   "sell": null,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
-   "error": "FetchError: за 45 с на странице не появилось /US DOLLAR\\s+\\d/",
-   "status": "error"
-  },
-  {
-   "id": "shedah",
-   "name": "Shedahsdnbhd",
-   "website": "https://shedahsdnbhd.com/",
-   "maps_url": "https://maps.app.goo.gl/AGhecjdg3YRPTzj3A",
-   "branches": [],
-   "buy": null,
-   "sell": null,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
-   "error": "FetchError: HTTP 415 — страница недоступна (адрес сменился?)",
-   "status": "error"
-  },
-  {
-   "id": "jalinanduta",
-   "name": "Jalinanduta",
-   "website": "https://www.jalinanduta.com/",
-   "maps_url": "https://maps.app.goo.gl/bJGJRTQhmhQXyhEv7",
-   "branches": [],
-   "buy": null,
-   "sell": null,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
-   "error": "ParseError: строка /\\bUSD\\b.*UNITED STATES DOLLAR/ в таблице We Buy/We Sell не найдена",
-   "status": "error"
-  },
-  {
    "id": "rozmoney",
    "name": "RozMoney",
    "website": "https://rozmoneychanger.com/",
    "maps_url": "https://maps.app.goo.gl/dLFFnSUVY21GbLQS7",
    "branches": [],
-   "buy": null,
-   "sell": null,
+   "buy": 4.09,
+   "sell": 4.18,
    "buy_estimated": false,
    "sell_estimated": false,
-   "updated": null,
-   "error": "ParseError: строка /\\bUSD-B\\b/ в таблице We Buy/We Sell не найдена",
-   "status": "error"
+   "updated": "2026-12-11",
+   "error": null,
+   "status": "ok"
   },
   {
    "id": "antaraduit",
@@ -142,13 +142,13 @@
    "website": "https://www.antaraduit.com.my/",
    "maps_url": "https://maps.app.goo.gl/7kasvtA5GeEe6LsG6",
    "branches": [],
-   "buy": null,
-   "sell": null,
+   "buy": 4.07,
+   "sell": 4.18,
    "buy_estimated": false,
    "sell_estimated": false,
-   "updated": null,
-   "error": "ParseError: строка /\\bUSD\\b.*US DOLLAR BIG/ в таблице We Buy/We Sell не найдена",
-   "status": "error"
+   "updated": "2026-12-13",
+   "error": null,
+   "status": "ok"
   },
   {
    "id": "malikmaju",
@@ -156,13 +156,13 @@
    "website": "https://malikmaju.com.my/",
    "maps_url": "https://www.google.com/maps/search/Malik+Maju+Money+Changer/@3.1390,101.6869,12z",
    "branches": [],
-   "buy": null,
-   "sell": null,
+   "buy": 4.063,
+   "sell": 4.0786,
    "buy_estimated": false,
    "sell_estimated": false,
-   "updated": null,
-   "error": "FetchError: за 45 с на странице не появилось /USD\\s*/\\s*1\\s*BUY\\s*\\d/",
-   "status": "error"
+   "updated": "2026-11-12",
+   "error": "курс не обновлялся с 12.11.2026",
+   "status": "stale"
   },
   {
    "id": "maxmoney",
