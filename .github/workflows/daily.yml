@@ -2,16 +2,21 @@ name: Daily USD/MYR
 
 on:
   schedule:
-    # 03:05 UTC = 11:05 по Малайзии. Обменники обновляют курс около 10:25–10:45 MYT —
-    # в 9 утра часть сайтов ещё показывала вчерашний. GitHub запускает cron с опозданием
-    # 5–30 мин, а в начале часа очереди длиннее, поэтому не :00.
-    - cron: "5 3 * * *"
+    # ЗАПАСНОЙ запуск: 03:35 UTC = 11:35 по Малайзии. Основной — внешний будильник
+    # (cron-job.org → workflow_dispatch в 11:05 MYT), потому что cron GitHub ненадёжен:
+    # 14–15.12.2026 он пропустил два запуска и выполнил один с опозданием на 16 часов.
+    # Бот сам не публикует вне окна 10:30–15:00 MYT и не постит дважды за день.
+    - cron: "35 3 * * *"
   workflow_dispatch:
     inputs:
       telegram:
         description: "Отправить пост в Telegram"
         type: boolean
         default: true
+      force:
+        description: "Игнорировать окно 10:30–15:00 MYT и «сегодня уже постили»"
+        type: boolean
+        default: false
 
 concurrency:
   group: daily-rates
@@ -49,11 +54,12 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DEBUG_DIR: debug
           NO_TG: ${{ github.event_name == 'workflow_dispatch' && !inputs.telegram && '--no-telegram' || '' }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '--force' || '' }}
         # код 2 = пост ушёл, но часть источников сломана: данные всё равно коммитим,
         # а прогон помечаем красным в конце, чтобы пришло письмо
         run: |
           set +e
-          python -m bot $NO_TG
+          python -m bot $NO_TG $FORCE
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           [ "$code" = 0 ] || [ "$code" = 2 ]

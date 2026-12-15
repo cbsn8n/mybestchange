@@ -82,6 +82,29 @@ def test_validate_and_estimate():
     assert est["buy_estimated"] and est["buy"] == round(4.18 * (1 - spread), 4)
 
 
+def test_post_window():
+    from datetime import time
+    from bot.__main__ import in_post_window
+    assert in_post_window(time(11, 5)) and in_post_window(time(10, 30)) and in_post_window(time(15, 0))
+    assert not in_post_window(time(2, 51)) and not in_post_window(time(4, 2)) and not in_post_window(time(16, 0))
+
+
+def test_once_per_day(tmp_path):
+    from bot import storage
+    assert storage.last_post_date(tmp_path) is None
+    storage.mark_posted("2026-12-16", "2026-12-16T11:06:00+08:00", tmp_path)
+    assert storage.last_post_date(tmp_path) == "2026-12-16"
+
+
+def test_main_outside_window_does_nothing(monkeypatch):
+    import bot.__main__ as m
+    from datetime import datetime
+    from bot.util import MYT
+    monkeypatch.setattr(m, "now_myt", lambda: datetime(2026, 12, 16, 2, 51, tzinfo=MYT))
+    monkeypatch.setattr(m, "collect", lambda *a, **k: (_ for _ in ()).throw(AssertionError("не должен собирать")))
+    assert m.main([]) == 0
+
+
 def test_format_post():
     snap = {"date": "2026-12-14", "exchangers": [_row("A&B", 4.1, 4.15), _row("x", None, None, "error")]}
     snap["exchangers"][0]["buy_estimated"] = True

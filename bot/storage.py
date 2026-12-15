@@ -37,3 +37,18 @@ def save(snapshot: dict, data_dir: Path = DATA) -> None:
     tmp = hist_path.with_suffix(".tmp")
     tmp.write_text(f'{{"pair":{json.dumps(hist["pair"])},"days":[\n{body}\n]}}\n', encoding="utf-8")
     tmp.replace(hist_path)
+
+
+def last_post_date(data_dir: Path = DATA) -> str | None:
+    """Дата (MYT, ISO) последнего успешно отправленного поста — защита от повторов за день."""
+    p = data_dir / "last_post.json"
+    if not p.exists():
+        return None
+    try:
+        return json.loads(p.read_text(encoding="utf-8")).get("date")
+    except ValueError:
+        return None
+
+
+def mark_posted(day: str, at: str, data_dir: Path = DATA) -> None:
+    _write(data_dir / "last_post.json", {"date": day, "posted_at": at})

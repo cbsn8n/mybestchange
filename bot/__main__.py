@@ -1,4 +1,8 @@
-"""Запуск: python -m bot [--no-telegram] [--no-save] [--only id1,id2]
+"""Запуск: python -m bot [--no-telegram] [--no-save] [--only id1,id2] [--force]
+
+Защита от кривого расписания: без --force бот работает только в окне POST_WINDOW по
+Малайзии (вне окна — ничего не собирает и не пишет, код 0) и публикует не больше
+одного поста в день (отметка в data/last_post.json).
 
 Код выхода: 0 — всё ок; 1 — ни одной котировки или Telegram не принял пост;
 2 — пост ушёл, но часть источников сломана (виден как ошибка в GitHub Actions,
@@ -10,9 +14,25 @@ import argparse
 import logging
 import os
 import sys
+from datetime import time
 
 from . import storage, telegram
 from .pipeline import collect, load_config
+from .util import now_myt
+
+# Обменники обновляют курсы ~10:25–10:45 MYT; позже 15:00 — значит, запуск сильно опоздал.
+POST_WINDOW = (time(10, 30), time(15, 0))
+
+
+def in_post_window(t: time) -> bool:
+    return POST_WINDOW[0] <= t <= POST_WINDOW[1]
+
+
+def _note(text: str) -> None:
+    print(text)
+    if path := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(text + "\n")
 
 
 def _summary(snapshot: dict) -> str:
@@ -32,11 +52,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-telegram", action="store_true", help="не отправлять пост, только напечатать")
     ap.add_argument("--no-save", action="store_true", help="не писать data/*.json")
     ap.add_argument("--only", help="опросить только эти id через запятую")
+    ap.add_argument("--force", action="store_true",
+                    help="игнорировать окно публикации и отметку «сегодня уже постили»")
     args = ap.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
+
+    now = now_myt()
+    if not args.force and not in_post_window(now.time()):
+        _note(f"Сейчас {now:%H:%M} MYT — вне окна {POST_WINDOW[0]:%H:%M}–{POST_WINDOW[1]:%H:%M}: "
+              "ничего не делаю (запуск опоздал или пришёл не вовремя). Для ручного запуска — --force.")
+        return 0
 
     snapshot = collect(load_config(), set(args.only.split(",")) if args.only else None)
     summary = _summary(snapshot)
@@ -54,8 +82,13 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(post)
     if not args.no_telegram:
-        telegram.send(post)
-        print("Отправлено в Telegram.")
+        if not args.force and storage.last_post_date() == snapshot["date"]:
+            _note(f"Пост за {snapshot['date']} уже отправлен — повторно не публикую (для повтора — --force).")
+        else:
+            telegram.send(post)
+            print("Отправлено в Telegram.")
+            if not args.no_save:
+                storage.mark_posted(snapshot["date"], now_myt().isoformat(timespec="seconds"))
 
     broken = [r["name"] for r in snapshot["exchangers"] if r["status"] in ("error", "rejected")]
     if broken:

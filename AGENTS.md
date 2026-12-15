@@ -25,7 +25,10 @@
   rejected; дата курса старше `max_age_days` → stale), оценка недостающего курса.
 - `bot/storage.py` — `data/latest.json` (снимок) и `data/history.json` (день = строка).
 - `bot/telegram.py` — пост (HTML, название = ссылка на Google Maps).
-- `.github/workflows/daily.yml` — cron `5 3 * * *` UTC (11:05 MYT) → тесты → `python -m bot` → коммит `data/`
+- Запуск: внешний будильник cron-job.org → `workflow_dispatch` в 11:05 MYT (основной);
+  cron GitHub `35 3 * * *` (11:35 MYT) — запасной. Бот без `--force` работает только в окне
+  10:30–15:00 MYT и постит не больше раза в день (`data/last_post.json`).
+- `.github/workflows/daily.yml` — тесты → `python -m bot` → коммит `data/`
   → вызов `pages.yml`. `pages.yml` — сборка `site/` + `data/` в Pages.
 - `site/` — сейчас заглушка; полноценный сайт по `docs/SITE_BRIEF.md`.
 - Секреты в GitHub: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. В репозиторий не коммитить
@@ -69,5 +72,8 @@
   по одному красному прогону — смотреть `debug-pages`.
 - Telegram: id канала только с префиксом `-100` (`-1003182628090`), иначе «chat not found».
 - Обменники обновляют курс около 10:25–10:45 MYT; в 09:00 часть показывала вчерашний — поэтому запуск в 11:05.
-- Cron GitHub опаздывает на 5–30 мин; плановые workflow отключаются через 60 дней без активности
+- Cron GitHub ненадёжен: 14–15.12.2026 пропустил два запуска и выполнил один с опозданием 16 ч
+  (ночной пост) — поэтому внешний будильник + окно публикации. Ручной запуск вне окна —
+  `gh workflow run daily.yml --repo cbsn8n/mybestchange -f force=true`.
+- Ещё про cron GitHub: плановые workflow отключаются через 60 дней без активности
   в репо — ежедневный коммит `data/` это предотвращает.
