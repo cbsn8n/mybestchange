@@ -1,0 +1,245 @@
+/* Shared controls */
+.overview,.settlement {
+  font-variant-numeric: tabular-nums;
+  --line: #dde3eb;
+}
+.overview header,.settlement header { height: 68px; font-weight: 500 }
+.overview nav,.settlement nav { margin: 0 auto 0 48px; height: 100% }
+.overview nav a:first-child,.settlement nav a:first-child {
+  height: 100%; position: relative; font-weight: 650;
+}
+.overview nav a:first-child::after,.settlement nav a:first-child::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--active);
+}
+.overview-title,.settlement-title,.settlement-tools,.presets {
+  display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+}
+.overview h1,.settlement h1 { font-size: 32px; letter-spacing: -.04em }
+.overview h2,.settlement h2 { font-size: 21px; font-weight: 650; letter-spacing: -.03em }
+.overview .stamp,.settlement .stamp { margin-left: auto }
+.overview .place,.settlement .place { gap: 4px; font-size: 14px }
+.presets { gap: 7px }
+.presets button {
+  justify-content: center; padding: 7px 12px; font-weight: 500; font-size: 13px;
+  border: 1px solid; border-radius: 5px;
+}
+.overview .map-view,.settlement .map-view { border-radius: 8px }
+.overview footer,.settlement footer { color: #536070; font-size: 13px }
+.overview .converter span,.settlement .converter span { opacity: 1 }
+.overview .converter input,.settlement .converter input { padding: 0; font-variant-numeric: tabular-nums }
+
+/* Rate overview */
+.overview {
+  --font: Inter, Arial, sans-serif;
+  --paper: #f3f6fa;
+  --ink: #142843;
+  --accent: #1055bd;
+  --active: #65a9ff;
+  --secondary: #546780;
+}
+.masthead { background: #0b254b; color: white }
+.masthead .logo svg { width: 29px; height: 29px }
+.masthead nav { color: #c6d5eb }
+.masthead nav a:first-child { color: white }
+.masthead .grid-link { border-color: #ffffff36 }
+.masthead .telegram { font-weight: 500; color: #d6e8ff }
+.overview-title { margin: 32px 0 22px; color: var(--secondary) }
+.overview h1 { color: var(--ink) }
+.overview .place { padding-left: 16px; border-left: 1px solid #c9d3df }
+.metrics,.overview-grid>section,.overview-grid aside {
+  border: 1px solid var(--line); background: white; border-radius: 10px;
+  box-shadow: 0 2px 4px #12274e04;
+}
+.metrics {
+  display: grid; grid-template-columns: repeat(4, 1fr); align-items: center;
+  padding: 22px 0; margin-bottom: 20px;
+}
+.metrics div { display: grid; padding: 0 clamp(16px,2.2vw,36px); gap: 6px }
+.metrics div+div { border-left: 1px solid var(--line) }
+.metrics span,.overview .converter span,.bank-winner span {
+  font-size: 13px; color: var(--secondary); font-weight: 500;
+}
+.metrics strong,.metrics div:first-child span { font-size: 28px; line-height: 1.15; font-weight: 650; letter-spacing: -.03em }
+.metrics div:first-child span { color: var(--ink); font-size: 24px; order: 1 }
+.metrics div:first-child strong { font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--secondary) }
+.metrics div:nth-child(2) strong { color: var(--accent) }
+.overview-grid { display: grid; grid-template-columns: minmax(0,1fr) 330px; gap: 20px; align-items: start }
+.overview-grid .panel-head { justify-content: space-between; padding: 20px 22px }
+.overview-grid .panel-head button { font-size: 13px; color: var(--accent); font-weight: 550 }
+.overview table { font-size: 14px }
+.overview thead { background: #f5f8fc; font-weight: 500; color: var(--secondary); opacity: 1 }
+.overview thead th { font-weight: 550; border-top: 1px solid var(--line) }
+.overview td,.overview th { padding: 8px 10px }
+.overview th:first-child { padding-left: 22px }
+.overview td:last-child { padding-right: 14px }
+.overview th button { gap: 14px; font-weight: 600 }
+.overview th small { color: var(--secondary); opacity: 1; width: 20px; font-weight: 400 }
+.overview tbody tr:first-child { background: #eaf3ff; box-shadow: inset 3px 0 var(--accent) }
+.overview tbody tr:first-child th button,.overview tbody tr:first-child td:nth-child(4) { color: var(--accent); font-weight: 700 }
+.overview tbody tr:last-child>* { border-bottom: 0 }
+.overview td:nth-child(4) { font-weight: 550 }
+.overview td button { color: var(--secondary) }
+.overview td button:hover { color: var(--accent) }
+.overview-grid aside { padding: 22px }
+.overview .converter { display: contents }
+.overview .converter>svg { display: none }
+.overview .converter label { margin: 22px 0 10px }
+.overview .converter label div {
+  font-size: 22px; padding: 11px 14px; border-radius: 6px; border: 1px solid #b7c6da;
+}
+.overview .converter b { color: var(--secondary); font-size: 14px }
+.overview .presets button { flex: 1; padding-inline: 5px; color: var(--secondary); border-color: var(--line); font-size: 12px }
+.overview .presets [aria-pressed=true] { background: #eaf3ff; border-color: #b5d1ff; color: var(--accent) }
+.overview .result { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 20px }
+.overview .result>div { font-size: 30px; line-height: 1.2; color: var(--accent); letter-spacing: -.03em }
+.bank-winner { display: grid; gap: 4px; margin: 18px 0 }
+.bank-winner b { font-size: 17px }
+.overview aside .route { font-size: 14px; border-radius: 6px; background: var(--accent); color: white; padding: 13px; justify-content: center }
+.overview aside .show { width: 100%; margin-top: 8px; font-size: 14px }
+
+/* Payout comparison */
+.settlement {
+  --font: "Golos Text", Arial, sans-serif;
+  --paper: #fff;
+  --ink: #152e29;
+  --accent: #00674f;
+  --active: #048361;
+  --line: #d9e1de;
+}
+.settlement .frame { max-width: 1100px }
+.settlement .logo { color: var(--accent); font-size: 21px; letter-spacing: -.04em }
+.settlement .logo svg { background: var(--accent); color: white; padding: 5px; width: 30px; height: 30px; border-radius: 5px }
+.settlement .telegram { color: var(--accent) }
+.settlement-band { padding: 32px 0 36px; background: #073e34; color: white }
+.settlement-title { color: #c3e1d7 }
+.settlement-title h1 { color: white; font-size: 25px; letter-spacing: -.025em }
+.settlement-title .place { font-size: 14px; border-left: 1px solid #557d75; padding-left: 16px }
+.settlement .converter { margin: 32px 0 16px; gap: clamp(28px,5vw,72px) }
+.settlement .converter>*>span { color: #c1dcd3; font-size: 15px }
+.settlement .converter>*>div {
+  font-size: clamp(38px,4.8vw,62px); line-height: 1.25; padding-bottom: 12px;
+  letter-spacing: -.045em; border-bottom: 1px solid #779b92; min-height: 1.6em;
+}
+.settlement .converter>label>div { border-bottom: 2px solid #a1d8c8 }
+.settlement .converter>label:focus-within { outline: 0 }
+.settlement .converter>label:focus-within div { border-color: #fff }
+.settlement .converter>label:has(input[aria-invalid=true]) div { border-color: #ffa58c }
+.settlement .converter input { letter-spacing: inherit }
+.settlement .converter b { font-size: 22px; font-weight: 500; letter-spacing: 0 }
+.settlement .converter>svg { color: #92b8ae; font-size: 32px; stroke-width: 1.3 }
+.settlement .result output { color: #98ebcf }
+.settlement-tools { justify-content: space-between; color: #cae2da; font-size: 14px }
+.settlement-tools b { color: white; margin-left: 5px }
+.settlement .presets button { color: #e0ebe8; border-color: #52786f; padding-inline: 16px }
+.settlement .presets [aria-pressed=true] { background: #d5f7eb; color: #044635; border-color: #d5f7eb }
+.settlement .heading { margin: 34px 0 20px; gap: 26px }
+.settlement .heading h2 { font-size: 26px }
+.settlement .market { color: #486058; font-size: 14px }
+.settlement .market b { color: var(--ink); margin-left: 5px }
+.payment-head,.payment { display: grid; grid-template-columns: 1.4fr .7fr 1.1fr 1fr 1.1fr; align-items: center; gap: 14px; padding: 14px 18px; text-align: right }
+.payment-head { color: #51675f; font-size: 13px; font-weight: 500; border-block: 1px solid var(--line); padding-block: 10px }
+.payment-head span:first-child { text-align: left }
+.payment { border-bottom: 1px solid var(--line) }
+.payment-list article:first-of-type { background: #edf8f3 }
+.payment>button { flex-direction: column; gap: 4px; align-items: flex-start; font-size: 16px; font-weight: 600; letter-spacing: -.015em; overflow-wrap: anywhere }
+.payment small { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #5b7067; font-weight: 400; letter-spacing: 0 }
+.payment strong { font-size: 21px; letter-spacing: -.025em; font-weight: 600; min-width: 0 }
+.unit-price { font-size: 16px }
+.difference { font-size: 14px; font-weight: 500; color: #5b675f }
+.payment-list article:first-of-type strong,.difference:not(:has(output)) { color: var(--accent); font-weight: 700 }
+.payment-actions { display: flex; gap: 16px; justify-content: flex-end; color: #526d62; font-size: 14px }
+.payment-actions .route { font-weight: 500 }
+
+@media(max-width:1050px) {
+  .overview nav,.settlement nav { margin-left: 10px; gap: 20px }
+  .overview-grid { grid-template-columns: minmax(0,1fr) 280px; gap: 12px }
+  .overview-grid aside { padding: 16px }
+  .overview th button { gap: 6px }
+  .overview th:first-child { padding-left: 12px }
+  .overview td,.overview th { padding-inline: 6px }
+  .overview td:last-child { padding-right: 6px }
+  .payment-actions { gap: 8px }
+}
+@media(max-width:960px) {
+  .overview-grid { grid-template-columns: 100% }
+  .overview-grid aside { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; align-items: center }
+  .overview-grid aside h2 { grid-column: 1/-1 }
+  .overview .result { grid-column: 2; grid-row: 2; border: 0; margin: 0; padding: 8px 0 0 }
+  .overview .bank-winner { grid-column: 2; grid-row: 3 }
+  .overview .converter label,.overview .bank-winner { margin: 14px 0 }
+  .overview aside .show { margin: 0 }
+  .payment-head,.payment { padding-inline: 10px; gap: 8px }
+  .payment-actions .route { font-size: 13px }
+}
+@media(max-width:840px) {
+  .overview header,.settlement header { gap: 12px; height: 60px }
+  .overview .logo,.settlement .logo { margin-right: auto; font-size: 18px }
+  .overview nav,.settlement nav { display: none }
+  .settlement .heading { margin: 24px 0 14px; gap: 12px; justify-content: space-between }
+  .settlement .heading h2 { font-size: 22px }
+  .settlement-tools { font-size: 13px; gap: 12px }
+  .settlement .presets button { padding-inline: 12px }
+  .metrics span { font-size: 12px }
+  .metrics div { padding-inline: 12px }
+  .metrics strong,.metrics div:first-child span { font-size: 22px }
+  .payment-actions .route { font-size: 0; gap: 0; width: 32px; justify-content: center; height: 36px }
+  .payment-actions .route svg { font-size: 14px }
+  .payment-head,.payment { grid-template-columns: 1.5fr .7fr 1.1fr 1.1fr 72px }
+}
+@media(max-width:760px) {
+  .overview-title,.settlement-title { gap: 10px; margin: 20px 0 16px }
+  .overview h1,.settlement h1 { flex-basis: 100%; font-size: 24px }
+  .overview-title .place,.settlement-title .place { border: none; font-size: 12px; padding: 0 }
+  .overview .stamp,.settlement .stamp { font-size: 11px }
+  .overview-grid .panel-head { padding: 14px 12px }
+  .overview-grid .panel-head h2 { font-size: 17px }
+  .overview-grid .panel-head button { gap: 4px; font-size: 12px }
+  .overview td,.overview th { font-size: 12px; padding-inline: 5px }
+  .overview .table-box .show { display: none }
+  .settlement-band { padding: 20px 0 }
+  .settlement-title { margin: 0 }
+  .settlement .converter { gap: 12px; margin: 20px 0 12px }
+  .settlement .converter>*>div { font-size: clamp(22px,5.2vw,38px); padding-bottom: 6px }
+  .settlement .converter b { font-size: 14px }
+  .settlement .converter>*>span,.settlement .market,.settlement .heading button { font-size: 13px }
+  .settlement .converter>svg { font-size: 16px }
+  .payment-head,.payment { font-size: 12px }
+  .payment>button,.unit-price { font-size: 14px }
+  .payment strong { font-size: 17px }
+  .difference { font-size: 12px }
+}
+@media(max-width:600px) {
+  .metrics { grid-template-columns: repeat(2,1fr); padding: 14px 0; gap: 16px 0; margin-bottom: 12px }
+  .metrics div { gap: 3px; padding-inline: 16px }
+  .metrics div:nth-child(3) { border: none }
+  .overview-grid aside { display: block }
+  .overview .result { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px }
+  .overview .table-box tr>:nth-child(4) { display: none }
+  .overview th button { white-space: normal; text-align: left; gap: 4px }
+  .overview th small { width: 18px; font-size: 10px; flex-shrink: 0 }
+  .overview td:last-child { padding-inline: 0 4px }
+  .settlement .converter { gap: 6px }
+  .settlement .converter>label { flex: .8 }
+  .settlement .converter b { font-size: 12px }
+  .settlement .converter>*>div { gap: 4px }
+  .settlement .presets { width: 100% }
+  .settlement .presets button { flex: 1; padding-inline: 4px }
+  .payment-head,.payment { grid-template-columns: 1.4fr .75fr 1.05fr; padding: 10px 6px; gap: 2px 6px }
+  .payment-head span:nth-child(4) { display: none }
+  .payment>button { grid-row: 1/3 }
+  .payment-actions { grid-row: 2; grid-column: 2; gap: 2px }
+  .payment-actions>* { min-height: 32px }
+  .difference { align-self: center; grid-row: 2; grid-column: 3 }
+  .payment strong { font-size: 16px }
+  .payment-head,.payment small { font-size: 11px }
+}
+@media(max-width:380px) {
+  .overview-title,.settlement-title { gap: 6px }
+  .overview .stamp,.settlement .stamp { font-size: 10px }
+  .overview-grid .panel-head h2 { font-size: 15px }
+  .overview th small { display: none }
+  .overview .logo,.settlement .logo { font-size: 16px }
+  .settlement .converter>svg { display: none }
+  .settlement .converter { gap: 16px }
+  .settlement .market,.settlement .heading button { font-size: 12px }
+}

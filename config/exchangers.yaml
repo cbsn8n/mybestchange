@@ -17,7 +17,8 @@
 #                                  wait_for — regex, который должен появиться в тексте
 #   parser    — имя функции в bot/parsers.py
 #   enabled   — false: источник не опрашивается (причина в disabled_reason)
-#   branches  — точки на карте для сайта: [{name, address, lat, lng}] (заполнить позже)
+#   branches  — точки на карте для сайта: [{name, address, lat, lng}]
+#               Адреса — из списков филиалов. Для ТЦ точка может обозначать здание.
 
 settings:
   # котировка старше стольких дней считается устаревшей и не попадает в пост
@@ -35,7 +36,9 @@ exchangers:
     fetch: {type: http, url: "https://www.mymoneymaster.com.my/fullrate"}
     parser: mymoneymaster
     enabled: true
-    branches: []
+    # https://www.mymoneymaster.com.my/contact
+    branches:
+      - {name: "Mid Valley Megamall", address: "LG-040, Mid Valley Megamall, Lingkaran Syed Putra, 59200 Kuala Lumpur", lat: 3.1175424, lng: 101.6773859}
 
   - id: tajmuhabath
     name: Tajmuhabath
@@ -45,7 +48,19 @@ exchangers:
     fetch: {type: browser, url: "https://www.tajmuhabath.com.my/web/rates.html", wait_for: "US DOLLAR\\s+\\d"}
     parser: tajmuhabath
     enabled: true
-    branches: []
+    # https://www.tajmuhabath.com.my/web/contact.html
+    branches:
+      - {name: "The Exchange TRX", address: "C.99.A, Concourse Level, The Exchange TRX, Persiaran TRX, 55188 Kuala Lumpur", lat: 3.1425382, lng: 101.7180795}
+      - {name: "LaLaport BBCC", address: "LG1-13C, LaLaport BBCC, 2 Jalan Hang Tuah, 55100 Kuala Lumpur", lat: 3.140621, lng: 101.7081781}
+      - {name: "Cheras Leisure Mall", address: "LG-07, Cheras Leisure Mall, Jalan Manis 2, Taman Segar, 56100 Kuala Lumpur", lat: 3.0908725, lng: 101.7423126}
+      - {name: "AEON BiG Bandar Tun Hussein Onn", address: "G34, AEON BiG Bandar Tun Hussein Onn, 43200 Kajang, Selangor", lat: 3.0488879, lng: 101.7588062}
+      - {name: "118 Mall", address: "L3-19, 118 Mall, Jalan Hang Jebat, 50118 Kuala Lumpur", lat: 3.141283, lng: 101.701606}
+      - {name: "Econsave Balakong", address: "BL 13, Econsave, Lot 2637 Jalan Balakong, 43200 Cheras, Selangor", lat: 3.0329235, lng: 101.7625517}
+      - {name: "CS Bangi Avenue", address: "L-014, CS Pasaraya, 1 Persiaran Bangi Avenue, 43000 Kajang, Selangor", lat: 2.9029425, lng: 101.7896868}
+      - {name: "Jalan Bunus", address: "143 Jalan Bunus, off Jalan Masjid India, 50100 Kuala Lumpur", lat: 3.1534519, lng: 101.6976102}
+      - {name: "IOI City Mall", address: "G-56, IOI City Mall, Lebuh IRC, 62502 Putrajaya", lat: 2.96931, lng: 101.7122854}
+      - {name: "Semua House", address: "B1-07, Semua House, Jalan Bunus 6, 50100 Kuala Lumpur", lat: 3.1551662, lng: 101.6971574}
+      - {name: "AEON Mall Cheras Selatan", address: "G50, AEON Mall Cheras Selatan, Lebuh Tun Hussein Onn, 43200 Balakong, Selangor", lat: 3.0332544, lng: 101.764479}
 
   - id: shedah
     name: Shedahsdnbhd
@@ -54,7 +69,9 @@ exchangers:
     fetch: {type: http, url: "https://shedahsdnbhd.com/"}
     parser: shedah
     enabled: true
-    branches: []
+    # https://shedahsdnbhd.com/#mycontact
+    branches:
+      - {name: "Tai Ichi Hotel", address: "78-G, Tai Ichi Hotel, Jalan Bukit Bintang, 55100 Kuala Lumpur", lat: 3.1457978, lng: 101.7098979}
 
   - id: klremit
     name: KLremitexchange
@@ -63,7 +80,23 @@ exchangers:
     fetch: {type: http, url: "http://www.klremitexchange.com/rates.php"}
     parser: klremit
     enabled: true
-    branches: []
+    # http://www.klremitexchange.com/locateUs.php
+    branches:
+      - {name: "Lot 10 Bukit Bintang", address: "LTC/T3, Lot 10 Shopping Centre, 50 Jalan Sultan Ismail, 50250 Kuala Lumpur", lat: 3.146459, lng: 101.712647}
+      - {name: "Mid Valley Megamall", address: "LG42, Mid Valley Megamall, Lingkaran Syed Putra, 59200 Kuala Lumpur", lat: 3.117376, lng: 101.677846}
+      - {name: "523 Chow Kit", address: "523 Jalan Tuanku Abdul Rahman, 50100 Kuala Lumpur", lat: 3.1669458, lng: 101.6986314}
+      - {name: "434 Chow Kit", address: "434 Jalan Tuanku Abdul Rahman, 50100 Kuala Lumpur", lat: 3.1645356, lng: 101.6980982}
+      - {name: "101 Jalan Bukit Bintang", address: "S.3, Sidewalk Island, 101 Jalan Bukit Bintang, 55100 Kuala Lumpur", lat: 3.146706, lng: 101.7124264}
+      - {name: "AEON Taman Maluri", address: "G11, AEON Taman Maluri Shopping Centre, 52 Jalan Jejaka, 55100 Kuala Lumpur", lat: 3.1259138, lng: 101.7262297}
+      - {name: "AEON Metro Prima", address: "G48, AEON Metro Prima Shopping Centre, 1 Jalan Metro Prima, 51200 Kuala Lumpur", lat: 3.213234, lng: 101.639038}
+      - {name: "Pavilion Kuala Lumpur", address: "P2.1900, Pavilion Kuala Lumpur, 168 Jalan Bukit Bintang, 55100 Kuala Lumpur", lat: 3.1488656, lng: 101.7129437}
+      - {name: "Summit USJ", address: "LG05, The Summit USJ, Persiaran Kewajipan USJ 1, 47600 Subang Jaya, Selangor", lat: 3.059589, lng: 101.5911013}
+      - {name: "Sunway GEO", address: "E1-01-11, Sunway GEO Avenue, Jalan Lagoon Selatan, 47500 Subang Jaya, Selangor", lat: 3.0646696, lng: 101.6071324}
+      - {name: "Plaza Alam Sentral", address: "Lower Ground Floor, Plaza Alam Sentral, Jalan Majlis, 40000 Shah Alam, Selangor", lat: 3.074067, lng: 101.517576}
+      - {name: "Klang", address: "10 Jalan Pos Baru, 41300 Klang, Selangor", lat: 3.0470276, lng: 101.4498087}
+      - {name: "Pavilion Bukit Jalil", address: "1.80.00, Level 1, Pavilion Bukit Jalil, Persiaran Bukit Jalil Utama, 57000 Kuala Lumpur", lat: 3.0484269, lng: 101.6698772}
+      # https://www.bnm.gov.my/en/directories/msb-licensees-and-agents/list-of-msb-licensees/
+      - {name: "AEON AU2 Setiawangsa", address: "G-18, AEON AU2 Shopping Centre, 6 Jalan Taman Setiawangsa, 54200 Kuala Lumpur", lat: 3.17729, lng: 101.75073}
 
   - id: eglobex
     name: EGlobex
@@ -72,7 +105,12 @@ exchangers:
     fetch: {type: http, url: "https://www.e-globex.com.my/"}
     parser: eglobex
     enabled: true
-    branches: []
+    # https://www.e-globex.com.my/about-us#contact-us
+    branches:
+      - {name: "Kepong", address: "7 Jalan Rimbunan Raya 1, Laman Rimbunan, 52100 Kuala Lumpur", lat: 3.2102217, lng: 101.6518651}
+      - {name: "Berjaya Times Square", address: "05-31 & 05-33, Berjaya Times Square, 1 Jalan Imbi, 55100 Kuala Lumpur", lat: 3.142394, lng: 101.7077664}
+      - {name: "Rawang", address: "35-G Jalan 1/4, Rawang Integrated Industrial Park, 48000 Rawang, Selangor", lat: 3.309096, lng: 101.561951}
+      - {name: "Bandar Puteri (DC Money)", address: "53-1 Jalan Puteri 2/1, Bandar Puteri, 47100 Puchong, Selangor", lat: 3.0242114, lng: 101.6154134}
 
   - id: jalinanduta
     name: Jalinanduta
@@ -81,7 +119,11 @@ exchangers:
     fetch: {type: http, url: "https://www.jalinanduta.com/"}
     parser: jalinanduta
     enabled: true
-    branches: []
+    # https://www.jalinanduta.com/m-contact-us/
+    branches:
+      - {name: "Bukit Bintang", address: "Shop 2, 59 Jalan Sultan Ismail, 50250 Kuala Lumpur", lat: 3.1471588, lng: 101.7087}
+      - {name: "KL Sentral", address: "Unit 14, Level 1 Departure Hall, KL City Air Terminal, 50470 Kuala Lumpur", lat: 3.13441, lng: 101.6840413}
+      - {name: "NU Sentral", address: "LG47A, NU Sentral, 201 Jalan Tun Sambanthan, 50470 Kuala Lumpur", lat: 3.1334, lng: 101.6869}
 
   - id: rozmoney
     name: RozMoney
@@ -90,7 +132,11 @@ exchangers:
     fetch: {type: http, url: "https://rozmoneychanger.com/"}
     parser: rozmoney
     enabled: true
-    branches: []
+    # https://rozmoneychanger.com/branches.php
+    branches:
+      - {name: "Ampang Point", address: "G22A, Ampang Point Shopping Centre, Jalan Mamanda 3, 68000 Ampang, Selangor", lat: 3.157881, lng: 101.7500277}
+      - {name: "CITTA Mall", address: "G-38, CITTA Mall, Jalan PJU 1A/48, Ara Damansara, 47301 Petaling Jaya, Selangor", lat: 3.1115755, lng: 101.5770043}
+      - {name: "Lotus's Mutiara", address: "G-37, Lotus's Mutiara Damansara, 8 Jalan PJU 7/4, 47800 Petaling Jaya, Selangor", lat: 3.1594769, lng: 101.6130254}
 
   - id: antaraduit
     name: AntaraDuit
@@ -99,7 +145,12 @@ exchangers:
     fetch: {type: http, url: "https://www.antaraduit.com.my/exchange-rates.php"}
     parser: antaraduit
     enabled: true
-    branches: []
+    # https://www.bnm.gov.my/en/directories/msb-licensees-and-agents/list-of-msb-licensees/
+    branches:
+      - {name: "Vista Alam", address: "Kiosk 6, Vista Alam, Jalan Ikhtisas 14/1, 40000 Shah Alam, Selangor", lat: 3.0708709, lng: 101.5248782}
+      - {name: "Jalan Tun Razak", address: "G01, 195A Jalan Tun Razak, 50400 Kuala Lumpur", lat: 3.1615574, lng: 101.7189754}
+      - {name: "Avenue K", address: "C-7, Avenue K, 156 Jalan Ampang, 50450 Kuala Lumpur", lat: 3.1594534, lng: 101.7135977}
+      - {name: "Ombak KLCC", address: "C-K-05, Ombak KLCC, Persiaran KLCC, 50088 Kuala Lumpur", lat: 3.1563542, lng: 101.7177924}
 
   - id: wawasanilham
     name: Wawasanilham
@@ -113,7 +164,13 @@ exchangers:
       url: "https://www.wawasanilham.com/site/getRateHistory/1"
     parser: wawasanilham
     enabled: true
-    branches: []
+    # https://www.wawasanilham.com/contact-us
+    branches:
+      - {name: "NSK Trade City Kuchai Lama", address: "U08, Basement 2, NSK Trade City, 2 Jalan 1/27, 58200 Kuala Lumpur", lat: 3.0854347, lng: 101.6914979}
+      - {name: "Chow Kit", address: "505 Jalan Tuanku Abdul Rahman, 50100 Kuala Lumpur", lat: 3.1665136, lng: 101.698669}
+      - {name: "Giant Seri Kembangan", address: "F28, Giant Hypermarket, Jalan Putra Permai, 43300 Seri Kembangan, Selangor", lat: 2.9864324, lng: 101.6638886}
+      - {name: "Bandar Puteri", address: "GFK-05, My Hero Market, 7 Jalan Puteri 1/1, 47100 Puchong, Selangor", lat: 3.0259964, lng: 101.6181254}
+      - {name: "Melawati Mall", address: "LG-34, Melawati Mall, 355 Jalan Bandar Melawati, 53100 Kuala Lumpur", lat: 3.2099873, lng: 101.7484443}
 
   - id: jagsmoney
     name: JagsMoney
@@ -123,7 +180,18 @@ exchangers:
     fetch: {type: browser, url: "https://jags.ai/exchange-rates", wait_for: "US DOLLAR\\s+\\d"}
     parser: jagsmoney
     enabled: true
-    branches: []
+    # https://jags.ai/locations
+    branches:
+      - {name: "Mid Valley Megamall", address: "LG 089-C, Mid Valley Megamall, Lingkaran Syed Putra, 59200 Kuala Lumpur", lat: 3.117376, lng: 101.677846}
+      - {name: "Elite Pavilion", address: "TL1.105.0 & TL1.106.0, Elite Pavilion, 168 Jalan Bukit Bintang, 55100 Kuala Lumpur", lat: 3.1488656, lng: 101.7129437}
+      - {name: "The Gardens Mall", address: "LG 237A, The Gardens Mall, Lingkaran Syed Putra, 59200 Kuala Lumpur", lat: 3.1186444, lng: 101.6758324}
+      - {name: "Pavilion Damansara Heights", address: "1.27.01, Pavilion Damansara Heights, 3 Jalan Damanlela, 50490 Kuala Lumpur", lat: 3.1460036, lng: 101.6633326}
+      - {name: "Taman Permata", address: "M1.1B, Giant Superstore Ulu Kelang, Jalan Changkat Permata, 53300 Kuala Lumpur", lat: 3.2072682, lng: 101.7518771}
+      - {name: "Terminal Bersepadu Selatan", address: "L3-5A and L4-17, Terminal Bersepadu Selatan, Jalan Terminal Selatan, 57100 Kuala Lumpur", lat: 3.0780334, lng: 101.7110959}
+      - {name: "Kompleks PKNS Bangi", address: "PC5, Kompleks PKNS, 43650 Bandar Baru Bangi, Selangor", lat: 2.9618246, lng: 101.7566974}
+      - {name: "KIPMall Bangi", address: "G-P-01F, KIPMall Bangi, Jalan Medan Bangi, 43650 Bandar Baru Bangi, Selangor", lat: 2.9534966, lng: 101.7570536}
+      - {name: "Caltex Klang", address: "Caltex, Lot PT 41354, Jalan Batu Unjur 1, 41200 Klang, Selangor", lat: 3.0154178, lng: 101.432599}
+      - {name: "IOI City Mall 2", address: "LG 252A, IOI City Mall 2, Lebuh IRC, 62502 Putrajaya", lat: 2.9698448, lng: 101.7142236}
 
   - id: malikmaju
     name: MalikMaju
@@ -133,7 +201,9 @@ exchangers:
     fetch: {type: browser, url: "https://malikmaju.com.my/rates/", wait_for: "USD\\s*/\\s*1\\s*BUY\\s*\\d"}
     parser: malikmaju
     enabled: true
-    branches: []
+    # https://malikmaju.com.my/branches/
+    branches:
+      - {name: "Subang Parade", address: "LG-20K, Subang Parade Shopping Centre, 5 Jalan SS 16/1, 47500 Subang Jaya, Selangor", lat: 3.082191, lng: 101.585655}
 
   # ---- выключены: сейчас курс автоматически не получить ----
 
@@ -148,4 +218,10 @@ exchangers:
       На сайте публикуется только курс ПРОДАЖИ USD (калькулятор «You Pay MYR / You Get USD»),
       и на 14.12.2026 он не отрисовывается даже в обычном браузере. Парсер готов: берёт SELL,
       BUY оценивается по медианному спреду. Включить, когда виджет снова заработает.
-    branches: []
+    # https://www.maxmoney.com/my/contact#branches
+    branches:
+      - {name: "Mid Valley Megamall", address: "S-P1-01, Mid Valley Megamall, Lingkaran Syed Putra, 59200 Kuala Lumpur", lat: 3.117376, lng: 101.677846}
+      - {name: "Lebuh Pudu", address: "21 Lebuh Pudu, 50050 Kuala Lumpur", lat: 3.145971, lng: 101.6971456}
+      - {name: "Sungei Wang Plaza 1", address: "LG 153, Sungei Wang Plaza, Jalan Sultan Ismail, 50250 Kuala Lumpur", lat: 3.1446429, lng: 101.7109711}
+      - {name: "Sungei Wang Plaza 2", address: "LG 156, Sungei Wang Plaza, Jalan Sultan Ismail, 50250 Kuala Lumpur", lat: 3.1446429, lng: 101.7109711}
+      - {name: "Port Klang", address: "89 Persiaran Raja Muda Musa, 42000 Port Klang, Selangor", lat: 3.0023996, lng: 101.3988519}

@@ -1,0 +1,189 @@
+/* Terminal */
+.terminal {
+  --paper: #090e15; --ink: #ecf3fb; --accent: #52f8c8; --muted: #93a5bd;
+  --font: "IBM Plex Mono", Consolas, monospace; --panel: #111923; --edge: #283343;
+  background-image: radial-gradient(ellipse 64% 40% at 80% 0%, #0e3c413b, transparent);
+}
+.terminal header { height: 68px; border-bottom: 1px solid var(--edge); font-size: 13px; font-weight: 500 }
+.terminal .logo { font: 800 20px Arial; letter-spacing: -.04em }
+.terminal .logo svg { color: var(--accent) }
+.terminal nav,.terminal .market,.terminal .stamp { color: var(--muted) }
+.pair { display: flex; align-items: center; gap: 24px; padding: 32px 0 24px }
+.pair h1 { font: 600 clamp(42px,4.6vw,66px)/1 var(--font); letter-spacing: -.07em }
+.pair h1 span { color: var(--accent); margin-inline: 5px }
+.pair>span { display: flex; align-items: center; gap: 6px; font-size: 13px }
+.pair .stamp { margin-left: auto }
+.dashboard { display: grid; grid-template-columns: 1.7fr 1fr; gap: 16px }
+.dashboard aside { display: grid; gap: 16px; grid-template-rows: auto 1fr; min-width: 0 }
+.dashboard section,.terminal .converter,.terminal .table-box { background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; padding: 22px 26px }
+.terminal h2 { font: 600 18px/1.2 var(--font); letter-spacing: -.045em }
+.terminal .panel-head,.scale { justify-content: space-between; font-size: 12px }
+.panel-head>span,.scale { color: var(--muted) }
+.terminal .bars { display: flex; flex-direction: column; justify-content: space-between }
+.bar-grid { display: grid; margin: 17px 0; gap: 5px }
+.bar-grid button { display: grid; grid-template-columns: 148px 1fr 64px; font-size: 13px; gap: 14px; min-height: 27px }
+.bar-grid button:hover { background: #ffffff0b; opacity: 1 }
+.bar-grid b { text-align: right; font-weight: 500 }
+.bar-grid i { height: 12px; background: repeating-linear-gradient(90deg,#1e2b3b 0 1px,transparent 1px 20%) }
+.bar-grid i:before { content: ""; display: block; height: 100%; width: var(--length); border-radius: 1px; background: linear-gradient(90deg,#3862a5,#6f9cfb) }
+.bar-grid button:nth-child(-n+3) i:before { background: linear-gradient(90deg,#117b71,#33d8b5) }
+.bar-grid button:first-child i:before { background: var(--accent); box-shadow: 0 0 18px #52f8c82a }
+.bar-grid button:first-child { color: var(--accent) }
+.scale { display: flex; gap: 6px; padding-top: 13px; border-top: 1px solid var(--edge) }
+.terminal .ticker { background: linear-gradient(120deg,#112b2c,#102027); border-color: #21504a }
+.ticker strong { color: var(--accent); font: 500 clamp(54px,6vw,84px)/1.2 var(--font); letter-spacing: -.085em; display: block; margin: 14px 0 }
+.winner { justify-content: space-between }
+.winner .route { font-size: 12px; color: var(--accent) }
+.terminal .converter { flex-direction: column; align-items: stretch; margin: 0; gap: 6px; position: relative; justify-content: center }
+.terminal .converter>svg { display: none }
+.terminal .converter label { padding-bottom: 12px; border-bottom: 1px solid var(--edge) }
+.terminal .result { padding-top: 6px }
+.terminal .converter span,.terminal .converter b { color: var(--muted); opacity: 1 }
+.terminal .converter>* { flex: initial }
+.terminal .converter output { color: var(--accent) }
+.terminal .heading { margin-top: 28px; margin-bottom: 16px; font-size: 13px }
+.terminal .table-box { padding: 8px 22px }
+.terminal table { font-size: 14px }
+.terminal th { font-weight: 500 }
+.terminal thead { color: var(--muted); opacity: 1 }
+.terminal .map-view { border-radius: 10px }
+
+/* Wallet */
+.wallet { --paper: #f7f7fc; --ink: #211b3c; --accent: #653ed9; --font: Manrope,Arial,sans-serif; font-weight: 500 }
+.wallet .logo { font-weight: 800; font-size: 26px; letter-spacing: -.065em }
+.wallet .logo svg { background: var(--accent); color: white; border-radius: 11px; padding: 6px; stroke-width: 2.3 }
+.wallet .telegram { background: #e9e5fc; color: #5336ae; border-radius: 30px; padding: 10px 16px }
+.purse { position: relative; overflow: hidden; border-radius: 34px; background: radial-gradient(circle at 87% 25%,#fff7eb,transparent 24%),linear-gradient(110deg,#e4e1ff 0%,#ece1fc 55%,#d6b9ff); padding: 44px 5% }
+.purse img { position: absolute; width: 40%; height: 95%; object-fit: contain; top: 3%; right: 1%; filter: drop-shadow(0 22px 18px #573ba719) }
+.wallet-copy { position: relative; z-index: 1; width: 62% }
+.wallet .place { font-size: 14px; color: #6043a2; font-weight: 700 }
+.wallet h1 { font-size: clamp(36px,4.35vw,60px); font-weight: 800; letter-spacing: -.06em; margin: 16px 0 28px }
+.wallet h1 span { color: var(--accent) }
+.wallet .converter { margin: 0; padding: 9px; background: white; border-radius: 24px; gap: 4px; box-shadow: 0 8px 20px #5e48890d }
+.wallet .converter>svg { background: var(--accent); color: white; width: 40px; height: 40px; padding: 10px; border-radius: 50% }
+.wallet .converter>label,.wallet .result { padding: 10px 14px; border-radius: 16px }
+.wallet .converter>*>div { gap: 5px; font-size: clamp(18px,2.1vw,28px); font-weight: 800; letter-spacing: -.04em }
+.wallet .converter b { font-size: 14px; background: #f0eff5; padding: 5px 8px; border-radius: 9px; letter-spacing: 0 }
+.wallet .converter span { font-size: 13px; margin-bottom: 3px }
+.wallet .hint { font-size: 13px; margin-top: 14px; flex-wrap: wrap; gap: 3px }
+.wallet .heading { margin-top: 34px }
+.wallet h2 { font-weight: 800; font-size: 30px }
+.bids { display: grid; gap: 10px }
+.bids article { display: grid; grid-template-columns: 48px 1.5fr 1fr 1fr 1.4fr 36px auto; gap: 18px; background: white; padding: 18px 24px; align-items: center; border-radius: 20px; border: 1px solid #e8e7ef }
+.bids .avatar { border-radius: 50%; aspect-ratio: 1; display: grid; place-items: center; background: #dfd8ff; color: #5437b8; font-weight: 800 }
+.bids article:nth-child(3n+2) .avatar { background: #dbf7e8; color: #086845 }
+.bids article:nth-child(3n) .avatar { background: #ffebd6; color: #a35224 }
+.bids h3 { margin-bottom: 4px; font-weight: 800 }
+.bid-map,.bids .quote { color: #6a657c; font-size: 13px }
+.bid-map { gap: 4px }
+.bids b { display: block; font-size: 17px; color: var(--ink) }
+.bids .sum { font-size: 21px; font-weight: 800; letter-spacing: -.04em }
+.bids article:first-child .sum { color: var(--accent) }
+.bids .route { font-size: 14px; background: #f0ecff; border-radius: 22px; padding: 12px 18px; justify-content: center }
+.bids article:first-child .route { background: var(--accent); color: white }
+.wallet .map-view { border-radius: 24px }
+/* Explorer */
+.explorer { --paper: #f3f6fa; --ink: #122645; --accent: #1852d9; --font: Onest,Arial,sans-serif }
+.explorer .frame { width: min(1440px,94%) }
+.explorer .logo { font-size: 21px; letter-spacing: -.055em }
+.explorer .logo svg { width: 33px; height: 33px; color: var(--accent); stroke-width: 2 }
+.explorer .telegram { color: var(--accent) }
+.atlas { display: grid; grid-template-columns: minmax(355px,31%) 1fr; height: clamp(650px,calc(100dvh - 108px),900px); border-radius: 24px; background: white; border: 1px solid #dae2ec; overflow: hidden }
+.atlas aside { min-height: 0; display: flex; flex-direction: column }
+.map-intro { padding: 26px; border-bottom: 1px solid #dde2eb }
+.map-intro .place { font-size: 14px; color: var(--accent); font-weight: 650 }
+.map-intro h1 { font-size: clamp(36px,3.4vw,54px); margin: 10px 0; font-weight: 800; letter-spacing: -.07em }
+.map-intro h1 svg { color: var(--accent); width: .76em; height: .76em; stroke-width: 2.6 }
+.map-intro .meta { justify-content: space-between; gap: 6px; color: #4d5c72; flex-wrap: wrap }
+.meta .stamp,.meta .market { font-size: 12px }
+.search { display: flex; align-items: center; gap: 9px; margin-top: 22px; padding: 12px 14px; background: #f3f6fa; border-radius: 12px; color: #486081; font-size: 14px }
+.filters { display: flex; gap: 8px; margin-top: 14px }
+.filters button { border: 1px solid #dae2ec; border-radius: 30px; font-size: 13px; font-weight: 600; padding: 7px 18px }
+.filters [aria-pressed=true] { background: var(--accent); color: white; border-color: var(--accent) }
+.places { overflow: auto; scrollbar-width: thin; scrollbar-color: #d7e1f0 white }
+.places button { width: 100%; padding: 18px 24px; gap: 12px; border-bottom: 1px solid #e7ebf1; font-size: 15px }
+.places>p { padding: 20px }
+.places i { font: 600 13px var(--font); background: #eff3fb; width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center }
+.places button:first-child i { background: var(--accent); color: white }
+.places small { display: block; font-size: 12px; color: #61738a; margin-top: 5px }
+.places strong { margin-left: auto; color: var(--accent); font-size: 17px }
+.places button>svg { width: 16px; color: #7c8ca3 }
+.places button:hover,.places [aria-pressed=true] { background: #eef4ff; opacity: 1 }
+.atlas #map { position: relative; isolation: isolate; min-width: 0 }
+.atlas .map-head { position: absolute; z-index: 2; top: 16px; left: 16px; margin: 0; padding: 11px 16px; border-radius: 12px; max-width: calc(100% - 90px); background: white; box-shadow: 0 2px 14px #152c5d20; font-size: 13px }
+.atlas .map-head h2 { display: none }
+.atlas .map-view { height: 100% }
+.atlas .leaflet-tile-pane { filter: grayscale(.7) contrast(.96) }
+.atlas #branch-map .map-cluster { background: #1852d9; border: 3px solid #fff; box-shadow: 0 0 0 5px #1852d92e,0 3px 9px #12339640; font-size: 13px }
+.atlas #branch-map .map-pin { background: #102e66 }
+.atlas #branch-map .rank-na { background: #596882 }
+.explorer .converter { max-width: 760px }
+.explorer .converter label,.explorer .result { background: white; border-radius: 14px; padding: 16px }
+
+@media(max-width:980px) {
+  .dashboard { grid-template-columns: 1.45fr 1fr }
+  .dashboard section,.terminal .converter { padding: 16px }
+  .bar-grid button { grid-template-columns: 120px 1fr 55px; gap: 10px; font-size: 12px }
+  .wallet-copy { width: 70% }
+  .purse img { width: 33%; right: 0 }
+  .bids article { padding: 15px; gap: 12px; grid-template-columns: 40px 1.5fr 1fr 1fr 1.5fr 30px auto }
+  .bids .sum { font-size: 17px }
+  .bids .route { padding: 10px; font-size: 12px }
+  .wallet .converter>label,.wallet .result { padding: 6px }
+  .wallet .converter b { font-size: 12px; padding: 5px }
+}
+@media(max-width:760px) {
+  .pair { gap: 10px 18px; flex-wrap: wrap; padding: 22px 0 16px }
+  .pair h1 { width: 100% }
+  .pair>span { font-size: 11px }
+  .terminal .logo { font-size: 17px }
+  .dashboard { display: flex; flex-direction: column-reverse; gap: 12px }
+  .dashboard aside { gap: 12px }
+  .terminal .converter { flex-direction: row; align-items: center; gap: 12px }
+  .terminal .converter>* { flex: 1 }
+  .terminal .converter label { border: none; padding: 0 }
+  .terminal .result { padding: 0 }
+  .terminal .converter>*>div { font-size: 17px; gap: 2px }
+  .terminal .converter>*>span,.terminal .converter b { font-size: 11px }
+  .bar-grid button { grid-template-columns: 109px 1fr 50px; font-size: 11px; gap: 6px; min-height: 24px }
+  .bar-grid { gap: 3px }
+  .ticker strong { font-size: 50px; margin-block: 6px }
+  .terminal .table-box { padding: 6px 12px }
+  .terminal h2 { font-size: 16px }
+  .wallet .telegram { padding: 8px }
+  .wallet .logo { font-size: 22px }
+  .purse { border-radius: 24px; padding: 18px }
+  .wallet-copy { width: 100% }
+  .purse img { height: 105px; width: 27%; top: 7px; right: 4px }
+  .wallet h1 { font-size: clamp(23px,5.7vw,36px); margin: 12px 0 22px }
+  .wallet .place { font-size: 12px }
+  .wallet .converter { padding: 8px; border-radius: 16px; flex-wrap: wrap; gap: 0 }
+  .wallet .converter>label,.wallet .result { flex: 1 0 100%; padding: 7px 10px }
+  .wallet .converter>svg { display: none }
+  .wallet .converter label { border-bottom: 1px solid #eee; border-radius: 0 }
+  .wallet .converter>*>div { font-size: 23px }
+  .wallet .converter span,.wallet .hint { font-size: 12px }
+  .wallet .heading { margin-top: 24px }
+  .wallet h2 { font-size: 24px }
+  .bids article { grid-template-columns: 35px 1fr auto; gap: 12px 9px; padding: 12px; border-radius: 16px }
+  .bids .sum { grid-area: 1 / 3; font-size: 15px; text-align: right }
+  .bids .chart-btn { grid-area: 2 / 1 }
+  .bids .quote { font-size: 11px }
+  .bids .quote b { font-size: 14px }
+  .bids .quote:nth-child(4) { display: none }
+  .bids h3 { font-size: 14px; overflow-wrap: anywhere }
+  .bid-map { font-size: 11px }
+  .bids .route { font-size: 12px; padding: 8px }
+  .atlas { height: auto; display: block; background: none; border: 0; border-radius: 0 }
+  .atlas aside { display: contents }
+  .explorer .atlas { display: grid; grid-template-columns: 1fr }
+  .map-intro { padding: 5px 0 12px; border: 0 }
+  .map-intro h1 { font-size: 34px; margin: 6px 0 }
+  .search { margin-top: 12px; background: white; padding: 10px 12px }
+  .filters { margin-top: 10px }
+  .atlas #map { grid-row: 2; border-radius: 16px; overflow: hidden; height: 315px }
+  .atlas .map-head { top: 10px; left: 10px; padding: 9px; font-size: 12px }
+  .places { margin-top: 12px; max-height: 420px; background: white; border-radius: 16px }
+  .places button { padding: 14px; gap: 8px }
+  .explorer .converter label,.explorer .result { padding: 10px }
+}
