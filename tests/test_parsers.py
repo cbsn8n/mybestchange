@@ -105,11 +105,19 @@ def test_main_outside_window_does_nothing(monkeypatch):
     assert m.main([]) == 0
 
 
+def test_format_post_bolds_best_rates():
+    rows = [_row("top1", 4.163, 4.18), _row("top2", 4.163, 4.19), _row("other", 4.155, 4.17)]
+    post = format_post({"date": "2026-12-16", "exchangers": rows})
+    assert '<b><a href="https://maps.example/top1">top1</a>: 4.1630</b>' in post
+    assert '<b><a href="https://maps.example/top2">top2</a>: 4.1630</b>' in post
+    assert '\n<a href="https://maps.example/other">other</a>: 4.1550\n' in post
+
+
 def test_format_post():
     snap = {"date": "2026-12-14", "exchangers": [_row("A&B", 4.1, 4.15), _row("x", None, None, "error")]}
     snap["exchangers"][0]["buy_estimated"] = True
     post = format_post(snap)
-    assert post.startswith("USD/MYR (BUY) — 14.12.2026")
-    assert '<a href="https://maps.example/A&amp;B">A&amp;B</a>: ≈4.1000' in post
+    assert post.startswith("<b>USD/MYR (BUY) — 14.12.2026</b>")
+    assert '<b><a href="https://maps.example/A&amp;B">A&amp;B</a>: ≈4.1000</b>' in post
     assert "x" not in post.split("\n")[3:-2]
     assert format_post({"date": "2026-12-14", "exchangers": []}) is None

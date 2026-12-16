@@ -16,12 +16,15 @@ def format_post(snapshot: dict) -> str | None:
     if not ok:
         return None
     d = date.fromisoformat(snapshot["date"])
-    lines = [f"USD/MYR (BUY) — {d:%d.%m.%Y}", ""]
+    lines = [f"<b>USD/MYR (BUY) — {d:%d.%m.%Y}</b>", ""]
+    best = round(max(r["buy"] for r in ok), 4)
     for r in ok:  # уже отсортированы по buy, лучший сверху
         name = html.escape(r["name"])
         link = f'<a href="{html.escape(r["maps_url"], quote=True)}">{name}</a>' if r.get("maps_url") else name
         mark = "≈" if r["buy_estimated"] else ""
-        lines.append(f"{link}: {mark}{r['buy']:.4f}")
+        line = f"{link}: {mark}{r['buy']:.4f}"
+        # самый выгодный курс дня — жирным (при равенстве — все лидеры)
+        lines.append(f"<b>{line}</b>" if round(r["buy"], 4) == best else line)
     if any(r["buy_estimated"] for r in ok):
         lines += ["", "≈ — расчётно: обменник публикует только курс продажи"]
     lines += ["", FOOTER]
