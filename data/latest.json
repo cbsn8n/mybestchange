@@ -1,15 +1,36 @@
 {
  "pair": "USD/MYR",
  "rate_meaning": "buy = exchanger buys USD cash from customer (customer gets MYR); sell = exchanger sells USD",
- "date": "2026-12-17",
- "generated_at": "2026-12-17T11:06:18+08:00",
+ "date": "2026-12-18",
+ "generated_at": "2026-12-18T11:09:33+08:00",
  "market": {
-  "mid": 4.181,
+  "mid": 4.1825,
   "source": "frankfurter.dev (ECB)",
-  "date": "2026-12-16"
+  "date": "2026-12-17"
  },
- "spread_median": 0.00895,
+ "spread_median": 0.00955,
  "exchangers": [
+  {
+   "id": "shedah",
+   "name": "Shedahsdnbhd",
+   "website": "https://shedahsdnbhd.com/",
+   "maps_url": "https://maps.app.goo.gl/AGhecjdg3YRPTzj3A",
+   "branches": [
+    {
+     "name": "Tai Ichi Hotel",
+     "address": "78-G, Tai Ichi Hotel, Jalan Bukit Bintang, 55100 Kuala Lumpur",
+     "lat": 3.1457978,
+     "lng": 101.7098979
+    }
+   ],
+   "buy": 4.16,
+   "sell": 4.19,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": null,
+   "error": null,
+   "status": "ok"
+  },
   {
    "id": "tajmuhabath",
    "name": "Tajmuhabath",
@@ -83,11 +104,11 @@
      "lng": 101.764479
     }
    ],
-   "buy": 4.17,
-   "sell": 4.19,
+   "buy": 4.158,
+   "sell": 4.188,
    "buy_estimated": false,
    "sell_estimated": false,
-   "updated": "2026-12-17",
+   "updated": "2026-12-18",
    "error": null,
    "status": "ok"
   },
@@ -158,89 +179,8 @@
      "lng": 101.7142236
     }
    ],
-   "buy": 4.17,
-   "sell": 4.19,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
-   "error": null,
-   "status": "ok"
-  },
-  {
-   "id": "mymoneymaster",
-   "name": "MyMoneyMaster",
-   "website": "https://www.mymoneymaster.com.my/",
-   "maps_url": "https://maps.app.goo.gl/N3HwvhWTHDJeqRJY7",
-   "branches": [
-    {
-     "name": "Mid Valley Megamall",
-     "address": "LG-040, Mid Valley Megamall, Lingkaran Syed Putra, 59200 Kuala Lumpur",
-     "lat": 3.1175424,
-     "lng": 101.6773859
-    }
-   ],
-   "buy": 4.165,
-   "sell": 4.19,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
-   "error": null,
-   "status": "ok"
-  },
-  {
-   "id": "shedah",
-   "name": "Shedahsdnbhd",
-   "website": "https://shedahsdnbhd.com/",
-   "maps_url": "https://maps.app.goo.gl/AGhecjdg3YRPTzj3A",
-   "branches": [
-    {
-     "name": "Tai Ichi Hotel",
-     "address": "78-G, Tai Ichi Hotel, Jalan Bukit Bintang, 55100 Kuala Lumpur",
-     "lat": 3.1457978,
-     "lng": 101.7098979
-    }
-   ],
-   "buy": 4.16,
-   "sell": 4.19,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
-   "error": null,
-   "status": "ok"
-  },
-  {
-   "id": "eglobex",
-   "name": "EGlobex",
-   "website": "https://www.e-globex.com.my/",
-   "maps_url": "https://maps.app.goo.gl/ciwUYTisqrYSU9uS6",
-   "branches": [
-    {
-     "name": "Kepong",
-     "address": "7 Jalan Rimbunan Raya 1, Laman Rimbunan, 52100 Kuala Lumpur",
-     "lat": 3.2102217,
-     "lng": 101.6518651
-    },
-    {
-     "name": "Berjaya Times Square",
-     "address": "05-31 & 05-33, Berjaya Times Square, 1 Jalan Imbi, 55100 Kuala Lumpur",
-     "lat": 3.142394,
-     "lng": 101.7077664
-    },
-    {
-     "name": "Rawang",
-     "address": "35-G Jalan 1/4, Rawang Integrated Industrial Park, 48000 Rawang, Selangor",
-     "lat": 3.309096,
-     "lng": 101.561951
-    },
-    {
-     "name": "Bandar Puteri (DC Money)",
-     "address": "53-1 Jalan Puteri 2/1, Bandar Puteri, 47100 Puchong, Selangor",
-     "lat": 3.0242114,
-     "lng": 101.6154134
-    }
-   ],
-   "buy": 4.152,
-   "sell": 4.187,
+   "buy": 4.156,
+   "sell": 4.176,
    "buy_estimated": false,
    "sell_estimated": false,
    "updated": null,
@@ -339,7 +279,7 @@
     }
    ],
    "buy": 4.15,
-   "sell": 4.19,
+   "sell": 4.195,
    "buy_estimated": false,
    "sell_estimated": false,
    "updated": "2026-12-17",
@@ -380,74 +320,62 @@
    "status": "ok"
   },
   {
-   "id": "rozmoney",
-   "name": "RozMoney",
-   "website": "https://rozmoneychanger.com/",
-   "maps_url": "https://maps.app.goo.gl/dLFFnSUVY21GbLQS7",
+   "id": "mymoneymaster",
+   "name": "MyMoneyMaster",
+   "website": "https://www.mymoneymaster.com.my/",
+   "maps_url": "https://maps.app.goo.gl/N3HwvhWTHDJeqRJY7",
    "branches": [
     {
-     "name": "Ampang Point",
-     "address": "G22A, Ampang Point Shopping Centre, Jalan Mamanda 3, 68000 Ampang, Selangor",
-     "lat": 3.157881,
-     "lng": 101.7500277
-    },
-    {
-     "name": "CITTA Mall",
-     "address": "G-38, CITTA Mall, Jalan PJU 1A/48, Ara Damansara, 47301 Petaling Jaya, Selangor",
-     "lat": 3.1115755,
-     "lng": 101.5770043
-    },
-    {
-     "name": "Lotus's Mutiara",
-     "address": "G-37, Lotus's Mutiara Damansara, 8 Jalan PJU 7/4, 47800 Petaling Jaya, Selangor",
-     "lat": 3.1594769,
-     "lng": 101.6130254
+     "name": "Mid Valley Megamall",
+     "address": "LG-040, Mid Valley Megamall, Lingkaran Syed Putra, 59200 Kuala Lumpur",
+     "lat": 3.1175424,
+     "lng": 101.6773859
     }
    ],
-   "buy": 4.1,
-   "sell": 4.195,
+   "buy": 4.148,
+   "sell": 4.178,
    "buy_estimated": false,
    "sell_estimated": false,
-   "updated": "2026-12-16",
+   "updated": null,
    "error": null,
    "status": "ok"
   },
   {
-   "id": "antaraduit",
-   "name": "AntaraDuit",
-   "website": "https://www.antaraduit.com.my/",
-   "maps_url": "https://maps.app.goo.gl/7kasvtA5GeEe6LsG6",
+   "id": "eglobex",
+   "name": "EGlobex",
+   "website": "https://www.e-globex.com.my/",
+   "maps_url": "https://maps.app.goo.gl/ciwUYTisqrYSU9uS6",
    "branches": [
     {
-     "name": "Vista Alam",
-     "address": "Kiosk 6, Vista Alam, Jalan Ikhtisas 14/1, 40000 Shah Alam, Selangor",
-     "lat": 3.0708709,
-     "lng": 101.5248782
+     "name": "Kepong",
+     "address": "7 Jalan Rimbunan Raya 1, Laman Rimbunan, 52100 Kuala Lumpur",
+     "lat": 3.2102217,
+     "lng": 101.6518651
     },
     {
-     "name": "Jalan Tun Razak",
-     "address": "G01, 195A Jalan Tun Razak, 50400 Kuala Lumpur",
-     "lat": 3.1615574,
-     "lng": 101.7189754
+     "name": "Berjaya Times Square",
+     "address": "05-31 & 05-33, Berjaya Times Square, 1 Jalan Imbi, 55100 Kuala Lumpur",
+     "lat": 3.142394,
+     "lng": 101.7077664
     },
     {
-     "name": "Avenue K",
-     "address": "C-7, Avenue K, 156 Jalan Ampang, 50450 Kuala Lumpur",
-     "lat": 3.1594534,
-     "lng": 101.7135977
+     "name": "Rawang",
+     "address": "35-G Jalan 1/4, Rawang Integrated Industrial Park, 48000 Rawang, Selangor",
+     "lat": 3.309096,
+     "lng": 101.561951
     },
     {
-     "name": "Ombak KLCC",
-     "address": "C-K-05, Ombak KLCC, Persiaran KLCC, 50088 Kuala Lumpur",
-     "lat": 3.1563542,
-     "lng": 101.7177924
+     "name": "Bandar Puteri (DC Money)",
+     "address": "53-1 Jalan Puteri 2/1, Bandar Puteri, 47100 Puchong, Selangor",
+     "lat": 3.0242114,
+     "lng": 101.6154134
     }
    ],
-   "buy": 4.1,
-   "sell": 4.195,
+   "buy": 4.14,
+   "sell": 4.18,
    "buy_estimated": false,
    "sell_estimated": false,
-   "updated": "2026-12-17",
+   "updated": null,
    "error": null,
    "status": "ok"
   },
@@ -488,13 +416,85 @@
      "lng": 101.7484443
     }
    ],
-   "buy": 4.1,
-   "sell": 4.2,
+   "buy": 4.12,
+   "sell": 4.22,
    "buy_estimated": false,
    "sell_estimated": false,
    "updated": null,
    "error": null,
    "status": "ok"
+  },
+  {
+   "id": "rozmoney",
+   "name": "RozMoney",
+   "website": "https://rozmoneychanger.com/",
+   "maps_url": "https://maps.app.goo.gl/dLFFnSUVY21GbLQS7",
+   "branches": [
+    {
+     "name": "Ampang Point",
+     "address": "G22A, Ampang Point Shopping Centre, Jalan Mamanda 3, 68000 Ampang, Selangor",
+     "lat": 3.157881,
+     "lng": 101.7500277
+    },
+    {
+     "name": "CITTA Mall",
+     "address": "G-38, CITTA Mall, Jalan PJU 1A/48, Ara Damansara, 47301 Petaling Jaya, Selangor",
+     "lat": 3.1115755,
+     "lng": 101.5770043
+    },
+    {
+     "name": "Lotus's Mutiara",
+     "address": "G-37, Lotus's Mutiara Damansara, 8 Jalan PJU 7/4, 47800 Petaling Jaya, Selangor",
+     "lat": 3.1594769,
+     "lng": 101.6130254
+    }
+   ],
+   "buy": 4.11,
+   "sell": 4.205,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": "2026-12-17",
+   "error": null,
+   "status": "ok"
+  },
+  {
+   "id": "antaraduit",
+   "name": "AntaraDuit",
+   "website": "https://www.antaraduit.com.my/",
+   "maps_url": "https://maps.app.goo.gl/7kasvtA5GeEe6LsG6",
+   "branches": [
+    {
+     "name": "Vista Alam",
+     "address": "Kiosk 6, Vista Alam, Jalan Ikhtisas 14/1, 40000 Shah Alam, Selangor",
+     "lat": 3.0708709,
+     "lng": 101.5248782
+    },
+    {
+     "name": "Jalan Tun Razak",
+     "address": "G01, 195A Jalan Tun Razak, 50400 Kuala Lumpur",
+     "lat": 3.1615574,
+     "lng": 101.7189754
+    },
+    {
+     "name": "Avenue K",
+     "address": "C-7, Avenue K, 156 Jalan Ampang, 50450 Kuala Lumpur",
+     "lat": 3.1594534,
+     "lng": 101.7135977
+    },
+    {
+     "name": "Ombak KLCC",
+     "address": "C-K-05, Ombak KLCC, Persiaran KLCC, 50088 Kuala Lumpur",
+     "lat": 3.1563542,
+     "lng": 101.7177924
+    }
+   ],
+   "buy": null,
+   "sell": null,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": null,
+   "error": "FetchError: HTTPError: 500 Server Error: Internal Server Error for url: https://www.antaraduit.com.my/exchange-rates.php",
+   "status": "error"
   },
   {
    "id": "malikmaju",
