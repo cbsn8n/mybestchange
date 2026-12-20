@@ -1,14 +1,14 @@
 {
  "pair": "USD/MYR",
  "rate_meaning": "buy = exchanger buys USD cash from customer (customer gets MYR); sell = exchanger sells USD",
- "date": "2026-12-19",
- "generated_at": "2026-12-19T11:06:21+08:00",
+ "date": "2026-12-20",
+ "generated_at": "2026-12-20T11:06:44+08:00",
  "market": {
   "mid": 4.186,
   "source": "frankfurter.dev (ECB)",
   "date": "2026-12-18"
  },
- "spread_median": 0.00812,
+ "spread_median": 0.00873,
  "exchangers": [
   {
    "id": "jagsmoney",
@@ -78,27 +78,6 @@
     }
    ],
    "buy": 4.17,
-   "sell": 4.19,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
-   "error": null,
-   "status": "ok"
-  },
-  {
-   "id": "shedah",
-   "name": "Shedahsdnbhd",
-   "website": "https://shedahsdnbhd.com/",
-   "maps_url": "https://maps.app.goo.gl/AGhecjdg3YRPTzj3A",
-   "branches": [
-    {
-     "name": "Tai Ichi Hotel",
-     "address": "78-G, Tai Ichi Hotel, Jalan Bukit Bintang, 55100 Kuala Lumpur",
-     "lat": 3.1457978,
-     "lng": 101.7098979
-    }
-   ],
-   "buy": 4.16,
    "sell": 4.19,
    "buy_estimated": false,
    "sell_estimated": false,
@@ -179,40 +158,28 @@
      "lng": 101.764479
     }
    ],
-   "buy": 4.158,
-   "sell": 4.188,
+   "buy": 4.165,
+   "sell": 4.185,
    "buy_estimated": false,
    "sell_estimated": false,
-   "updated": "2026-12-19",
+   "updated": "2026-12-20",
    "error": null,
    "status": "ok"
   },
   {
-   "id": "jalinanduta",
-   "name": "Jalinanduta",
-   "website": "https://www.jalinanduta.com/",
-   "maps_url": "https://maps.app.goo.gl/bJGJRTQhmhQXyhEv7",
+   "id": "shedah",
+   "name": "Shedahsdnbhd",
+   "website": "https://shedahsdnbhd.com/",
+   "maps_url": "https://maps.app.goo.gl/AGhecjdg3YRPTzj3A",
    "branches": [
     {
-     "name": "Bukit Bintang",
-     "address": "Shop 2, 59 Jalan Sultan Ismail, 50250 Kuala Lumpur",
-     "lat": 3.1471588,
-     "lng": 101.7087
-    },
-    {
-     "name": "KL Sentral",
-     "address": "Unit 14, Level 1 Departure Hall, KL City Air Terminal, 50470 Kuala Lumpur",
-     "lat": 3.13441,
-     "lng": 101.6840413
-    },
-    {
-     "name": "NU Sentral",
-     "address": "LG47A, NU Sentral, 201 Jalan Tun Sambanthan, 50470 Kuala Lumpur",
-     "lat": 3.1334,
-     "lng": 101.6869
+     "name": "Tai Ichi Hotel",
+     "address": "78-G, Tai Ichi Hotel, Jalan Bukit Bintang, 55100 Kuala Lumpur",
+     "lat": 3.1457978,
+     "lng": 101.7098979
     }
    ],
-   "buy": 4.155,
+   "buy": 4.16,
    "sell": 4.19,
    "buy_estimated": false,
    "sell_estimated": false,
@@ -375,7 +342,40 @@
    "sell": 4.19,
    "buy_estimated": false,
    "sell_estimated": false,
-   "updated": "2026-12-18",
+   "updated": "2026-12-20",
+   "error": null,
+   "status": "ok"
+  },
+  {
+   "id": "jalinanduta",
+   "name": "Jalinanduta",
+   "website": "https://www.jalinanduta.com/",
+   "maps_url": "https://maps.app.goo.gl/bJGJRTQhmhQXyhEv7",
+   "branches": [
+    {
+     "name": "Bukit Bintang",
+     "address": "Shop 2, 59 Jalan Sultan Ismail, 50250 Kuala Lumpur",
+     "lat": 3.1471588,
+     "lng": 101.7087
+    },
+    {
+     "name": "KL Sentral",
+     "address": "Unit 14, Level 1 Departure Hall, KL City Air Terminal, 50470 Kuala Lumpur",
+     "lat": 3.13441,
+     "lng": 101.6840413
+    },
+    {
+     "name": "NU Sentral",
+     "address": "LG47A, NU Sentral, 201 Jalan Tun Sambanthan, 50470 Kuala Lumpur",
+     "lat": 3.1334,
+     "lng": 101.6869
+    }
+   ],
+   "buy": 4.14,
+   "sell": 4.18,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": null,
    "error": null,
    "status": "ok"
   },
@@ -402,45 +402,6 @@
      "address": "G-37, Lotus's Mutiara Damansara, 8 Jalan PJU 7/4, 47800 Petaling Jaya, Selangor",
      "lat": 3.1594769,
      "lng": 101.6130254
-    }
-   ],
-   "buy": 4.11,
-   "sell": 4.205,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": "2026-12-17",
-   "error": null,
-   "status": "ok"
-  },
-  {
-   "id": "antaraduit",
-   "name": "AntaraDuit",
-   "website": "https://www.antaraduit.com.my/",
-   "maps_url": "https://maps.app.goo.gl/7kasvtA5GeEe6LsG6",
-   "branches": [
-    {
-     "name": "Vista Alam",
-     "address": "Kiosk 6, Vista Alam, Jalan Ikhtisas 14/1, 40000 Shah Alam, Selangor",
-     "lat": 3.0708709,
-     "lng": 101.5248782
-    },
-    {
-     "name": "Jalan Tun Razak",
-     "address": "G01, 195A Jalan Tun Razak, 50400 Kuala Lumpur",
-     "lat": 3.1615574,
-     "lng": 101.7189754
-    },
-    {
-     "name": "Avenue K",
-     "address": "C-7, Avenue K, 156 Jalan Ampang, 50450 Kuala Lumpur",
-     "lat": 3.1594534,
-     "lng": 101.7135977
-    },
-    {
-     "name": "Ombak KLCC",
-     "address": "C-K-05, Ombak KLCC, Persiaran KLCC, 50088 Kuala Lumpur",
-     "lat": 3.1563542,
-     "lng": 101.7177924
     }
    ],
    "buy": 4.1,
@@ -493,6 +454,45 @@
    "buy_estimated": false,
    "sell_estimated": false,
    "updated": null,
+   "error": null,
+   "status": "ok"
+  },
+  {
+   "id": "antaraduit",
+   "name": "AntaraDuit",
+   "website": "https://www.antaraduit.com.my/",
+   "maps_url": "https://maps.app.goo.gl/7kasvtA5GeEe6LsG6",
+   "branches": [
+    {
+     "name": "Vista Alam",
+     "address": "Kiosk 6, Vista Alam, Jalan Ikhtisas 14/1, 40000 Shah Alam, Selangor",
+     "lat": 3.0708709,
+     "lng": 101.5248782
+    },
+    {
+     "name": "Jalan Tun Razak",
+     "address": "G01, 195A Jalan Tun Razak, 50400 Kuala Lumpur",
+     "lat": 3.1615574,
+     "lng": 101.7189754
+    },
+    {
+     "name": "Avenue K",
+     "address": "C-7, Avenue K, 156 Jalan Ampang, 50450 Kuala Lumpur",
+     "lat": 3.1594534,
+     "lng": 101.7135977
+    },
+    {
+     "name": "Ombak KLCC",
+     "address": "C-K-05, Ombak KLCC, Persiaran KLCC, 50088 Kuala Lumpur",
+     "lat": 3.1563542,
+     "lng": 101.7177924
+    }
+   ],
+   "buy": 4.08,
+   "sell": 4.2,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": "2026-12-19",
    "error": null,
    "status": "ok"
   },
