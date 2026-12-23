@@ -1,15 +1,117 @@
 {
  "pair": "USD/MYR",
  "rate_meaning": "buy = exchanger buys USD cash from customer (customer gets MYR); sell = exchanger sells USD",
- "date": "2026-12-22",
- "generated_at": "2026-12-22T11:08:59+08:00",
+ "date": "2026-12-23",
+ "generated_at": "2026-12-23T11:08:48+08:00",
  "market": {
-  "mid": 4.187,
+  "mid": 4.1755,
   "source": "frankfurter.dev (ECB)",
-  "date": "2026-12-21"
+  "date": "2026-12-22"
  },
- "spread_median": 0.00955,
+ "spread_median": 0.01193,
  "exchangers": [
+  {
+   "id": "tajmuhabath",
+   "name": "Tajmuhabath",
+   "website": "https://www.tajmuhabath.com.my/web/",
+   "maps_url": "https://maps.app.goo.gl/q3eoC54U9Udrh3BN9",
+   "branches": [
+    {
+     "name": "The Exchange TRX",
+     "address": "C.99.A, Concourse Level, The Exchange TRX, Persiaran TRX, 55188 Kuala Lumpur",
+     "lat": 3.1425382,
+     "lng": 101.7180795
+    },
+    {
+     "name": "LaLaport BBCC",
+     "address": "LG1-13C, LaLaport BBCC, 2 Jalan Hang Tuah, 55100 Kuala Lumpur",
+     "lat": 3.140621,
+     "lng": 101.7081781
+    },
+    {
+     "name": "Cheras Leisure Mall",
+     "address": "LG-07, Cheras Leisure Mall, Jalan Manis 2, Taman Segar, 56100 Kuala Lumpur",
+     "lat": 3.0908725,
+     "lng": 101.7423126
+    },
+    {
+     "name": "AEON BiG Bandar Tun Hussein Onn",
+     "address": "G34, AEON BiG Bandar Tun Hussein Onn, 43200 Kajang, Selangor",
+     "lat": 3.0488879,
+     "lng": 101.7588062
+    },
+    {
+     "name": "118 Mall",
+     "address": "L3-19, 118 Mall, Jalan Hang Jebat, 50118 Kuala Lumpur",
+     "lat": 3.141283,
+     "lng": 101.701606
+    },
+    {
+     "name": "Econsave Balakong",
+     "address": "BL 13, Econsave, Lot 2637 Jalan Balakong, 43200 Cheras, Selangor",
+     "lat": 3.0329235,
+     "lng": 101.7625517
+    },
+    {
+     "name": "CS Bangi Avenue",
+     "address": "L-014, CS Pasaraya, 1 Persiaran Bangi Avenue, 43000 Kajang, Selangor",
+     "lat": 2.9029425,
+     "lng": 101.7896868
+    },
+    {
+     "name": "Jalan Bunus",
+     "address": "143 Jalan Bunus, off Jalan Masjid India, 50100 Kuala Lumpur",
+     "lat": 3.1534519,
+     "lng": 101.6976102
+    },
+    {
+     "name": "IOI City Mall",
+     "address": "G-56, IOI City Mall, Lebuh IRC, 62502 Putrajaya",
+     "lat": 2.96931,
+     "lng": 101.7122854
+    },
+    {
+     "name": "Semua House",
+     "address": "B1-07, Semua House, Jalan Bunus 6, 50100 Kuala Lumpur",
+     "lat": 3.1551662,
+     "lng": 101.6971574
+    },
+    {
+     "name": "AEON Mall Cheras Selatan",
+     "address": "G50, AEON Mall Cheras Selatan, Lebuh Tun Hussein Onn, 43200 Balakong, Selangor",
+     "lat": 3.0332544,
+     "lng": 101.764479
+    }
+   ],
+   "buy": 4.152,
+   "sell": 4.182,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": "2026-12-23",
+   "error": null,
+   "status": "ok"
+  },
+  {
+   "id": "shedah",
+   "name": "Shedahsdnbhd",
+   "website": "https://shedahsdnbhd.com/",
+   "maps_url": "https://maps.app.goo.gl/AGhecjdg3YRPTzj3A",
+   "branches": [
+    {
+     "name": "Tai Ichi Hotel",
+     "address": "78-G, Tai Ichi Hotel, Jalan Bukit Bintang, 55100 Kuala Lumpur",
+     "lat": 3.1457978,
+     "lng": 101.7098979
+    }
+   ],
+   "buy": 4.15,
+   "sell": 4.2,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": null,
+   "error": null,
+   "status": "ok"
+  },
   {
    "id": "mymoneymaster",
    "name": "MyMoneyMaster",
@@ -23,8 +125,80 @@
      "lng": 101.6773859
     }
    ],
-   "buy": 4.16,
-   "sell": 4.188,
+   "buy": 4.148,
+   "sell": 4.17,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": null,
+   "error": null,
+   "status": "ok"
+  },
+  {
+   "id": "eglobex",
+   "name": "EGlobex",
+   "website": "https://www.e-globex.com.my/",
+   "maps_url": "https://maps.app.goo.gl/ciwUYTisqrYSU9uS6",
+   "branches": [
+    {
+     "name": "Kepong",
+     "address": "7 Jalan Rimbunan Raya 1, Laman Rimbunan, 52100 Kuala Lumpur",
+     "lat": 3.2102217,
+     "lng": 101.6518651
+    },
+    {
+     "name": "Berjaya Times Square",
+     "address": "05-31 & 05-33, Berjaya Times Square, 1 Jalan Imbi, 55100 Kuala Lumpur",
+     "lat": 3.142394,
+     "lng": 101.7077664
+    },
+    {
+     "name": "Rawang",
+     "address": "35-G Jalan 1/4, Rawang Integrated Industrial Park, 48000 Rawang, Selangor",
+     "lat": 3.309096,
+     "lng": 101.561951
+    },
+    {
+     "name": "Bandar Puteri (DC Money)",
+     "address": "53-1 Jalan Puteri 2/1, Bandar Puteri, 47100 Puchong, Selangor",
+     "lat": 3.0242114,
+     "lng": 101.6154134
+    }
+   ],
+   "buy": 4.145,
+   "sell": 4.18,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": null,
+   "error": null,
+   "status": "ok"
+  },
+  {
+   "id": "jalinanduta",
+   "name": "Jalinanduta",
+   "website": "https://www.jalinanduta.com/",
+   "maps_url": "https://maps.app.goo.gl/bJGJRTQhmhQXyhEv7",
+   "branches": [
+    {
+     "name": "Bukit Bintang",
+     "address": "Shop 2, 59 Jalan Sultan Ismail, 50250 Kuala Lumpur",
+     "lat": 3.1471588,
+     "lng": 101.7087
+    },
+    {
+     "name": "KL Sentral",
+     "address": "Unit 14, Level 1 Departure Hall, KL City Air Terminal, 50470 Kuala Lumpur",
+     "lat": 3.13441,
+     "lng": 101.6840413
+    },
+    {
+     "name": "NU Sentral",
+     "address": "LG47A, NU Sentral, 201 Jalan Tun Sambanthan, 50470 Kuala Lumpur",
+     "lat": 3.1334,
+     "lng": 101.6869
+    }
+   ],
+   "buy": 4.14,
+   "sell": 4.19,
    "buy_estimated": false,
    "sell_estimated": false,
    "updated": null,
@@ -122,89 +296,8 @@
      "lng": 101.75073
     }
    ],
-   "buy": 4.16,
-   "sell": 4.198,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": "2026-12-21",
-   "error": null,
-   "status": "ok"
-  },
-  {
-   "id": "tajmuhabath",
-   "name": "Tajmuhabath",
-   "website": "https://www.tajmuhabath.com.my/web/",
-   "maps_url": "https://maps.app.goo.gl/q3eoC54U9Udrh3BN9",
-   "branches": [
-    {
-     "name": "The Exchange TRX",
-     "address": "C.99.A, Concourse Level, The Exchange TRX, Persiaran TRX, 55188 Kuala Lumpur",
-     "lat": 3.1425382,
-     "lng": 101.7180795
-    },
-    {
-     "name": "LaLaport BBCC",
-     "address": "LG1-13C, LaLaport BBCC, 2 Jalan Hang Tuah, 55100 Kuala Lumpur",
-     "lat": 3.140621,
-     "lng": 101.7081781
-    },
-    {
-     "name": "Cheras Leisure Mall",
-     "address": "LG-07, Cheras Leisure Mall, Jalan Manis 2, Taman Segar, 56100 Kuala Lumpur",
-     "lat": 3.0908725,
-     "lng": 101.7423126
-    },
-    {
-     "name": "AEON BiG Bandar Tun Hussein Onn",
-     "address": "G34, AEON BiG Bandar Tun Hussein Onn, 43200 Kajang, Selangor",
-     "lat": 3.0488879,
-     "lng": 101.7588062
-    },
-    {
-     "name": "118 Mall",
-     "address": "L3-19, 118 Mall, Jalan Hang Jebat, 50118 Kuala Lumpur",
-     "lat": 3.141283,
-     "lng": 101.701606
-    },
-    {
-     "name": "Econsave Balakong",
-     "address": "BL 13, Econsave, Lot 2637 Jalan Balakong, 43200 Cheras, Selangor",
-     "lat": 3.0329235,
-     "lng": 101.7625517
-    },
-    {
-     "name": "CS Bangi Avenue",
-     "address": "L-014, CS Pasaraya, 1 Persiaran Bangi Avenue, 43000 Kajang, Selangor",
-     "lat": 2.9029425,
-     "lng": 101.7896868
-    },
-    {
-     "name": "Jalan Bunus",
-     "address": "143 Jalan Bunus, off Jalan Masjid India, 50100 Kuala Lumpur",
-     "lat": 3.1534519,
-     "lng": 101.6976102
-    },
-    {
-     "name": "IOI City Mall",
-     "address": "G-56, IOI City Mall, Lebuh IRC, 62502 Putrajaya",
-     "lat": 2.96931,
-     "lng": 101.7122854
-    },
-    {
-     "name": "Semua House",
-     "address": "B1-07, Semua House, Jalan Bunus 6, 50100 Kuala Lumpur",
-     "lat": 3.1551662,
-     "lng": 101.6971574
-    },
-    {
-     "name": "AEON Mall Cheras Selatan",
-     "address": "G50, AEON Mall Cheras Selatan, Lebuh Tun Hussein Onn, 43200 Balakong, Selangor",
-     "lat": 3.0332544,
-     "lng": 101.764479
-    }
-   ],
-   "buy": 4.152,
-   "sell": 4.182,
+   "buy": 4.13,
+   "sell": 4.185,
    "buy_estimated": false,
    "sell_estimated": false,
    "updated": "2026-12-22",
@@ -212,95 +305,74 @@
    "status": "ok"
   },
   {
-   "id": "shedah",
-   "name": "Shedahsdnbhd",
-   "website": "https://shedahsdnbhd.com/",
-   "maps_url": "https://maps.app.goo.gl/AGhecjdg3YRPTzj3A",
+   "id": "rozmoney",
+   "name": "RozMoney",
+   "website": "https://rozmoneychanger.com/",
+   "maps_url": "https://maps.app.goo.gl/dLFFnSUVY21GbLQS7",
    "branches": [
     {
-     "name": "Tai Ichi Hotel",
-     "address": "78-G, Tai Ichi Hotel, Jalan Bukit Bintang, 55100 Kuala Lumpur",
-     "lat": 3.1457978,
-     "lng": 101.7098979
+     "name": "Ampang Point",
+     "address": "G22A, Ampang Point Shopping Centre, Jalan Mamanda 3, 68000 Ampang, Selangor",
+     "lat": 3.157881,
+     "lng": 101.7500277
+    },
+    {
+     "name": "CITTA Mall",
+     "address": "G-38, CITTA Mall, Jalan PJU 1A/48, Ara Damansara, 47301 Petaling Jaya, Selangor",
+     "lat": 3.1115755,
+     "lng": 101.5770043
+    },
+    {
+     "name": "Lotus's Mutiara",
+     "address": "G-37, Lotus's Mutiara Damansara, 8 Jalan PJU 7/4, 47800 Petaling Jaya, Selangor",
+     "lat": 3.1594769,
+     "lng": 101.6130254
     }
    ],
-   "buy": 4.15,
+   "buy": 4.12,
+   "sell": 4.21,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": "2026-12-22",
+   "error": null,
+   "status": "ok"
+  },
+  {
+   "id": "antaraduit",
+   "name": "AntaraDuit",
+   "website": "https://www.antaraduit.com.my/",
+   "maps_url": "https://maps.app.goo.gl/7kasvtA5GeEe6LsG6",
+   "branches": [
+    {
+     "name": "Vista Alam",
+     "address": "Kiosk 6, Vista Alam, Jalan Ikhtisas 14/1, 40000 Shah Alam, Selangor",
+     "lat": 3.0708709,
+     "lng": 101.5248782
+    },
+    {
+     "name": "Jalan Tun Razak",
+     "address": "G01, 195A Jalan Tun Razak, 50400 Kuala Lumpur",
+     "lat": 3.1615574,
+     "lng": 101.7189754
+    },
+    {
+     "name": "Avenue K",
+     "address": "C-7, Avenue K, 156 Jalan Ampang, 50450 Kuala Lumpur",
+     "lat": 3.1594534,
+     "lng": 101.7135977
+    },
+    {
+     "name": "Ombak KLCC",
+     "address": "C-K-05, Ombak KLCC, Persiaran KLCC, 50088 Kuala Lumpur",
+     "lat": 3.1563542,
+     "lng": 101.7177924
+    }
+   ],
+   "buy": 4.08,
    "sell": 4.2,
    "buy_estimated": false,
    "sell_estimated": false,
-   "updated": null,
-   "error": null,
-   "status": "ok"
-  },
-  {
-   "id": "jalinanduta",
-   "name": "Jalinanduta",
-   "website": "https://www.jalinanduta.com/",
-   "maps_url": "https://maps.app.goo.gl/bJGJRTQhmhQXyhEv7",
-   "branches": [
-    {
-     "name": "Bukit Bintang",
-     "address": "Shop 2, 59 Jalan Sultan Ismail, 50250 Kuala Lumpur",
-     "lat": 3.1471588,
-     "lng": 101.7087
-    },
-    {
-     "name": "KL Sentral",
-     "address": "Unit 14, Level 1 Departure Hall, KL City Air Terminal, 50470 Kuala Lumpur",
-     "lat": 3.13441,
-     "lng": 101.6840413
-    },
-    {
-     "name": "NU Sentral",
-     "address": "LG47A, NU Sentral, 201 Jalan Tun Sambanthan, 50470 Kuala Lumpur",
-     "lat": 3.1334,
-     "lng": 101.6869
-    }
-   ],
-   "buy": 4.15,
-   "sell": 4.19,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
-   "error": null,
-   "status": "ok"
-  },
-  {
-   "id": "eglobex",
-   "name": "EGlobex",
-   "website": "https://www.e-globex.com.my/",
-   "maps_url": "https://maps.app.goo.gl/ciwUYTisqrYSU9uS6",
-   "branches": [
-    {
-     "name": "Kepong",
-     "address": "7 Jalan Rimbunan Raya 1, Laman Rimbunan, 52100 Kuala Lumpur",
-     "lat": 3.2102217,
-     "lng": 101.6518651
-    },
-    {
-     "name": "Berjaya Times Square",
-     "address": "05-31 & 05-33, Berjaya Times Square, 1 Jalan Imbi, 55100 Kuala Lumpur",
-     "lat": 3.142394,
-     "lng": 101.7077664
-    },
-    {
-     "name": "Rawang",
-     "address": "35-G Jalan 1/4, Rawang Integrated Industrial Park, 48000 Rawang, Selangor",
-     "lat": 3.309096,
-     "lng": 101.561951
-    },
-    {
-     "name": "Bandar Puteri (DC Money)",
-     "address": "53-1 Jalan Puteri 2/1, Bandar Puteri, 47100 Puchong, Selangor",
-     "lat": 3.0242114,
-     "lng": 101.6154134
-    }
-   ],
-   "buy": 4.145,
-   "sell": 4.181,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
+   "updated": "2026-12-22",
    "error": null,
    "status": "ok"
   },
@@ -341,83 +413,11 @@
      "lng": 101.7484443
     }
    ],
-   "buy": 4.12,
-   "sell": 4.22,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
-   "error": null,
-   "status": "ok"
-  },
-  {
-   "id": "rozmoney",
-   "name": "RozMoney",
-   "website": "https://rozmoneychanger.com/",
-   "maps_url": "https://maps.app.goo.gl/dLFFnSUVY21GbLQS7",
-   "branches": [
-    {
-     "name": "Ampang Point",
-     "address": "G22A, Ampang Point Shopping Centre, Jalan Mamanda 3, 68000 Ampang, Selangor",
-     "lat": 3.157881,
-     "lng": 101.7500277
-    },
-    {
-     "name": "CITTA Mall",
-     "address": "G-38, CITTA Mall, Jalan PJU 1A/48, Ara Damansara, 47301 Petaling Jaya, Selangor",
-     "lat": 3.1115755,
-     "lng": 101.5770043
-    },
-    {
-     "name": "Lotus's Mutiara",
-     "address": "G-37, Lotus's Mutiara Damansara, 8 Jalan PJU 7/4, 47800 Petaling Jaya, Selangor",
-     "lat": 3.1594769,
-     "lng": 101.6130254
-    }
-   ],
-   "buy": 4.1,
+   "buy": 4.08,
    "sell": 4.2,
    "buy_estimated": false,
    "sell_estimated": false,
-   "updated": "2026-12-19",
-   "error": null,
-   "status": "ok"
-  },
-  {
-   "id": "antaraduit",
-   "name": "AntaraDuit",
-   "website": "https://www.antaraduit.com.my/",
-   "maps_url": "https://maps.app.goo.gl/7kasvtA5GeEe6LsG6",
-   "branches": [
-    {
-     "name": "Vista Alam",
-     "address": "Kiosk 6, Vista Alam, Jalan Ikhtisas 14/1, 40000 Shah Alam, Selangor",
-     "lat": 3.0708709,
-     "lng": 101.5248782
-    },
-    {
-     "name": "Jalan Tun Razak",
-     "address": "G01, 195A Jalan Tun Razak, 50400 Kuala Lumpur",
-     "lat": 3.1615574,
-     "lng": 101.7189754
-    },
-    {
-     "name": "Avenue K",
-     "address": "C-7, Avenue K, 156 Jalan Ampang, 50450 Kuala Lumpur",
-     "lat": 3.1594534,
-     "lng": 101.7135977
-    },
-    {
-     "name": "Ombak KLCC",
-     "address": "C-K-05, Ombak KLCC, Persiaran KLCC, 50088 Kuala Lumpur",
-     "lat": 3.1563542,
-     "lng": 101.7177924
-    }
-   ],
-   "buy": 4.1,
-   "sell": 4.195,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": "2026-12-22",
+   "updated": null,
    "error": null,
    "status": "ok"
   },
