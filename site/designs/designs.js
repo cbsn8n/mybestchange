@@ -9,7 +9,9 @@ const themes = ["gallery", "overview", "terminal", "wallet", "settlement", "expl
 const home = document.body.hasAttribute("data-home");
 const params = new URLSearchParams(location.search);
 const requested = home ? themes.indexOf("wallet") : Number(params.get("v"));
-const assetPath = home ? "designs/" : "";
+const assetPath = new URL("./", import.meta.url).href;
+const pageLanguage = document.body.dataset.home;
+const siteRoot = new URL("../", import.meta.url);
 const version = themes[requested] ? requested : 0;
 const theme = themes[version];
 document.body.className = theme;
@@ -21,12 +23,20 @@ try {
   if (Object.hasOwn(copy, saved)) language = saved;
 } catch { /* Use browser preferences when storage is unavailable. */ }
 const chosen = params.get("lang");
+if (pageLanguage === "ru") language = "ru";
 if (Object.hasOwn(copy, chosen)) language = chosen;
+function localPage(lang) {
+  const url = new URL(lang === "ru" ? "ru/" : "./", siteRoot);
+  url.search = location.search;
+  url.searchParams.delete("lang");
+  url.hash = location.hash;
+  return url;
+}
 const labels = copy[language];
 const t = (key, vars = {}) => labels[key].replace(/\{(\w+)\}/g, (_, name) => vars[name]);
 const locale = language === "ru" ? "ru-RU" : "en-MY";
 document.documentElement.lang = language;
-document.title = theme === "wallet" ? `mybestchange · USD / MYR · ${labels.location}`
+if (!home) document.title = theme === "wallet" ? `mybestchange · USD / MYR · ${labels.location}`
   : `${version ? labels.names[version - 1] : labels.gallery} · OMYGUIDE`;
 const family = {
   gallery: "Manrope:wght@400;500;600;700;800",
@@ -50,7 +60,10 @@ const format = number => isRate(number) ? rate.format(number) : "—";
 const dateLabel = (date, year = false) => new Date(date).toLocaleDateString(locale, {
   timeZone: "UTC", day: "numeric", month: "short", year: year ? "numeric" : undefined,
 });
-const languageSwitch = `<button id="language" aria-label="${labels.language}">${language === "ru" ? "EN" : "RU"}</button>`;
+const nextLanguage = language === "ru" ? "en" : "ru";
+const languageSwitch = pageLanguage
+  ? `<a id="language" href="${esc(localPage(nextLanguage).href)}" hreflang="${nextLanguage}" aria-label="${labels.language}">${nextLanguage.toUpperCase()}</a>`
+  : `<button id="language" aria-label="${labels.language}">${nextLanguage.toUpperCase()}</button>`;
 const telegram = `<a class="telegram" href="https://t.me/omgexchange" aria-label="Telegram" target="_blank" rel="noopener">${icon("plane")}<span>Telegram</span></a>`;
 const galleryLink = home ? "" : `<a href="./?lang=${language}" class="grid-link" title="${labels.gallery}" aria-label="${labels.gallery}">${icon("grid")}</a>`;
 
@@ -434,6 +447,7 @@ function setupWallet(refreshMap) {
     if (snapshot === latest) url.searchParams.delete("date");
     else url.searchParams.set("date", snapshot.date);
     history.replaceState(null, "", url);
+    if (pageLanguage) document.querySelector("#language").href = localPage(nextLanguage);
   }
 
   renderDay();
@@ -697,11 +711,11 @@ async function start() {
     root.innerHTML = gallery();
     return;
   }
-  root.textContent = labels.loading;
+  if (!root.firstElementChild) root.textContent = labels.loading;
   try {
     setSnapshot(await read("latest"));
   } catch {
-    root.innerHTML = `<main>${labels.latestError} ${galleryLink}</main>`;
+    if (!root.firstElementChild) root.innerHTML = `<main>${labels.latestError} ${galleryLink}</main>`;
     return;
   }
   if (!best) {
@@ -726,11 +740,26 @@ async function start() {
 }
 
 root.addEventListener("click", event => {
-  if (!event.target.closest("#language")) return;
-  const next = language === "ru" ? "en" : "ru";
-  try { localStorage.setItem(storageKey, next); } catch { /* Use URL selection. */ }
+  const link = event.target.closest("#language");
+  if (!link) return;
+  try {
+    localStorage.setItem(storageKey, nextLanguage);
+  } catch {
+    if (pageLanguage) {
+      const fallback = localPage(nextLanguage);
+      fallback.searchParams.set("lang", nextLanguage);
+      link.href = fallback;
+    }
+  }
+  if (pageLanguage) return;
   const url = new URL(location.href);
-  url.searchParams.set("lang", next);
+  url.searchParams.set("lang", nextLanguage);
   location.assign(url);
 });
-start();
+if (pageLanguage && language !== pageLanguage) {
+  const target = localPage(language);
+  if (language === "en") target.searchParams.set("lang", "en");
+  location.replace(target);
+} else {
+  start();
+}

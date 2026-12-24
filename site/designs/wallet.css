@@ -1,4 +1,14 @@
 .wallet .logo img { width: 1.38em; height: 1.38em }
+.snapshot { max-width: 760px; padding-bottom: 30px; line-height: 1.6 }
+.snapshot header { justify-content: space-between }
+.snapshot a,.snapshot time { color: var(--accent) }
+.wallet .snapshot h1 { font-size: clamp(22px,4vw,34px); margin-bottom: 10px }
+.snapshot table { margin: 20px 0 }
+.snapshot th,.snapshot td { padding: 8px 4px }
+@media(max-width:400px) {
+  .snapshot table { font-size: 13px }
+  .snapshot th { white-space: normal; overflow-wrap: anywhere }
+}
 .wallet .logo { gap: 9px }
 .wallet header nav { display: none }
 .wallet header .logo { margin-right: auto }

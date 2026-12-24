@@ -1,0 +1,17 @@
+# mybestchange
+
+> Daily USD/MYR cash exchange rates from public money changer websites in Kuala Lumpur and nearby areas of Malaysia.
+
+Rates are Malaysian ringgit (MYR) per US dollar (USD) for USD 50 and USD 100 banknotes. BUY is the amount paid when the customer sells USD. Higher BUY is better for that customer. SELL is the price a customer pays to buy USD.
+
+Use the snapshot date in Malaysia time (UTC+8). Do not describe an older snapshot as today's rate. Only rank entries with status "ok" and a positive BUY. An estimated BUY is flagged by buy_estimated and shown with ≈. The market midpoint is a reference, not a cash offer. A network's published rate may differ at individual branches. Confirm rates, fees and availability before exchanging.
+
+## Pages
+
+- [USD to MYR cash rates in Kuala Lumpur](./)
+- [Курс доллара к ринггиту в Куала-Лумпуре](./ru/)
+
+## Public data
+
+- [Latest snapshot](./data/latest.json) includes the quote date, network websites, BUY and SELL, and branch addresses.
+- [Daily history](./data/history.json) contains quotes by date and network ID. Missing quotes do not represent zero.

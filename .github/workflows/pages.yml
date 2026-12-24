@@ -5,7 +5,7 @@ name: Deploy site
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "scripts/build_pages.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
   workflow_call:
 
@@ -32,15 +32,17 @@ jobs:
           # после ежедневного прогона нужен свежий коммит с данными, а не исходный SHA
           ref: ${{ github.ref }}
 
-      # Если сайт станет собираться (npm run build и т.п.) — шаг сборки добавить сюда,
-      # результат сложить в _site/.
+      - uses: actions/configure-pages@v5
+        id: pages
       - name: Assemble
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           mkdir -p _site
           cp -r site/. _site/
           cp -r data _site/data
+          python3 scripts/build_pages.py --base-url "$SITE_URL"
 
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
