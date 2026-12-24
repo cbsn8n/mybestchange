@@ -1,10 +1,15 @@
-import { copy } from "./copy.js";
-import { hasQuote, isRate, parseDay, todayInMalaysia } from "../shared.js";
+import { copy } from "./copy.js?v=6";
+import { setupSort, setupCalendar, setupBestChart } from "./wallet-ui.js?v=5";
+import { dayMs, hasQuote, isRate, parseDay, todayInMalaysia } from "../shared.js";
 import { dateRange, overviewSeries, quoteSeries, RateChart } from "../charts.js";
-import { BranchMap } from "../map.js";
+import { BranchMap } from "../map.js?v=2";
+import { WalletMap } from "./wallet-map.js?v=6";
 
 const themes = ["gallery", "overview", "terminal", "wallet", "settlement", "explorer"];
-const requested = Number(new URLSearchParams(location.search).get("v"));
+const home = document.body.hasAttribute("data-home");
+const params = new URLSearchParams(location.search);
+const requested = home ? themes.indexOf("wallet") : Number(params.get("v"));
+const assetPath = home ? "designs/" : "";
 const version = themes[requested] ? requested : 0;
 const theme = themes[version];
 document.body.className = theme;
@@ -15,13 +20,14 @@ try {
   const saved = localStorage.getItem(storageKey);
   if (Object.hasOwn(copy, saved)) language = saved;
 } catch { /* Use browser preferences when storage is unavailable. */ }
-const chosen = new URLSearchParams(location.search).get("lang");
+const chosen = params.get("lang");
 if (Object.hasOwn(copy, chosen)) language = chosen;
 const labels = copy[language];
 const t = (key, vars = {}) => labels[key].replace(/\{(\w+)\}/g, (_, name) => vars[name]);
 const locale = language === "ru" ? "ru-RU" : "en-MY";
 document.documentElement.lang = language;
-document.title = `${version ? labels.names[version - 1] : labels.gallery} · OMYGUIDE`;
+document.title = theme === "wallet" ? `mybestchange · USD / MYR · ${labels.location}`
+  : `${version ? labels.names[version - 1] : labels.gallery} · OMYGUIDE`;
 const family = {
   gallery: "Manrope:wght@400;500;600;700;800",
   overview: "Inter:wght@400;500;600;700;800",
@@ -46,13 +52,13 @@ const dateLabel = (date, year = false) => new Date(date).toLocaleDateString(loca
 });
 const languageSwitch = `<button id="language" aria-label="${labels.language}">${language === "ru" ? "EN" : "RU"}</button>`;
 const telegram = `<a class="telegram" href="https://t.me/omgexchange" aria-label="Telegram" target="_blank" rel="noopener">${icon("plane")}<span>Telegram</span></a>`;
-const galleryLink = `<a href="./?lang=${language}" class="grid-link" title="${labels.gallery}" aria-label="${labels.gallery}">${icon("grid")}</a>`;
+const galleryLink = home ? "" : `<a href="./?lang=${language}" class="grid-link" title="${labels.gallery}" aria-label="${labels.gallery}">${icon("grid")}</a>`;
 
 function gallery() {
   return `<header class="frame"><b>OMYGUIDE</b><a href="../">${labels.original} ${icon("go")}</a>${languageSwitch}</header>
     <main class="frame"><h1>${labels.gallery}</h1><div class="previews">
     ${labels.names.map((name, index) => `<a href="?v=${index + 1}&amp;lang=${language}">
-      <img src="preview-${index + 1}.jpg" alt="" width="1200" height="800">
+      <img src="preview-${index + 1}.jpg?v=7" alt="" width="1200" height="800">
       <div><h2>${name}</h2><p>${labels.notes[index]}</p>${icon("go")}</div></a>`).join("")}
     </div></main>`;
 }
@@ -63,14 +69,14 @@ let quotes;
 let best;
 let fresh;
 let date;
-let amount = 1000;
+let amount = theme === "wallet" ? 100 : 1000;
 const number = n => String(n).padStart(2, "0");
 const name = row => esc(row.name);
 const buy = row => hasQuote(row) ? (row.buy_estimated
   ? `<abbr title="${labels.buyEstimated}">≈</abbr>` : "") + format(row.buy) : "—";
 // Round each payout to sen before comparing it with the leader.
-function payoutSen(row) {
-  return Math.round(Math.round(amount * 100) * Math.round(row.buy * 10000) / 10000);
+function payoutSen(row, value = amount) {
+  return Math.round(Math.round(value * 100) * Math.round(row.buy * 10000) / 10000);
 }
 function difference(row) {
   return money.format((payoutSen(row) - payoutSen(best)) / 100);
@@ -86,7 +92,7 @@ const market = () => isRate(snapshot.market?.mid)
 
 function header(mark, title) {
   return `<header class="frame">
-    <a class="logo" href="?v=${version}&amp;lang=${language}">${mark ? icon(mark) : ""}${title}</a>
+    <a class="logo" href="${theme === "wallet" ? "#root" : `?v=${version}&amp;lang=${language}`}">${mark ? icon(mark) : ""}${title}</a>
     <nav><a href="#rates">${labels.navRates}</a><a href="#map">${labels.navMap}</a>
     <button data-history="">${labels.navHistory}</button></nav>
     ${telegram}${languageSwitch}${galleryLink}
@@ -191,24 +197,272 @@ function terminal() {
     </main>`;
 }
 
+const sortOptions = {
+  byBuy: (a, b) => b.buy - a.buy,
+  bySell: (a, b) => (isRate(a.sell) ? a.sell : Infinity) - (isRate(b.sell) ? b.sell : Infinity),
+  byName: (a, b) => a.name.localeCompare(b.name, locale),
+  byBranches: (a, b) => b.branches.length - a.branches.length,
+};
+
+const mark = !home && ["1", "2", "3", "4"].includes(params.get("mark")) ? Number(params.get("mark")) : 1;
+const abuseEmail = "";
+
+function wordmark(id = mark) {
+  return `<img src="${assetPath}marks/${id}.svg" alt="" width="36" height="36"><span>mybestchange</span>`;
+}
+
+function markChoices() {
+  if (home || !params.has("marks")) return "";
+  return `<section class="mark-choices frame"><h2>${labels.previewMark}</h2>
+    ${labels.logoOptions.map((label, i) => `<a href="?v=3&amp;lang=${language}&amp;marks=1&amp;mark=${i + 1}"
+      aria-current="${i + 1 === mark}"><img src="${assetPath}marks/${i + 1}.svg" alt="">${i + 1}. ${label}</a>`).join("")}
+    <a href="?v=3&amp;lang=${language}&amp;mark=${mark}">${labels.close}</a></section>`;
+}
+
+function walletFooter() {
+  const email = abuseEmail && `<a href="mailto:${esc(abuseEmail)}">${esc(abuseEmail)}</a>`;
+  return `<aside class="notice frame" id="notice">
+      <h2>${labels.legalHeading}</h2>
+      <p>${labels.info}</p><p>${labels.liability}</p><p>${labels.rights}</p>
+      ${email ? `<p>${labels.report} ${email}. ${labels.reportDetails}</p>` : ""}
+      <details id="sources"><summary>${labels.sources}</summary>
+        <p><b>BUY</b> ${labels.buyDescription} <b>SELL</b> ${labels.sellDescription}</p>
+        <div>${rows.map(row => `<a target="_blank" rel="noopener" href="${esc(row.website)}">${name(row)}</a>`).join("")}</div>
+      </details>
+    </aside>
+    <footer class="wallet-footer"><div class="frame">
+      <div class="footer-row">
+        <div><a href="#root" class="logo">${wordmark()}</a><p>${labels.footerText}</p></div>
+        <nav aria-label="${labels.navigation}"><a href="#rates">${labels.navRates}</a>
+          <a href="#map">${labels.navMap}</a><button data-history="">${labels.navHistory}</button></nav>
+        ${telegram}
+      </div>
+      <div class="footer-end"><span>© ${new Date().getFullYear()} mybestchange</span>
+        <a href="#notice">${labels.legalHeading}</a>
+        ${email ? `<a href="mailto:${esc(abuseEmail)}">${labels.contact}</a>` : ""}
+        <a href="#root">${labels.topLink} ${icon("right")}</a>
+      </div>
+    </div></footer>`;
+}
+
 function wallet() {
-  return `${header("swap", "omyguide")}
+  document.querySelector('link[rel="icon"]').href = `${assetPath}marks/${mark}.svg`;
+  return `${markChoices()}${header("", wordmark())}
     <main class="frame">
-      <section class="purse"><div class="wallet-copy">
-        <div class="place">${icon("pin")} ${labels.city}</div>
-        <h1>${labels.get}<br><span>${labels.getEnd}</span></h1>
-        ${converter()}
-        <div class="hint">${labels.calcHint} · ${name(best)} &nbsp; <b>${buy(best)}</b></div>
-      </div><img src="coins.webp" alt=""></section>
-      <section id="rates"><div class="heading"><h2>${labels.offers}</h2>${stamp()}${market()}</div>
-        <div class="bids">${quotes.map(row => `<article>
-          <div class="avatar">${initials(row)}</div>
-          <div><h3>${name(row)}</h3><button class="bid-map" data-map="${esc(row.id)}">${icon("pin")}${labels.branchesCount} · ${row.branches.length}</button></div>
-          <div class="quote">BUY <b>${buy(row)}</b></div><div class="quote">SELL <b>${format(row.sell)}</b></div>
-          <div class="sum">${payout(row)} MYR</div>${chartButton(row)}${route(row)}
-        </article>`).join("")}</div>
+      <section class="purse">
+        <div class="wallet-copy">
+          <h1>${labels.bestOn} <button id="quote-day" aria-expanded="false" aria-controls="day-calendar" disabled></button><br>${labels.country}</h1>
+          <div id="day-calendar" class="wallet-popup" role="group" aria-label="${labels.snapshot}" hidden></div>
+          <div class="wallet-rate">
+            <button id="best-offer" aria-live="polite"></button>
+            <div class="rate-unit">${labels.forUSD}
+              <button id="edit-usd" aria-label="${labels.changeUSD}">1 USD</button>
+              <div class="usd-field" hidden>
+                <input id="hero-usd" inputmode="decimal" maxlength="10" aria-label="${labels.changeUSD}">USD
+                <div class="usd-steps">
+                  <button value="1" aria-label="${labels.addUSD}">${icon("chevron")}</button>
+                  <button value="-1" aria-label="${labels.subtractUSD}">${icon("chevron")}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figure class="best-graph" aria-label="${labels.bestChart}">
+          <div class="chart-window" role="group" aria-label="${labels.period}">
+            <button value="7" aria-pressed="true">${labels.week}</button>
+            <button value="30" aria-pressed="false">${labels.month}</button>
+          </div>
+          <div class="best-plot">${labels.historyLoading}</div>
+        </figure>
+      </section>
+      <section id="rates"><div class="heading">
+        <div class="offer-title"><h2>${labels.offers}</h2>
+          <div class="sort-wrap">
+            <button class="offer-sort" id="sort-offers" aria-haspopup="menu"
+              aria-controls="sort-list" aria-expanded="false">${icon("sort")}</button>
+            <div id="sort-list" class="wallet-popup" role="menu" aria-label="${labels.sortBy}" hidden></div>
+          </div>
+        </div>
+        <div id="wallet-market"></div>
+        <label class="wallet-amount">${labels.cashAmount}
+          <span><input id="amount" type="text" inputmode="decimal" maxlength="12" value="${amount}" aria-label="${labels.cashAmount}, USD">USD</span>
+        </label>
+      </div>
+        <div class="bids"></div>
       </section>${mapBlock()}
-    </main>`;
+    </main>${walletFooter()}`;
+}
+
+function setupWallet(refreshMap) {
+  const latest = snapshot;
+  const anchor = parseDay(latest.date);
+  const dates = new Map([[anchor, latest]]);
+  const dailyBest = new Map();
+  const renderGraph = setupBestChart(locale, labels, format);
+  const renderDate = setupCalendar(dates, locale, labels, chooseDay);
+  const list = document.querySelector(".bids");
+  const link = document.querySelector("#best-offer");
+  const edit = document.querySelector("#edit-usd");
+  const usd = document.querySelector("#hero-usd");
+  const field = document.querySelector(".usd-field");
+  const steps = field.querySelectorAll(".usd-steps button");
+  const listInput = document.querySelector("#amount");
+  let order = "byBuy";
+  let units = 1;
+
+  function renderOffers() {
+    const sorted = quotes.toSorted(sortOptions[order]);
+    list.innerHTML = sorted.map(row => `<article tabindex="-1" data-leader="${row.buy === best.buy}">
+      <div class="avatar"><span>${initials(row)}</span><img src="${assetPath}logos/${encodeURIComponent(row.id)}.png" alt=""></div>
+      <div><h3>${name(row)}</h3><button class="bid-map" data-map="${esc(row.id)}">${icon("pin")}${labels.branchesCount} · ${row.branches.length}</button></div>
+      <div class="quote">BUY <b>${buy(row)}</b></div><div class="quote">SELL <b>${format(row.sell)}</b></div>
+      <div class="sum${row.buy === best.buy ? " result" : ""}">${payout(row)} MYR</div>${chartButton(row)}${route(row)}
+    </article>`).join("");
+    listInput.dispatchEvent(new Event("input"));
+  }
+  list.addEventListener("error", event => {
+    if (event.target.matches(".avatar img")) event.target.remove();
+  }, true);
+  setupSort(labels, sortOptions, key => { order = key; renderOffers(); });
+  link.onclick = () => {
+    const winners = list.querySelectorAll('[data-leader="true"]');
+    winners[0].focus({ preventScroll: true });
+    winners[0].scrollIntoView({
+      block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+    winners.forEach(item => item.classList.add("highlighted"));
+  };
+
+  function renderValue(value) {
+    const result = value === 1 ? format(best.buy) : money.format(payoutSen(best, value) / 100);
+    link.textContent = (best.buy_estimated ? "≈" : "") + result;
+    link.ariaLabel = `${link.textContent} · ${labels.goToOffer}`;
+    link.dataset.length = result.length > 12 ? "large" : result.length > 8 ? "medium" : "short";
+  }
+  edit.onclick = () => {
+    edit.hidden = true;
+    field.hidden = false;
+    showUnits(units);
+    usd.focus();
+    usd.select();
+  };
+  function validUnits() {
+    const raw = usd.value.trim().replace(",", ".");
+    return /^\d+(\.\d{0,2})?$/.test(raw) && Number(raw) > 0 ? Number(raw) : null;
+  }
+  function showUnits(value) {
+    usd.value = value.toLocaleString(locale, { useGrouping: false });
+    usd.dispatchEvent(new Event("input"));
+  }
+  function nextUnits(step) {
+    const current = validUnits() ?? units;
+    const next = (Math.round(current * 100) + step * 100) / 100;
+    return next > 0 && String(next).length <= usd.maxLength ? next : null;
+  }
+  function stepUnits(step) {
+    const next = nextUnits(step);
+    if (next !== null) showUnits(next);
+  }
+  for (const button of steps) {
+    button.onmousedown = event => event.preventDefault();
+    button.onclick = () => stepUnits(Number(button.value));
+  }
+  usd.oninput = () => {
+    const value = validUnits();
+    usd.ariaInvalid = String(!value);
+    for (const button of steps) button.ariaDisabled = String(nextUnits(Number(button.value)) === null);
+    if (value) renderValue(value);
+    else link.textContent = "—";
+  };
+  function finishEdit(commit) {
+    if (field.hidden) return;
+    const value = validUnits();
+    if (commit && value && value !== units) {
+      units = value;
+      listInput.value = usd.value.trim();
+      listInput.dispatchEvent(new Event("input"));
+    }
+    field.hidden = true;
+    usd.ariaInvalid = "false";
+    edit.hidden = false;
+    edit.textContent = units.toLocaleString(locale) + " USD";
+    renderValue(units);
+  }
+  // Wait for the click before collapsing the editor, so it can't move a
+  // tapped control between mousedown and mouseup on narrow screens.
+  let clickingOutside = false;
+  document.addEventListener("mousedown", event => {
+    clickingOutside = !field.hidden && !field.contains(event.target);
+  }, true);
+  document.addEventListener("mouseup", () => {
+    if (!clickingOutside) return;
+    clickingOutside = false;
+    setTimeout(() => {
+      if (!field.contains(document.activeElement)) finishEdit(true);
+    }, 0);
+  }, true);
+  field.addEventListener("focusout", event => {
+    if (!clickingOutside && !field.contains(event.relatedTarget)) finishEdit(true);
+  });
+  field.onkeydown = event => {
+    if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+      event.preventDefault();
+      stepUnits(event.key === "ArrowUp" ? 1 : -1);
+    }
+    if (event.key === "Enter" && event.target !== usd) return;
+    if (event.key === "Enter" || event.key === "Escape") {
+      event.preventDefault();
+      finishEdit(event.key === "Enter");
+      edit.focus({ preventScroll: true });
+    }
+  };
+
+  function renderDay() {
+    const time = parseDay(snapshot.date);
+    renderDate(time);
+    renderValue(units);
+    document.querySelector("#wallet-market").innerHTML = market();
+    renderOffers();
+    if (dailyBest.size) renderGraph(dailyBest, time);
+  }
+
+  function chooseDay(time) {
+    setSnapshot(dates.get(time));
+    renderDay();
+    refreshMap();
+    const url = new URL(location.href);
+    if (snapshot === latest) url.searchParams.delete("date");
+    else url.searchParams.set("date", snapshot.date);
+    history.replaceState(null, "", url);
+  }
+
+  renderDay();
+  loadHistory().then(days => {
+    // Calendar: seven days back. Chart: up to 30 days ending on that selection.
+    for (const [time, day] of days) {
+      if (time >= anchor || time < anchor - 36 * dayMs) continue;
+      const rates = Object.values(day.quotes ?? {}).map(q => q?.buy).filter(isRate);
+      if (!rates.length) continue;
+      dailyBest.set(time, Math.max(...rates));
+      if (time < anchor - 7 * dayMs) continue;
+      const exchangers = latest.exchangers.map(row => {
+        const quote = day.quotes?.[row.id];
+        return { ...row, status: isRate(quote?.buy) ? "ok" : "missing",
+          buy: quote?.buy, sell: quote?.sell, buy_estimated: quote?.buy_estimated };
+      });
+      if (exchangers.some(hasQuote)) dates.set(time, { date: day.date, market: { mid: day.market_mid }, exchangers });
+    }
+    dailyBest.set(anchor, best.buy);
+    const requestedDay = parseDay(params.get("date"));
+    if (dates.has(requestedDay)) chooseDay(requestedDay);
+    else {
+      renderDate(anchor);
+      renderGraph(dailyBest, anchor);
+    }
+  }).catch(() => {
+    document.querySelector(".best-plot").textContent = labels.historyError;
+    document.querySelectorAll(".chart-window button").forEach(button => button.disabled = true);
+  });
 }
 
 function settlement() {
@@ -266,9 +520,21 @@ function explorer() {
 }
 
 async function read(file) {
-  const response = await fetch(`../data/${file}.json`, { cache: "no-cache" });
+  const response = await fetch(new URL(`../data/${file}.json`, import.meta.url), { cache: "no-cache" });
   if (!response.ok) throw new Error(response.status);
   return response.json();
+}
+
+let historyRequest;
+function loadHistory() {
+  historyRequest ??= read("history").then(data =>
+    new Map(data.days.map(day => [parseDay(day.date), day])
+      .filter(([time]) => Number.isFinite(time)).sort((a,b) => a[0]-b[0]))
+  ).catch(error => {
+    historyRequest = null;
+    throw error;
+  });
+  return historyRequest;
 }
 
 function setupCharts() {
@@ -303,11 +569,7 @@ function setupCharts() {
     dialog.showModal();
     chart.clear(labels.historyLoading);
     try {
-      if (!days) {
-        const data = await read("history");
-        days = new Map(data.days.map(day => [parseDay(day.date), day])
-          .filter(([time]) => Number.isFinite(time)).sort((a,b) => a[0]-b[0]));
-      }
+      days ??= await loadHistory();
       if (dialog.open) draw();
     } catch {
       chart.clear(labels.historyError);
@@ -316,12 +578,15 @@ function setupCharts() {
 }
 
 function setupMap() {
-  const map = new BranchMap({
+  const MapView = theme === "wallet" ? WalletMap : BranchMap;
+  const map = new MapView({
     t, format, dateLabel, isFresh: () => fresh, getSnapshotDate: () => parseDay(snapshot.date),
   });
-  const ranks = new Map(quotes.map((row,i) => [row.id, i+1]));
+  const ranks = new Map();
   const mapSection = document.querySelector("#map");
   function filterMap(data) {
+    ranks.clear();
+    quotes.forEach((row, i) => ranks.set(row.id, i + 1));
     map.setData(data, ranks, fresh);
     document.querySelector("#map-legend").textContent = labels.branchesCount + " · " +
       data.reduce((sum,row) => sum + row.branches.length, 0);
@@ -355,6 +620,10 @@ function setupMap() {
     }
   });
   document.querySelector("#reset-map").onclick = () => select();
+  if (theme === "wallet") return () => {
+    results = rows;
+    filterMap(rows);
+  };
   if (theme !== "explorer") return;
   const search = document.querySelector(".search input");
   const filters = document.querySelector(".filters");
@@ -413,6 +682,16 @@ function setupCalculator() {
   };
 }
 
+function setSnapshot(data) {
+  snapshot = data;
+  rows = snapshot.exchangers.toSorted((a,b) =>
+    (hasQuote(b) ? b.buy : 0) - (hasQuote(a) ? a.buy : 0));
+  quotes = rows.filter(hasQuote);
+  best = quotes[0];
+  fresh = snapshot.date === todayInMalaysia();
+  date = dateLabel(parseDay(snapshot.date), true);
+}
+
 async function start() {
   if (!version) {
     root.innerHTML = gallery();
@@ -420,13 +699,7 @@ async function start() {
   }
   root.textContent = labels.loading;
   try {
-    snapshot = await read("latest");
-    rows = snapshot.exchangers.toSorted((a,b) =>
-      (hasQuote(b) ? b.buy : 0) - (hasQuote(a) ? a.buy : 0));
-    quotes = rows.filter(hasQuote);
-    best = quotes[0];
-    fresh = snapshot.date === todayInMalaysia();
-    date = dateLabel(parseDay(snapshot.date), true);
+    setSnapshot(await read("latest"));
   } catch {
     root.innerHTML = `<main>${labels.latestError} ${galleryLink}</main>`;
     return;
@@ -436,18 +709,20 @@ async function start() {
     return;
   }
   const pages = { overview, terminal, wallet, settlement, explorer };
-  root.innerHTML = pages[theme]() + `<footer class="frame">
+  root.innerHTML = pages[theme]() + (theme === "wallet" ? "" : `<footer class="frame">
     <div><b>BUY</b> ${labels.buyDescription} <b>SELL</b> ${labels.sellDescription}</div>
     <p>${labels.disclaimer}</p>
     <div class="links"><a href="./?lang=${language}">${icon("grid")} ${labels.gallery}</a>
     <button data-history="">${icon("trend")} ${labels.history}</button>${telegram}</div>
-  </footer>`;
+  </footer>`);
   root.querySelectorAll("button.show").forEach(button => {
     button.ariaLabel = t("showBranches", { name: rows.find(row => row.id === button.dataset.map).name });
   });
   setupCalculator();
-  setupMap();
+  const refreshMap = setupMap();
+  if (theme === "wallet") setupWallet(refreshMap);
   setupCharts();
+  if (location.hash === "#map") document.querySelector("#map").scrollIntoView({ block: "center" });
 }
 
 root.addEventListener("click", event => {

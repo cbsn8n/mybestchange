@@ -52,21 +52,21 @@ export class BranchMap {
         loadAsset(`${leafletCDN}leaflet.css`, "sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H", "link"),
         loadAsset(`${leafletCDN}leaflet.js`, "sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"),
       ]);
-      await loadAsset(
-        "https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js",
-        "sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr",
-      );
-
       const L = window.L;
       this.map = L.map(this.element, {
         scrollWheelZoom: false, zoomControl: false, attributionControl: true, maxZoom: 20,
       }).setView([3.139, 101.687], 12);
       this.map.attributionControl.setPrefix(false);
-      const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>',
-        maxNativeZoom: 19,
-        maxZoom: 20,
-      });
+      this.markers = (await this.createMarkers()).addTo(this.map);
+      this.map.on("popupopen", ({ popup }) => this.localizePopup(popup));
+      this.map.on("zoomend", () => this.updateZoom());
+      this.zoomIn.addEventListener("click", () => this.map.zoomIn());
+      this.zoomOut.addEventListener("click", () => this.map.zoomOut());
+      this.controls.hidden = false;
+      this.updateZoom();
+      this.renderMarkers();
+
+      const tiles = await this.createTiles();
       tiles.on("tileerror", () => {
         if (!this.tilesLoaded) {
           this.tileError = true;
@@ -81,26 +81,33 @@ export class BranchMap {
         }
       });
       tiles.addTo(this.map);
-      this.markers = L.markerClusterGroup({
-        animate: false,
-        showCoverageOnHover: false,
-        spiderfyOnMaxZoom: true,
-        maxClusterRadius: 33,
-        iconCreateFunction: (cluster) => this.clusterIcon(cluster),
-      }).addTo(this.map);
-
-      this.map.on("popupopen", ({ popup }) => this.localizePopup(popup));
-      this.map.on("zoomend", () => this.updateZoom());
-      this.zoomIn.addEventListener("click", () => this.map.zoomIn());
-      this.zoomOut.addEventListener("click", () => this.map.zoomOut());
-      this.controls.hidden = false;
-      this.updateZoom();
-      this.renderMarkers();
     } catch (error) {
       this.failed = true;
       this.updateText();
       console.warn("Branch map:", error);
     }
+  }
+
+  createTiles() {
+    return window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>',
+      maxNativeZoom: 19,
+      maxZoom: 20,
+    });
+  }
+
+  async createMarkers() {
+    await loadAsset(
+      "https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js",
+      "sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr",
+    );
+    return window.L.markerClusterGroup({
+      animate: false,
+      showCoverageOnHover: false,
+      spiderfyOnMaxZoom: true,
+      maxClusterRadius: 33,
+      iconCreateFunction: (cluster) => this.clusterIcon(cluster),
+    });
   }
 
   get visibleBranches() {
@@ -196,7 +203,7 @@ export class BranchMap {
     else if (this.tileError) key = "tileError";
     this.message.hidden = !key;
     this.message.textContent = key ? t(key, { name: this.selected?.name }) : "";
-    this.markers?.refreshClusters();
+    this.markers?.refreshClusters?.();
     if (this.openPopup?.isOpen()) {
       this.openPopup.update();
       this.localizePopup(this.openPopup);

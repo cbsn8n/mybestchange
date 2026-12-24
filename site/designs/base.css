@@ -1,4 +1,4 @@
-@import "themes.css";
+@import "themes.css?v=6";
 
 * { box-sizing: border-box }
 body {

@@ -3,182 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#112d26">
-  <title>USD to MYR in Kuala Lumpur · OMYGUIDE</title>
+  <meta name="theme-color" content="#f7f7fc">
+  <title>USD to MYR in Kuala Lumpur · mybestchange</title>
   <meta name="description" content="Compare USD to MYR cash rates in Kuala Lumpur. Find the best rate for selling US dollars, see branches on the map and explore rate history.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="OMYGUIDE">
-  <meta property="og:title" content="USD to MYR in Kuala Lumpur · OMYGUIDE">
+  <meta property="og:site_name" content="mybestchange">
+  <meta property="og:title" content="USD to MYR in Kuala Lumpur · mybestchange">
   <meta property="og:description" content="Compare USD to MYR cash rates in Kuala Lumpur. Find the best rate for selling US dollars, see branches on the map and explore rate history.">
   <meta property="og:locale" content="en_MY">
   <meta property="og:locale:alternate" content="ru_RU">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.js"></script>
+  <link rel="icon" href="designs/marks/1.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="designs/base.css?v=6">
+  <link rel="stylesheet" href="designs/wallet.css?v=6">
+  <script type="module" src="designs/designs.js?v=7"></script>
 </head>
-<body>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-exchange" viewBox="0 0 24 24"><path d="M4 8h15l-4-4m5 12H5l4 4"/></symbol>
-    <symbol id="i-route" viewBox="0 0 24 24"><path d="m21 3-6 18-4-8-8-4 18-6ZM11 13l5-5"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 4 2 5-6"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.1"/></symbol>
+<body data-home>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.8 3.2c.7.5.3 2 .1 3l-2.8 13c-.3 1.4-1 1.8-2.3 1l-6.2-4.5c-.8-.6-.7-1.1-.1-1.7l6.9-6.2c.3-.3.1-.6-.3-.3L7 13.8c-.6.4-1.3.4-2.1.1l-3.1-1.1c-1.1-.4-1.1-1 .4-1.6L19.9 3.4c.8-.3 1.5-.5 1.9-.2Z"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="collapse" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+    <symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+    <symbol id="sort" viewBox="0 0 24 24"><path d="M3 5h12M3 10h8M3 15h4M17 9v11m-4-4 4 4 4-4"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M2 8h19l-5-5m6 13H3l5 5"/></symbol>
+    <symbol id="trend" viewBox="0 0 24 24"><path d="M3 4v16h18M7 14l4-5 4 3 6-7"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="columns" viewBox="0 0 24 24" stroke="none"><path fill="currentColor" d="M1 9l6-3v15H1zm8-4 6-3v19H9z"/><path fill="#6facff" d="M17 2l6 3v16h-6z"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7Z"/></symbol>
   </svg>
-  <a class="skip" href="#ranking" data-i18n="skip"></a>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="./"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-exchange"/></svg></span> OMYGUIDE</a>
-      <nav class="main-nav" data-aria="navigation">
-        <a href="#ranking" data-i18n="navRates"></a>
-        <a href="#branches" data-i18n="navMap"></a>
-        <a href="#history" data-i18n="navHistory"></a>
-      </nav>
-      <div class="header-actions">
-        <a class="header-telegram" data-aria="telegram" href="https://t.me/omgexchange" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><span data-i18n="telegram"></span></a>
-        <div class="language" role="group" data-aria="language">
-          <button type="button" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
-          <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" aria-labelledby="page-title">
-      <div class="wrap hero-inner">
-        <div class="hero-heading">
-          <div>
-            <p class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="location"></span></p>
-            <h1 id="page-title">USD <span>→</span> MYR</h1>
-            <p class="hero-intro" data-i18n="intro"></p>
-          </div>
-          <div class="snapshot" aria-live="polite">
-            <div class="snapshot-item"><span data-i18n="market"></span><strong id="market-rate">—</strong></div>
-            <div class="snapshot-item"><span data-i18n="snapshot"></span><strong id="snapshot-date">—</strong></div>
-          </div>
-        </div>
-        <p id="freshness" class="notice hero-notice" role="status" hidden></p>
-        <div class="best-heading">
-          <h2 id="best-title" data-i18n="best"></h2>
-          <a href="#ranking"><span data-i18n="allRates"></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <ol id="leaders" class="leaders" aria-labelledby="best-title"></ol>
-        <p id="leader-message" class="hero-message" aria-live="polite" data-i18n="loading"></p>
-      </div>
-    </section>
-
-    <div class="wrap content">
-      <div class="rates-grid">
-        <section id="ranking" aria-labelledby="ranking-title">
-          <div class="section-heading">
-            <h2 id="ranking-title" data-i18n="ranking"></h2>
-            <p data-i18n="rankingDescription"></p>
-          </div>
-          <p id="ranking-message" class="notice" role="status" hidden></p>
-          <div class="panel table-panel">
-            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="ranking-title">
-              <table>
-                <caption class="sr-only" data-i18n="tableCaption"></caption>
-                <thead><tr>
-                  <th scope="col" data-i18n="exchanger"></th>
-                  <th scope="col" class="numeric buy"><abbr data-i18n="buy" data-title="buyDescription"></abbr></th>
-                  <th scope="col" class="numeric"><abbr data-i18n="sell" data-title="sellDescription"></abbr></th>
-                  <th scope="col" class="numeric" data-i18n="dayChange"></th>
-                  <th scope="col" class="spark-cell" data-i18n="sparkTitle"></th>
-                  <th scope="col"><span class="sr-only" data-i18n="navHistory"></span></th>
-                </tr></thead>
-                <tbody id="rate-rows"></tbody>
-              </table>
-            </div>
-            <p class="table-hint" data-i18n="tableHint"></p>
-          </div>
-        </section>
-        <section id="branches" aria-labelledby="branches-title">
-          <div class="section-heading">
-            <h2 id="branches-title" tabindex="-1" data-i18n="branches"></h2>
-            <p id="map-description" data-i18n="mapDescription"></p>
-          </div>
-          <div class="panel map-panel">
-            <div class="map-frame">
-              <div id="branch-map" role="region" aria-labelledby="branches-title" aria-describedby="map-description"></div>
-              <div class="map-controls" id="map-controls" hidden>
-                <button type="button" id="zoom-in" data-aria="zoomIn" data-title="zoomIn"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
-                <button type="button" id="zoom-out" data-aria="zoomOut" data-title="zoomOut"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
-              </div>
-              <p id="map-message" class="map-message" role="status" hidden></p>
-            </div>
-            <div class="map-footer">
-              <div id="map-legend" class="map-legend">
-                <span><i class="legend-dot rank-1"></i><span data-i18n="first"></span></span>
-                <span><i class="legend-dot rank-2"></i><span data-i18n="second"></span></span>
-                <span><i class="legend-dot rank-3"></i><span data-i18n="third"></span></span>
-                <span><i class="legend-dot rank-other"></i><span data-i18n="other"></span></span>
-                <span><i class="legend-dot rank-na"></i><span data-i18n="noRate"></span></span>
-              </div>
-              <div id="map-selection" class="map-selection" hidden>
-                <span id="selected-branches" aria-live="polite"></span>
-                <button id="reset-map" type="button" data-i18n="allBranches"></button>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <section id="history" class="history-section" aria-labelledby="history-title">
-        <div class="section-heading">
-          <h2 id="history-title" data-i18n="history"></h2>
-          <p data-i18n="historyDescription"></p>
-        </div>
-        <div class="panel chart-panel">
-          <div class="chart-toolbar">
-            <h3 data-i18n="buyHistory"></h3>
-            <div class="periods" data-periods role="group" data-aria="period"></div>
-          </div>
-          <div class="chart-area">
-            <canvas id="history-chart" role="img" data-aria="historyChartLabel"></canvas>
-            <p id="history-message" class="chart-message" role="status" data-i18n="loading"></p>
-          </div>
-          <div id="history-legend" class="chart-legend" role="group" data-aria="chartSeries"></div>
-        </div>
-      </section>
-
-      <section class="guide" aria-labelledby="guide-title">
-        <div>
-          <h2 id="guide-title" data-i18n="guide"></h2>
-          <dl>
-            <div><dt data-i18n="buy"></dt><dd data-i18n="buyDescription"></dd></div>
-            <div><dt data-i18n="sell"></dt><dd data-i18n="sellDescription"></dd></div>
-          </dl>
-          <p data-i18n="disclaimer"></p>
-        </div>
-        <a class="telegram-link" href="https://t.me/omgexchange" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><span data-i18n="dailyTelegram"></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </section>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-inner"><a class="brand" href="./"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-exchange"/></svg></span> OMYGUIDE</a><span data-i18n="location"></span></div>
-  </footer>
-
-  <dialog id="quote-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-inner">
-      <form method="dialog"><button class="close" type="submit" data-aria="close" data-title="close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
-      <h2 id="dialog-title"></h2>
-      <div class="chart-toolbar">
-        <h3 data-i18n="branchHistory"></h3>
-        <div class="periods" data-periods role="group" data-aria="period"></div>
-      </div>
-      <div class="chart-area">
-        <canvas id="quote-chart" role="img" data-aria="quoteChartLabel"></canvas>
-        <p id="quote-message" class="chart-message" role="status" hidden></p>
-      </div>
-      <div id="quote-legend" class="chart-legend" role="group" data-aria="chartSeries"></div>
-    </div>
+  <div id="root"></div>
+  <dialog id="history">
+    <form method="dialog"><button class="close">×</button></form>
+    <h2></h2>
+    <div class="periods"></div>
+    <div class="plot"><canvas role="img"></canvas><p></p></div>
+    <div class="legend"></div>
   </dialog>
 </body>
 </html>
