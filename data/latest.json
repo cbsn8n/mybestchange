@@ -1,90 +1,15 @@
 {
  "pair": "USD/MYR",
  "rate_meaning": "buy = exchanger buys USD cash from customer (customer gets MYR); sell = exchanger sells USD",
- "date": "2026-12-25",
- "generated_at": "2026-12-25T11:06:29+08:00",
+ "date": "2026-12-26",
+ "generated_at": "2026-12-26T11:06:41+08:00",
  "market": {
   "mid": 4.159,
   "source": "frankfurter.dev (ECB)",
   "date": "2026-12-24"
  },
- "spread_median": 0.01319,
+ "spread_median": 0.01201,
  "exchangers": [
-  {
-   "id": "jagsmoney",
-   "name": "JagsMoney",
-   "website": "https://jags.ai/",
-   "maps_url": "https://www.google.com/maps/search/Jags+Money/@3.1390,101.6869,12z",
-   "branches": [
-    {
-     "name": "Mid Valley Megamall",
-     "address": "LG 089-C, Mid Valley Megamall, Lingkaran Syed Putra, 59200 Kuala Lumpur",
-     "lat": 3.117376,
-     "lng": 101.677846
-    },
-    {
-     "name": "Elite Pavilion",
-     "address": "TL1.105.0 & TL1.106.0, Elite Pavilion, 168 Jalan Bukit Bintang, 55100 Kuala Lumpur",
-     "lat": 3.1488656,
-     "lng": 101.7129437
-    },
-    {
-     "name": "The Gardens Mall",
-     "address": "LG 237A, The Gardens Mall, Lingkaran Syed Putra, 59200 Kuala Lumpur",
-     "lat": 3.1186444,
-     "lng": 101.6758324
-    },
-    {
-     "name": "Pavilion Damansara Heights",
-     "address": "1.27.01, Pavilion Damansara Heights, 3 Jalan Damanlela, 50490 Kuala Lumpur",
-     "lat": 3.1460036,
-     "lng": 101.6633326
-    },
-    {
-     "name": "Taman Permata",
-     "address": "M1.1B, Giant Superstore Ulu Kelang, Jalan Changkat Permata, 53300 Kuala Lumpur",
-     "lat": 3.2072682,
-     "lng": 101.7518771
-    },
-    {
-     "name": "Terminal Bersepadu Selatan",
-     "address": "L3-5A and L4-17, Terminal Bersepadu Selatan, Jalan Terminal Selatan, 57100 Kuala Lumpur",
-     "lat": 3.0780334,
-     "lng": 101.7110959
-    },
-    {
-     "name": "Kompleks PKNS Bangi",
-     "address": "PC5, Kompleks PKNS, 43650 Bandar Baru Bangi, Selangor",
-     "lat": 2.9618246,
-     "lng": 101.7566974
-    },
-    {
-     "name": "KIPMall Bangi",
-     "address": "G-P-01F, KIPMall Bangi, Jalan Medan Bangi, 43650 Bandar Baru Bangi, Selangor",
-     "lat": 2.9534966,
-     "lng": 101.7570536
-    },
-    {
-     "name": "Caltex Klang",
-     "address": "Caltex, Lot PT 41354, Jalan Batu Unjur 1, 41200 Klang, Selangor",
-     "lat": 3.0154178,
-     "lng": 101.432599
-    },
-    {
-     "name": "IOI City Mall 2",
-     "address": "LG 252A, IOI City Mall 2, Lebuh IRC, 62502 Putrajaya",
-     "lat": 2.9698448,
-     "lng": 101.7142236
-    }
-   ],
-   "buy": 4.128,
-   "sell": 4.148,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
-   "error": null,
-   "status": "ok"
-  },
   {
    "id": "mymoneymaster",
    "name": "MyMoneyMaster",
@@ -121,45 +46,6 @@
    ],
    "buy": 4.12,
    "sell": 4.165,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
-   "error": null,
-   "status": "ok"
-  },
-  {
-   "id": "eglobex",
-   "name": "EGlobex",
-   "website": "https://www.e-globex.com.my/",
-   "maps_url": "https://maps.app.goo.gl/ciwUYTisqrYSU9uS6",
-   "branches": [
-    {
-     "name": "Kepong",
-     "address": "7 Jalan Rimbunan Raya 1, Laman Rimbunan, 52100 Kuala Lumpur",
-     "lat": 3.2102217,
-     "lng": 101.6518651
-    },
-    {
-     "name": "Berjaya Times Square",
-     "address": "05-31 & 05-33, Berjaya Times Square, 1 Jalan Imbi, 55100 Kuala Lumpur",
-     "lat": 3.142394,
-     "lng": 101.7077664
-    },
-    {
-     "name": "Rawang",
-     "address": "35-G Jalan 1/4, Rawang Integrated Industrial Park, 48000 Rawang, Selangor",
-     "lat": 3.309096,
-     "lng": 101.561951
-    },
-    {
-     "name": "Bandar Puteri (DC Money)",
-     "address": "53-1 Jalan Puteri 2/1, Bandar Puteri, 47100 Puchong, Selangor",
-     "lat": 3.0242114,
-     "lng": 101.6154134
-    }
-   ],
-   "buy": 4.12,
-   "sell": 4.16,
    "buy_estimated": false,
    "sell_estimated": false,
    "updated": null,
@@ -243,7 +129,154 @@
    "sell": 4.16,
    "buy_estimated": false,
    "sell_estimated": false,
-   "updated": "2026-12-25",
+   "updated": "2026-12-26",
+   "error": null,
+   "status": "ok"
+  },
+  {
+   "id": "eglobex",
+   "name": "EGlobex",
+   "website": "https://www.e-globex.com.my/",
+   "maps_url": "https://maps.app.goo.gl/ciwUYTisqrYSU9uS6",
+   "branches": [
+    {
+     "name": "Kepong",
+     "address": "7 Jalan Rimbunan Raya 1, Laman Rimbunan, 52100 Kuala Lumpur",
+     "lat": 3.2102217,
+     "lng": 101.6518651
+    },
+    {
+     "name": "Berjaya Times Square",
+     "address": "05-31 & 05-33, Berjaya Times Square, 1 Jalan Imbi, 55100 Kuala Lumpur",
+     "lat": 3.142394,
+     "lng": 101.7077664
+    },
+    {
+     "name": "Rawang",
+     "address": "35-G Jalan 1/4, Rawang Integrated Industrial Park, 48000 Rawang, Selangor",
+     "lat": 3.309096,
+     "lng": 101.561951
+    },
+    {
+     "name": "Bandar Puteri (DC Money)",
+     "address": "53-1 Jalan Puteri 2/1, Bandar Puteri, 47100 Puchong, Selangor",
+     "lat": 3.0242114,
+     "lng": 101.6154134
+    }
+   ],
+   "buy": 4.115,
+   "sell": 4.16,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": null,
+   "error": null,
+   "status": "ok"
+  },
+  {
+   "id": "jalinanduta",
+   "name": "Jalinanduta",
+   "website": "https://www.jalinanduta.com/",
+   "maps_url": "https://maps.app.goo.gl/bJGJRTQhmhQXyhEv7",
+   "branches": [
+    {
+     "name": "Bukit Bintang",
+     "address": "Shop 2, 59 Jalan Sultan Ismail, 50250 Kuala Lumpur",
+     "lat": 3.1471588,
+     "lng": 101.7087
+    },
+    {
+     "name": "KL Sentral",
+     "address": "Unit 14, Level 1 Departure Hall, KL City Air Terminal, 50470 Kuala Lumpur",
+     "lat": 3.13441,
+     "lng": 101.6840413
+    },
+    {
+     "name": "NU Sentral",
+     "address": "LG47A, NU Sentral, 201 Jalan Tun Sambanthan, 50470 Kuala Lumpur",
+     "lat": 3.1334,
+     "lng": 101.6869
+    }
+   ],
+   "buy": 4.11,
+   "sell": 4.165,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": null,
+   "error": null,
+   "status": "ok"
+  },
+  {
+   "id": "jagsmoney",
+   "name": "JagsMoney",
+   "website": "https://jags.ai/",
+   "maps_url": "https://www.google.com/maps/search/Jags+Money/@3.1390,101.6869,12z",
+   "branches": [
+    {
+     "name": "Mid Valley Megamall",
+     "address": "LG 089-C, Mid Valley Megamall, Lingkaran Syed Putra, 59200 Kuala Lumpur",
+     "lat": 3.117376,
+     "lng": 101.677846
+    },
+    {
+     "name": "Elite Pavilion",
+     "address": "TL1.105.0 & TL1.106.0, Elite Pavilion, 168 Jalan Bukit Bintang, 55100 Kuala Lumpur",
+     "lat": 3.1488656,
+     "lng": 101.7129437
+    },
+    {
+     "name": "The Gardens Mall",
+     "address": "LG 237A, The Gardens Mall, Lingkaran Syed Putra, 59200 Kuala Lumpur",
+     "lat": 3.1186444,
+     "lng": 101.6758324
+    },
+    {
+     "name": "Pavilion Damansara Heights",
+     "address": "1.27.01, Pavilion Damansara Heights, 3 Jalan Damanlela, 50490 Kuala Lumpur",
+     "lat": 3.1460036,
+     "lng": 101.6633326
+    },
+    {
+     "name": "Taman Permata",
+     "address": "M1.1B, Giant Superstore Ulu Kelang, Jalan Changkat Permata, 53300 Kuala Lumpur",
+     "lat": 3.2072682,
+     "lng": 101.7518771
+    },
+    {
+     "name": "Terminal Bersepadu Selatan",
+     "address": "L3-5A and L4-17, Terminal Bersepadu Selatan, Jalan Terminal Selatan, 57100 Kuala Lumpur",
+     "lat": 3.0780334,
+     "lng": 101.7110959
+    },
+    {
+     "name": "Kompleks PKNS Bangi",
+     "address": "PC5, Kompleks PKNS, 43650 Bandar Baru Bangi, Selangor",
+     "lat": 2.9618246,
+     "lng": 101.7566974
+    },
+    {
+     "name": "KIPMall Bangi",
+     "address": "G-P-01F, KIPMall Bangi, Jalan Medan Bangi, 43650 Bandar Baru Bangi, Selangor",
+     "lat": 2.9534966,
+     "lng": 101.7570536
+    },
+    {
+     "name": "Caltex Klang",
+     "address": "Caltex, Lot PT 41354, Jalan Batu Unjur 1, 41200 Klang, Selangor",
+     "lat": 3.0154178,
+     "lng": 101.432599
+    },
+    {
+     "name": "IOI City Mall 2",
+     "address": "LG 252A, IOI City Mall 2, Lebuh IRC, 62502 Putrajaya",
+     "lat": 2.9698448,
+     "lng": 101.7142236
+    }
+   ],
+   "buy": 4.11,
+   "sell": 4.14,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": null,
    "error": null,
    "status": "ok"
   },
@@ -338,89 +371,11 @@
      "lng": 101.75073
     }
    ],
-   "buy": 4.11,
-   "sell": 4.175,
+   "buy": 4.09,
+   "sell": 4.165,
    "buy_estimated": false,
    "sell_estimated": false,
-   "updated": "2026-12-24",
-   "error": null,
-   "status": "ok"
-  },
-  {
-   "id": "jalinanduta",
-   "name": "Jalinanduta",
-   "website": "https://www.jalinanduta.com/",
-   "maps_url": "https://maps.app.goo.gl/bJGJRTQhmhQXyhEv7",
-   "branches": [
-    {
-     "name": "Bukit Bintang",
-     "address": "Shop 2, 59 Jalan Sultan Ismail, 50250 Kuala Lumpur",
-     "lat": 3.1471588,
-     "lng": 101.7087
-    },
-    {
-     "name": "KL Sentral",
-     "address": "Unit 14, Level 1 Departure Hall, KL City Air Terminal, 50470 Kuala Lumpur",
-     "lat": 3.13441,
-     "lng": 101.6840413
-    },
-    {
-     "name": "NU Sentral",
-     "address": "LG47A, NU Sentral, 201 Jalan Tun Sambanthan, 50470 Kuala Lumpur",
-     "lat": 3.1334,
-     "lng": 101.6869
-    }
-   ],
-   "buy": 4.1,
-   "sell": 4.17,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
-   "error": null,
-   "status": "ok"
-  },
-  {
-   "id": "wawasanilham",
-   "name": "Wawasanilham",
-   "website": "https://www.wawasanilham.com/",
-   "maps_url": "https://maps.app.goo.gl/CS325xkyVGFTb1y96",
-   "branches": [
-    {
-     "name": "NSK Trade City Kuchai Lama",
-     "address": "U08, Basement 2, NSK Trade City, 2 Jalan 1/27, 58200 Kuala Lumpur",
-     "lat": 3.0854347,
-     "lng": 101.6914979
-    },
-    {
-     "name": "Chow Kit",
-     "address": "505 Jalan Tuanku Abdul Rahman, 50100 Kuala Lumpur",
-     "lat": 3.1665136,
-     "lng": 101.698669
-    },
-    {
-     "name": "Giant Seri Kembangan",
-     "address": "F28, Giant Hypermarket, Jalan Putra Permai, 43300 Seri Kembangan, Selangor",
-     "lat": 2.9864324,
-     "lng": 101.6638886
-    },
-    {
-     "name": "Bandar Puteri",
-     "address": "GFK-05, My Hero Market, 7 Jalan Puteri 1/1, 47100 Puchong, Selangor",
-     "lat": 3.0259964,
-     "lng": 101.6181254
-    },
-    {
-     "name": "Melawati Mall",
-     "address": "LG-34, Melawati Mall, 355 Jalan Bandar Melawati, 53100 Kuala Lumpur",
-     "lat": 3.2099873,
-     "lng": 101.7484443
-    }
-   ],
-   "buy": 4.08,
-   "sell": 4.2,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
+   "updated": "2026-12-25",
    "error": null,
    "status": "ok"
   },
@@ -489,10 +444,55 @@
     }
    ],
    "buy": 4.07,
-   "sell": 4.2,
+   "sell": 4.17,
    "buy_estimated": false,
    "sell_estimated": false,
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
+   "error": null,
+   "status": "ok"
+  },
+  {
+   "id": "wawasanilham",
+   "name": "Wawasanilham",
+   "website": "https://www.wawasanilham.com/",
+   "maps_url": "https://maps.app.goo.gl/CS325xkyVGFTb1y96",
+   "branches": [
+    {
+     "name": "NSK Trade City Kuchai Lama",
+     "address": "U08, Basement 2, NSK Trade City, 2 Jalan 1/27, 58200 Kuala Lumpur",
+     "lat": 3.0854347,
+     "lng": 101.6914979
+    },
+    {
+     "name": "Chow Kit",
+     "address": "505 Jalan Tuanku Abdul Rahman, 50100 Kuala Lumpur",
+     "lat": 3.1665136,
+     "lng": 101.698669
+    },
+    {
+     "name": "Giant Seri Kembangan",
+     "address": "F28, Giant Hypermarket, Jalan Putra Permai, 43300 Seri Kembangan, Selangor",
+     "lat": 2.9864324,
+     "lng": 101.6638886
+    },
+    {
+     "name": "Bandar Puteri",
+     "address": "GFK-05, My Hero Market, 7 Jalan Puteri 1/1, 47100 Puchong, Selangor",
+     "lat": 3.0259964,
+     "lng": 101.6181254
+    },
+    {
+     "name": "Melawati Mall",
+     "address": "LG-34, Melawati Mall, 355 Jalan Bandar Melawati, 53100 Kuala Lumpur",
+     "lat": 3.2099873,
+     "lng": 101.7484443
+    }
+   ],
+   "buy": 4.07,
+   "sell": 4.19,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": null,
    "error": null,
    "status": "ok"
   },
