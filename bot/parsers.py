@@ -182,7 +182,8 @@ def malikmaju(text: str) -> RawQuote:
     m = re.search(r"\bUSD\s*/\s*1\s*BUY\s*([\d.]+)\s*SELL\s*([\d.]+)", text)
     if not m:
         raise ParseError("'USD / 1 BUY .. SELL ..' не найдено")
-    d = re.search(r"US Dollar\s+Published\s+([^\n]{0,40}?\d{4})", text)
+    # между «US Dollar» и «Published» в HTML бывает скрытая подпись «MYR per 1 USD»
+    d = re.search(r"US Dollar\b.{0,40}?Published\s+([^\n]{0,40}?\d{4})", text, re.S)
     return _quote(m[1], m[2], d[1] if d else None)
 
 

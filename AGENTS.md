@@ -31,7 +31,14 @@
 - `.github/workflows/daily.yml` — тесты → `python -m bot` → коммит `data/`
   → вызов `pages.yml`. `pages.yml` — сборка `site/` + `data/` в Pages.
 - `site/` — сейчас заглушка; полноценный сайт по `docs/SITE_BRIEF.md`.
-- Секреты в GitHub: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. В репозиторий не коммитить
+- `bot/unlock.py` — резерв: сайт не пустил (FetchError: страница проверки, 4xx, таймаут) →
+  сервисы парсинга по очереди `UNLOCK_ORDER` (по умолчанию brightdata,firecrawl,scrapingant,zenrows),
+  только с заданными ключами; ответ принимается, если нет страницы проверки и есть `wait_for`.
+  Через какой сервис взят курс — поле `via` в снимке и колонка «Через» в Summary. Источники с POST
+  или `warmup` (Wawasan) через резерв не идут.
+- Секреты в GitHub: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`; резерв — `BRIGHTDATA_API_KEY` +
+  `BRIGHTDATA_ZONE`, `FIRECRAWL_API_KEY`, `SCRAPINGANT_API_KEY`, `ZENROWS_API_KEY` (любые из них).
+  Локально — в `.env` (в `.gitignore`). В репозиторий не коммитить
   (`prompts.txt` с токеном в `.gitignore`).
 
 ## Команды
@@ -40,6 +47,7 @@
 .venv\Scripts\python -m pytest -q                        # парсеры на сохранённых страницах
 .venv\Scripts\python -m bot --no-telegram --no-save      # живой прогон, только печать
 .venv\Scripts\python -m bot --no-telegram --only jagsmoney,tajmuhabath
+.venv\Scripts\python -m bot --force --only tajmuhabath,shedah --via firecrawl   # проверить ключ сервиса
 ```
 Коды выхода: 0 ок; 1 нет котировок / Telegram отказал; 2 пост ушёл, но часть источников сломана
 (в Actions прогон красный → письмо владельцу, таблица причин в Summary).
@@ -55,9 +63,19 @@
 
 ## Грабли (проверено 14.12.2026)
 
-- Не обходить защиту от ботов. MerchanTrade и Suria Muhabat закрыты Cloudflare «Just a moment» на
-  всём сайте — по решению владельца не подключаем. Не использовать ключи/пароли, зашитые во фронтенд сайтов (MaxMoney api-key,
-  Taj Muhabath rateboard) — вместо этого рендерить страницу в браузере как посетитель.
+- Защита от ботов (решение владельца 30.12.2026): если сайт не пускает серверы GitHub, страница
+  берётся через сервисы парсинга (`bot/unlock.py`: Bright Data, Firecrawl, ScrapingAnt, ZenRows —
+  какие подключены ключами). С 29.12.2026 Taj Muhabath, Shedah, Jalinan Duta, Roz, AntaraDuit,
+  Malik Maju отдают серверам GitHub «One moment, please… request is being verified» (или 415),
+  из обычного интернета открываются. MerchanTrade и Suria Muhabat (Cloudflare) владелец ранее
+  решил не добавлять — через резерв не пробовали.
+- Не использовать ключи/пароли, зашитые во фронтенд сайтов (MaxMoney api-key, Taj Muhabath
+  rateboard) — вместо этого рендерить страницу в браузере как посетитель.
+- Признаки страницы проверки — `fetch.looks_blocked`: только `<title>` и «request is being verified».
+  Не добавлять `challenge-platform`/`cf-chl-`: Cloudflare вставляет их и в обычные страницы (MyMoneyMaster).
+- Страница от сервиса — HTML; для browser-источников парсер получает `unlock.html_to_text`, а в HTML
+  бывает скрытый текст, которого нет в innerText (Malik Maju: «MYR per 1 USD» перед «Published»).
+  Регэкспы browser-парсеров проверять на обоих вариантах (`tests/fixtures/<id>.rendered.html`).
 - MaxMoney публикует только SELL, и виджет сейчас не рендерится даже в обычном браузере — выключен,
   парсер (SELL → оценка BUY) готов.
 - Malik Maju: курсы на сайте от 12.11.2026 — автоматически отсеивается как stale.

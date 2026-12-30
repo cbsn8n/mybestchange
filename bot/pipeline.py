@@ -11,7 +11,7 @@ from typing import Any
 import requests
 import yaml
 
-from . import fetch
+from . import fetch, unlock
 from .parsers import PARSERS, RawQuote
 from .util import now_myt
 
@@ -49,22 +49,39 @@ def market_mid() -> dict | None:
     return None
 
 
-def _fetch(spec: dict, browser: fetch.Browser) -> str:
+def _fetch(spec: dict, browser: fetch.Browser, via: list[str] | None = None) -> tuple[str, str | None]:
+    """→ (тело, через какой сервис). Сайт не пустил (FetchError) → резервные сервисы (unlock).
+
+    via — сразу через эти сервисы, минуя прямой заход (для проверки: --via).
+    """
     kind = spec.get("type", "http")
-    if kind == "http":
-        return fetch.http(spec)
-    if kind == "browser":
-        return browser.text(spec)
-    raise ValueError(f"неизвестный fetch.type: {kind}")
+    if kind not in ("http", "browser"):
+        raise ValueError(f"неизвестный fetch.type: {kind}")
+    render = kind == "browser"
+    if via:
+        if not unlock.supports(spec):
+            raise fetch.FetchError("источник с POST/прогревом — через резервные сервисы не грузится")
+        return unlock.get(spec, render, via)
+    try:
+        return (browser.text(spec) if render else fetch.http(spec)), None
+    except fetch.FetchError as e:
+        if not unlock.supports(spec) or not unlock.available():
+            raise
+        log.info("  %s: %s — пробую резервные сервисы", spec["url"], e)
+        try:
+            return unlock.get(spec, render)
+        except fetch.FetchError as e2:
+            raise fetch.FetchError(f"{e}; {e2}", e2.body or e.body) from e2
 
 
 RETRY_DELAY = int(os.environ.get("RETRY_DELAY", "60"))  # пауза перед повтором упавших, сек
 
 
-def _collect_one(ex: dict, browser: fetch.Browser, today, settings: dict, attempt: int) -> dict:
+def _collect_one(ex: dict, browser: fetch.Browser, today, settings: dict, attempt: int,
+                 via: list[str] | None = None) -> dict:
     row = {k: ex.get(k) for k in ("id", "name", "website", "maps_url")}
     row.update(branches=ex.get("branches") or [], buy=None, sell=None,
-               buy_estimated=False, sell_estimated=False, updated=None, error=None)
+               buy_estimated=False, sell_estimated=False, updated=None, error=None, via=None)
     if not ex.get("enabled", True):
         row.update(status="disabled", error=ex.get("disabled_reason"))
         return row
@@ -74,7 +91,7 @@ def _collect_one(ex: dict, browser: fetch.Browser, today, settings: dict, attemp
         parse = PARSERS.get(ex.get("parser") or "")
         if parse is None:
             raise ValueError(f"нет парсера {ex.get('parser')!r}")
-        body = _fetch(ex["fetch"], browser)
+        body, row["via"] = _fetch(ex["fetch"], browser, via)
         q: RawQuote = parse(body)
         row.update(buy=q.buy, sell=q.sell, status="ok",
                    updated=q.updated.isoformat() if q.updated else None)
@@ -83,25 +100,25 @@ def _collect_one(ex: dict, browser: fetch.Browser, today, settings: dict, attemp
     except Exception as e:  # noqa: BLE001 — один сломанный сайт не должен ронять прогон
         row.update(status="error", error=f"{type(e).__name__}: {e}")
         _dump(f"{ex['id']}.try{attempt}", body if body is not None else getattr(e, "body", None))
-    log.info("%-14s %-8s buy=%s sell=%s %.1fs %s", ex["id"], row["status"], row["buy"],
-             row["sell"], time.monotonic() - t0, row["error"] or "")
+    log.info("%-14s %-8s buy=%s sell=%s %.1fs %s%s", ex["id"], row["status"], row["buy"],
+             row["sell"], time.monotonic() - t0, f"[{row['via']}] " if row["via"] else "", row["error"] or "")
     return row
 
 
-def collect(cfg: dict, only: set[str] | None = None) -> dict[str, Any]:
+def collect(cfg: dict, only: set[str] | None = None, via: list[str] | None = None) -> dict[str, Any]:
     settings = cfg.get("settings", {})
     today = now_myt().date()
     browser = fetch.Browser()
     sources = [ex for ex in cfg["exchangers"] if not only or ex["id"] in only]
     try:
-        rows = [_collect_one(ex, browser, today, settings, 1) for ex in sources]
+        rows = [_collect_one(ex, browser, today, settings, 1, via) for ex in sources]
         # Сайты иногда разово отдают ошибку или пустую страницу — упавшие пробуем ещё раз.
         failed = [i for i, r in enumerate(rows) if r["status"] == "error"]
         if failed:
             log.info("повтор через %d с для: %s", RETRY_DELAY, ", ".join(rows[i]["id"] for i in failed))
             time.sleep(RETRY_DELAY)
             for i in failed:
-                rows[i] = _collect_one(sources[i], browser, today, settings, 2)
+                rows[i] = _collect_one(sources[i], browser, today, settings, 2, via)
     finally:
         browser.close()
 

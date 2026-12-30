@@ -1,4 +1,7 @@
-"""Запуск: python -m bot [--no-telegram] [--no-save] [--only id1,id2] [--force]
+"""Запуск: python -m bot [--no-telegram] [--no-save] [--only id1,id2] [--force] [--via сервис]
+
+Ключи резервных сервисов (bot/unlock.py) берутся из окружения; локально — из файла .env
+(KEY=VALUE, в репозиторий не коммитится).
 
 Защита от кривого расписания: без --force бот работает только в окне POST_WINDOW по
 Малайзии (вне окна — ничего не собирает и не пишет, код 0) и публикует не больше
@@ -40,11 +43,22 @@ def _summary(snapshot: dict) -> str:
     m = snapshot.get("market")
     if m:
         out.append(f"Рыночный mid: **{m['mid']}** ({m['source']}, {m['date']})\n")
-    out += ["| Обменник | Статус | Buy | Sell | Обновлено | Ошибка |", "|---|---|---|---|---|---|"]
+    out += ["| Обменник | Статус | Buy | Sell | Обновлено | Через | Ошибка |", "|---|---|---|---|---|---|---|"]
     for r in snapshot["exchangers"]:
         buy = (f"≈{r['buy']}" if r["buy_estimated"] else r["buy"]) if r["buy"] is not None else ""
-        out.append(f"| {r['name']} | {r['status']} | {buy} | {r['sell'] or ''} | {r['updated'] or ''} | {r['error'] or ''} |")
+        out.append(f"| {r['name']} | {r['status']} | {buy} | {r['sell'] or ''} | {r['updated'] or ''} | {r.get('via') or ''} | {r['error'] or ''} |")
     return "\n".join(out) + "\n"
+
+
+def _load_dotenv(path: str = ".env") -> None:
+    """Локальный запуск: KEY=VALUE из .env, не перекрывая уже заданные переменные."""
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            key, sep, value = line.strip().partition("=")
+            if sep and key and not key.startswith("#"):
+                os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -54,7 +68,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--only", help="опросить только эти id через запятую")
     ap.add_argument("--force", action="store_true",
                     help="игнорировать окно публикации и отметку «сегодня уже постили»")
+    ap.add_argument("--via", help="грузить сразу через эти резервные сервисы (через запятую), "
+                                  "минуя прямой заход — проверка ключей; данные не пишутся")
     args = ap.parse_args(argv)
+    _load_dotenv()
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     for stream in (sys.stdout, sys.stderr):
@@ -66,14 +83,17 @@ def main(argv: list[str] | None = None) -> int:
               "ничего не делаю (запуск опоздал или пришёл не вовремя). Для ручного запуска — --force.")
         return 0
 
-    snapshot = collect(load_config(), set(args.only.split(",")) if args.only else None)
+    via = [v.strip() for v in args.via.split(",") if v.strip()] if args.via else None
+    if via:
+        args.no_telegram = True  # проверочный прогон — в канал не постим
+    snapshot = collect(load_config(), set(args.only.split(",")) if args.only else None, via)
     summary = _summary(snapshot)
     print(summary)
     if path := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(path, "a", encoding="utf-8") as f:
             f.write(summary)
 
-    if not args.no_save and not args.only:
+    if not args.no_save and not args.only and not via:
         storage.save(snapshot)
 
     post = telegram.format_post(snapshot)

@@ -10,12 +10,32 @@
    бесплатны только для публичных) и запушить код.
 2. Settings → Secrets and variables → Actions → New repository secret:
    - `TELEGRAM_BOT_TOKEN` — токен бота;
-   - `TELEGRAM_CHAT_ID` — id канала (вида `-100…`).
+   - `TELEGRAM_CHAT_ID` — id канала (вида `-100…`);
+   - по желанию — ключи резервных сервисов на случай, если сайт обменника не пускает серверы
+     GitHub (см. ниже).
 3. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 4. Actions → «Daily USD/MYR» → Run workflow (галку Telegram можно снять для пробы).
 
 Дальше всё само. Расписание GitHub ненадёжно (бывает, пропускает запуски или опаздывает
 на часы), поэтому основной запуск — внешний бесплатный будильник:
+
+### Резервные сервисы парсинга
+
+Часть сайтов обменников иногда не пускает серверы GitHub: показывает проверку «One moment,
+please…» вместо курсов. Тогда бот берёт страницу через сервис парсинга — по очереди те, чей ключ
+задан (`bot/unlock.py`). Хватает одного; несколько — на случай, если у одного кончился лимит.
+
+| Сервис | Секреты | Бесплатно |
+|---|---|---|
+| [Bright Data](https://brightdata.com/products/web-unlocker) (Web Unlocker) | `BRIGHTDATA_API_KEY`, `BRIGHTDATA_ZONE` — имя зоны Web Unlocker | 5000 запросов/мес |
+| [Firecrawl](https://www.firecrawl.dev/) | `FIRECRAWL_API_KEY` | 1000 кредитов/мес (1–5 за страницу) |
+| [ScrapingAnt](https://scrapingant.com/) | `SCRAPINGANT_API_KEY` | 10 000 кредитов/мес (25–125 за страницу) |
+| [ZenRows](https://www.zenrows.com/) | `ZENROWS_API_KEY` | пробный период |
+
+Лимиты — по сайтам сервисов на 30.12.2026, проверяйте там. Нужно около 6–12 страниц в день,
+и только в дни, когда сайты не пускают. Порядок — переменная `UNLOCK_ORDER` (Settings → Variables),
+например `firecrawl,brightdata`. Проверить ключ локально: положить его в `.env` и запустить
+`python -m bot --force --only tajmuhabath,shedah --via firecrawl` (в канал не постит, данные не пишет).
 
 ### Точный запуск через cron-job.org
 

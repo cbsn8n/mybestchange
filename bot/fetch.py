@@ -12,6 +12,16 @@ HEADERS = {"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"}
 TIMEOUT = 30
 
 
+# Страницы проверки на бота (хостинговые защиты, Cloudflare): вместо курсов — «подождите».
+_BLOCK_RX = re.compile(
+    r"<title>\s*(One moment, please|Just a moment|Attention Required)"
+    r"|request is being verified", re.I)
+
+
+def looks_blocked(text: str) -> bool:
+    return bool(_BLOCK_RX.search(text[:20000]))
+
+
 class FetchError(Exception):
     def __init__(self, msg: str, body: str | None = None):
         super().__init__(msg)
@@ -30,8 +40,8 @@ def http(spec: dict) -> str:
                     s.get(spec["warmup"], timeout=TIMEOUT)
                     s.headers.update({"Referer": spec["warmup"], "X-Requested-With": "XMLHttpRequest"})
                 r = s.request(method, spec["url"], timeout=TIMEOUT)
-            if r.status_code == 403 and "Just a moment" in r.text:
-                raise FetchError("сайт закрыт проверкой Cloudflare (403)", r.text)
+            if looks_blocked(r.text):
+                raise FetchError(f"сайт показал проверку на бота (HTTP {r.status_code})", r.text)
             if 400 <= r.status_code < 500:
                 raise FetchError(f"HTTP {r.status_code} — сайт отказал в доступе", r.text)
             r.raise_for_status()
