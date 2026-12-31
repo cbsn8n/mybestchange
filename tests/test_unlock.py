@@ -51,6 +51,9 @@ def test_available_needs_keys_and_keeps_order(monkeypatch):
     monkeypatch.setenv("ZENROWS_API_KEY", "x")
     monkeypatch.setenv("FIRECRAWL_API_KEY", "x")
     assert unlock.available() == ["firecrawl", "zenrows"]
+    monkeypatch.setenv("BRIGHTDATA_ZONE", "z")
+    assert unlock.available() == ["firecrawl", "zenrows", "brightdata"]  # brightdata — последним
+    monkeypatch.delenv("BRIGHTDATA_ZONE")
     monkeypatch.setenv("UNLOCK_ORDER", "")  # в Actions незаданная vars.UNLOCK_ORDER приходит пустой
     assert unlock.available() == ["firecrawl", "zenrows"]
     monkeypatch.setenv("UNLOCK_ORDER", "zenrows,firecrawl")
@@ -61,20 +64,20 @@ def test_get_skips_blocked_and_wrong_pages(monkeypatch):
     calls = []
 
     def blocked(url, render):
-        calls.append("brightdata")
+        calls.append("firecrawl")
         return BLOCKED
 
     def no_rates(url, render):
-        calls.append("firecrawl")
+        calls.append("scrapingant")
         return "<html><body>Welcome</body></html>"
 
     def good(url, render):
-        calls.append("scrapingant")
+        calls.append("zenrows")
         return "<html><body><table><tr><td>USD US DOLLAR</td><td>4.1</td></tr></table></body></html>"
 
-    fake(monkeypatch, brightdata=blocked, firecrawl=no_rates, scrapingant=good)
+    fake(monkeypatch, firecrawl=blocked, scrapingant=no_rates, zenrows=good, brightdata=no_rates)
     body, via = unlock.get({"url": "https://x", "wait_for": r"US DOLLAR\s+\d"}, render=True)
-    assert via == "scrapingant" and calls == ["brightdata", "firecrawl", "scrapingant"]
+    assert via == "zenrows" and calls == ["firecrawl", "scrapingant", "zenrows"]
     assert body == "USD US DOLLAR\n4.1"  # render → текст, как innerText
 
 

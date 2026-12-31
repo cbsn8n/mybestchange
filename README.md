@@ -27,14 +27,14 @@ please…» вместо курсов. Тогда бот берёт страни
 
 | Сервис | Секреты | Бесплатно |
 |---|---|---|
-| [Bright Data](https://brightdata.com/products/web-unlocker) (Web Unlocker) | `BRIGHTDATA_API_KEY`, `BRIGHTDATA_ZONE` — имя зоны Web Unlocker | 5000 запросов/мес |
 | [Firecrawl](https://www.firecrawl.dev/) | `FIRECRAWL_API_KEY` | 1000 кредитов/мес (1–5 за страницу) |
 | [ScrapingAnt](https://scrapingant.com/) | `SCRAPINGANT_API_KEY` | 10 000 кредитов/мес (25–125 за страницу) |
 | [ZenRows](https://www.zenrows.com/) | `ZENROWS_API_KEY` | пробный период |
+| [Bright Data](https://brightdata.com/products/web-unlocker) (Web Unlocker) | `BRIGHTDATA_API_KEY`, `BRIGHTDATA_ZONE` — имя зоны Web Unlocker | 5000 запросов/мес |
 
 Лимиты — по сайтам сервисов на 30.12.2026, проверяйте там. Нужно около 6–12 страниц в день,
 и только в дни, когда сайты не пускают. Порядок — переменная `UNLOCK_ORDER` (Settings → Variables),
-например `firecrawl,brightdata`. Проверить ключ локально: положить его в `.env` и запустить
+по умолчанию `firecrawl,scrapingant,zenrows,brightdata`. Проверить ключ локально: положить его в `.env` и запустить
 `python -m bot --force --only tajmuhabath,shedah --via firecrawl` (в канал не постит, данные не пишет).
 
 ### Точный запуск через cron-job.org

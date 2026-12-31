@@ -5,10 +5,10 @@
 открывается. Тогда страницу берём через внешний сервис. Подключены те, чей ключ задан
 в переменных окружения (в Actions — секреты); порядок — UNLOCK_ORDER.
 
-  brightdata   BRIGHTDATA_API_KEY + BRIGHTDATA_ZONE (зона Web Unlocker)   5000 запросов/мес бесплатно
   firecrawl    FIRECRAWL_API_KEY                                          1000 кредитов/мес, 1–5 за страницу
   scrapingant  SCRAPINGANT_API_KEY                                        10000 кредитов/мес, 25–125 за страницу
   zenrows      ZENROWS_API_KEY                                            пробный период
+  brightdata   BRIGHTDATA_API_KEY + BRIGHTDATA_ZONE (зона Web Unlocker)   5000 запросов/мес бесплатно
 
 Ответ сервиса принимается, только если в нём нет страницы проверки и (для browser-источников)
 есть regex `wait_for` — иначе пробуем следующий сервис.
@@ -29,7 +29,7 @@ log = logging.getLogger("bot")
 
 TIMEOUT = 150  # рендеринг с прокси бывает долгим
 RENDER_WAIT_MS = 6000
-DEFAULT_ORDER = "brightdata,firecrawl,scrapingant,zenrows"
+DEFAULT_ORDER = "firecrawl,scrapingant,zenrows,brightdata"  # brightdata — последним (решение владельца)
 
 
 def _brightdata(url: str, render: bool) -> str:

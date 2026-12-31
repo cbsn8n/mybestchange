@@ -32,7 +32,7 @@
   → вызов `pages.yml`. `pages.yml` — сборка `site/` + `data/` в Pages.
 - `site/` — сейчас заглушка; полноценный сайт по `docs/SITE_BRIEF.md`.
 - `bot/unlock.py` — резерв: сайт не пустил (FetchError: страница проверки, 4xx, таймаут) →
-  сервисы парсинга по очереди `UNLOCK_ORDER` (по умолчанию brightdata,firecrawl,scrapingant,zenrows),
+  сервисы парсинга по очереди `UNLOCK_ORDER` (по умолчанию firecrawl,scrapingant,zenrows,brightdata),
   только с заданными ключами; ответ принимается, если нет страницы проверки и есть `wait_for`.
   Через какой сервис взят курс — поле `via` в снимке и колонка «Через» в Summary. Источники с POST
   или `warmup` (Wawasan) через резерв не идут.
