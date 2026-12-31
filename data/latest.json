@@ -1,15 +1,37 @@
 {
  "pair": "USD/MYR",
  "rate_meaning": "buy = exchanger buys USD cash from customer (customer gets MYR); sell = exchanger sells USD",
- "date": "2026-12-30",
- "generated_at": "2026-12-30T11:10:35+08:00",
+ "date": "2026-12-31",
+ "generated_at": "2026-12-31T11:10:33+08:00",
  "market": {
-  "mid": 4.1595,
+  "mid": 4.1675,
   "source": "frankfurter.dev (ECB)",
-  "date": "2026-12-29"
+  "date": "2026-12-30"
  },
- "spread_median": 0.00773,
+ "spread_median": 0.00915,
  "exchangers": [
+  {
+   "id": "mymoneymaster",
+   "name": "MyMoneyMaster",
+   "website": "https://www.mymoneymaster.com.my/",
+   "maps_url": "https://maps.app.goo.gl/N3HwvhWTHDJeqRJY7",
+   "branches": [
+    {
+     "name": "Mid Valley Megamall",
+     "address": "LG-040, Mid Valley Megamall, Lingkaran Syed Putra, 59200 Kuala Lumpur",
+     "lat": 3.1175424,
+     "lng": 101.6773859
+    }
+   ],
+   "buy": 4.12,
+   "sell": 4.148,
+   "buy_estimated": false,
+   "sell_estimated": false,
+   "updated": null,
+   "error": null,
+   "via": null,
+   "status": "ok"
+  },
   {
    "id": "jagsmoney",
    "name": "JagsMoney",
@@ -77,33 +99,13 @@
      "lng": 101.7142236
     }
    ],
-   "buy": 4.127,
-   "sell": 4.147,
+   "buy": 4.12,
+   "sell": 4.155,
    "buy_estimated": false,
    "sell_estimated": false,
    "updated": null,
    "error": null,
-   "status": "ok"
-  },
-  {
-   "id": "mymoneymaster",
-   "name": "MyMoneyMaster",
-   "website": "https://www.mymoneymaster.com.my/",
-   "maps_url": "https://maps.app.goo.gl/N3HwvhWTHDJeqRJY7",
-   "branches": [
-    {
-     "name": "Mid Valley Megamall",
-     "address": "LG-040, Mid Valley Megamall, Lingkaran Syed Putra, 59200 Kuala Lumpur",
-     "lat": 3.1175424,
-     "lng": 101.6773859
-    }
-   ],
-   "buy": 4.115,
-   "sell": 4.145,
-   "buy_estimated": false,
-   "sell_estimated": false,
-   "updated": null,
-   "error": null,
+   "via": null,
    "status": "ok"
   },
   {
@@ -137,12 +139,13 @@
      "lng": 101.6154134
     }
    ],
-   "buy": 4.11,
-   "sell": 4.142,
+   "buy": 4.115,
+   "sell": 4.153,
    "buy_estimated": false,
    "sell_estimated": false,
    "updated": null,
    "error": null,
+   "via": null,
    "status": "ok"
   },
   {
@@ -236,12 +239,13 @@
      "lng": 101.75073
     }
    ],
-   "buy": 4.1,
-   "sell": 4.168,
+   "buy": 4.08,
+   "sell": 4.155,
    "buy_estimated": false,
    "sell_estimated": false,
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "error": null,
+   "via": null,
    "status": "ok"
   },
   {
@@ -281,12 +285,13 @@
      "lng": 101.7484443
     }
    ],
-   "buy": 4.07,
-   "sell": 4.19,
+   "buy": 4.05,
+   "sell": 4.17,
    "buy_estimated": false,
    "sell_estimated": false,
    "updated": null,
    "error": null,
+   "via": null,
    "status": "ok"
   },
   {
@@ -368,6 +373,7 @@
    "sell_estimated": false,
    "updated": null,
    "error": "FetchError: за 45 с на странице не появилось /US DOLLAR\\s+\\d/",
+   "via": null,
    "status": "error"
   },
   {
@@ -389,6 +395,7 @@
    "sell_estimated": false,
    "updated": null,
    "error": "FetchError: HTTP 415 — сайт отказал в доступе",
+   "via": null,
    "status": "error"
   },
   {
@@ -421,7 +428,8 @@
    "buy_estimated": false,
    "sell_estimated": false,
    "updated": null,
-   "error": "ParseError: строка /\\bUSD\\b.*UNITED STATES DOLLAR/ в таблице We Buy/We Sell не найдена",
+   "error": "FetchError: сайт показал проверку на бота (HTTP 200)",
+   "via": null,
    "status": "error"
   },
   {
@@ -454,7 +462,8 @@
    "buy_estimated": false,
    "sell_estimated": false,
    "updated": null,
-   "error": "ParseError: строка /\\bUSD-B\\b/ в таблице We Buy/We Sell не найдена",
+   "error": "FetchError: сайт показал проверку на бота (HTTP 200)",
+   "via": null,
    "status": "error"
   },
   {
@@ -493,7 +502,8 @@
    "buy_estimated": false,
    "sell_estimated": false,
    "updated": null,
-   "error": "ParseError: строка /\\bUSD\\b.*US DOLLAR BIG/ в таблице We Buy/We Sell не найдена",
+   "error": "FetchError: сайт показал проверку на бота (HTTP 200)",
+   "via": null,
    "status": "error"
   },
   {
@@ -515,6 +525,7 @@
    "sell_estimated": false,
    "updated": null,
    "error": "FetchError: за 45 с на странице не появилось /USD\\s*/\\s*1\\s*BUY\\s*\\d/",
+   "via": null,
    "status": "error"
   },
   {
@@ -560,6 +571,7 @@
    "sell_estimated": false,
    "updated": null,
    "error": "На сайте публикуется только курс ПРОДАЖИ USD (калькулятор «You Pay MYR / You Get USD»), и на 14.12.2026 он не отрисовывается даже в обычном браузере. Парсер готов: берёт SELL, BUY оценивается по медианному спреду. Включить, когда виджет снова заработает.",
+   "via": null,
    "status": "disabled"
   }
  ]
