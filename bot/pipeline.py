@@ -148,7 +148,7 @@ def _dump(source_id: str, body: str | None) -> None:
 
 def _validate(rows: list[dict], market: dict | None, settings: dict) -> None:
     """Отбраковка явно неверных значений: перепутанные колонки, чужая валюта, сдвиг запятой."""
-    max_dev = settings.get("max_deviation_from_market", 0.04)
+    max_dev = settings.get("max_deviation_from_market", 0.05)
     ok = [r for r in rows if r["status"] == "ok"]
     if market:
         ref = market["mid"]

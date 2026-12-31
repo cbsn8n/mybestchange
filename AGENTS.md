@@ -21,7 +21,7 @@
   ждёт regex `wait_for` в видимом тексте, отдаёт innerText).
 - `bot/parsers.py` — по функции на сайт; колонки берутся **по заголовкам** We Buy/We Sell
   (`table_row`), не по позиции.
-- `bot/pipeline.py` — сбор, проверки (buy>sell → rejected; отклонение >4% от рыночного mid →
+- `bot/pipeline.py` — сбор, проверки (buy>sell → rejected; отклонение >5% от рыночного mid →
   rejected; дата курса старше `max_age_days` → stale), оценка недостающего курса.
 - `bot/storage.py` — `data/latest.json` (снимок) и `data/history.json` (день = строка).
 - `bot/telegram.py` — пост (HTML, название = ссылка на Google Maps).
@@ -78,6 +78,8 @@
   Регэкспы browser-парсеров проверять на обоих вариантах (`tests/fixtures/<id>.rendered.html`).
 - MaxMoney публикует только SELL, и виджет сейчас не рендерится даже в обычном браузере — выключен,
   парсер (SELL → оценка BUY) готов.
+- Порог отсева по рынку — 5% (`max_deviation_from_market`); при 4% 31.12.2026 отсекался настоящий
+  курс AntaraDuit (buy 4.00 при рынке 4.18, широкий спред в праздники).
 - Malik Maju: курсы на сайте от 12.11.2026 — автоматически отсеивается как stale.
 - LuLu Money показывает только курс для переводов (MYR→USD, buy=sell) — не добавлен.
   Golden KL Union — только переводы. AsiaPac/EZ Money — нет курсов на сайте.
